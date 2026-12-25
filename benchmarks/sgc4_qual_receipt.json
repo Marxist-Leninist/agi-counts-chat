@@ -1,0 +1,64 @@
+{
+  "schema": "scagi-counts-chat-sgc4-4way-parity-v1",
+  "created_utc": "2026-12-25T18:12:55Z",
+  "zero_matmuls": true,
+  "rattle_proofs": {
+    "Sgc4Bounds_antt_sha256": "c465e493ada5d811fb0fccfff6c13a60155faaff708c747aef330b31c811dc7c",
+    "sgc4_contracts_rt_sha256": "471a619d9954a25de44e7c6ee064e107d1bc8cb21ddeab1826d617dc3b1306e8",
+    "theorem_rc": 0,
+    "typing_rc": 0,
+    "negative_mutants_rejected": "3/3"
+  },
+  "artifacts_sha256": {
+    "scagi_counts_chat_web.sgc4": "9979795d52857b9479e627fa5c1fe62da24003d8d1ca12b823aa80dadba9cb1f",
+    "scagi_counts_chat_esp32.sgc4": "ea878bfffd810a60525884c0fbbccbe54ac07d861456110cb6757be40b901e13",
+    "tok_r50k_4096.bin": "22b703cfb72b395681d78101b7d16e66b1f01a441971fa3311914edd63fc24e1",
+    "libscagi_sgc4_rattle.so": "5a9d96398157dc5e1ec93fa0cc468a629b2e78c03a607526d033aa6d369a4f3d",
+    "libscagi_sgc4_c.so": "1ea996d7781ca949aba0efad25c39ce3d6fc1da657e06f35505780cbf21060cd",
+    "sgc4_engine.js": "07884cb4a0d096c097c3379201475ef9a45af90bca8ce19b75a6920e6d114fc6"
+  },
+  "four_way_parity": {
+    "c11_werror": {
+      "web": {
+        "argmax": "5/5",
+        "bm25_top3": "5/5",
+        "max_abs": 6e-08,
+        "ms_per_step": 1.017
+      },
+      "esp32": {
+        "argmax": "5/5",
+        "bm25_top3": "5/5",
+        "max_abs": 8e-08,
+        "ms_per_step": 0.527
+      }
+    },
+    "rattle_native_o3_no_fallback": {
+      "web": {
+        "argmax": "5/5",
+        "bm25_top3": "5/5",
+        "max_abs": 6e-08,
+        "ms_per_step": 0.745
+      },
+      "esp32": {
+        "argmax": "5/5",
+        "bm25_top3": "5/5",
+        "max_abs": 8e-08,
+        "ms_per_step": 0.6
+      }
+    },
+    "browser_js_engine": {
+      "web": {
+        "argmax": "5/5",
+        "bm25_top3": "5/5",
+        "max_abs": 7e-08,
+        "ms_per_step": 8.463
+      },
+      "esp32": {
+        "argmax": "5/5",
+        "bm25_top3": "5/5",
+        "max_abs": 6e-08,
+        "ms_per_step": 5.787
+      }
+    }
+  }
+}

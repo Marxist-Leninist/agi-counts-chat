@@ -1,0 +1,373 @@
+{
+  "schema": "scagi-counts-chat-sgc4-v1",
+  "created_utc": "2026-12-25T18:08:22Z",
+  "zero_matmuls": true,
+  "zero_neural_weights": true,
+  "zero_backprop": true,
+  "checkpoints": {
+    "web": {
+      "label": "ScAGI-Counts-Chat-Web (SGC4)",
+      "file": "scagi_counts_chat_web.sgc4",
+      "bytes": 10689542,
+      "mib": 10.19,
+      "kib": 10439.0,
+      "sha256": "9979795d52857b9479e627fa5c1fe62da24003d8d1ca12b823aa80dadba9cb1f",
+      "n_turns": 30128,
+      "n_global_slots": 65536,
+      "n_global_filled": 42598,
+      "global_max_probe": 50,
+      "n_feat_slots": 65536,
+      "n_feat_filled": 42598,
+      "feat_max_probe": 57,
+      "n_postings": 574434,
+      "n_ppmi_entries": 475895,
+      "n_reply_tokens": 1673593,
+      "build_sec": 103.22
+    },
+    "esp32": {
+      "label": "ScAGI-Counts-Chat-ESP32 (SGC4)",
+      "file": "scagi_counts_chat_esp32.sgc4",
+      "bytes": 2323728,
+      "mib": 2.22,
+      "kib": 2269.3,
+      "sha256": "ea878bfffd810a60525884c0fbbccbe54ac07d861456110cb6757be40b901e13",
+      "n_turns": 4500,
+      "n_global_slots": 32768,
+      "n_global_filled": 21299,
+      "global_max_probe": 37,
+      "n_feat_slots": 16384,
+      "n_feat_filled": 10649,
+      "feat_max_probe": 52,
+      "n_postings": 117966,
+      "n_ppmi_entries": 76969,
+      "n_reply_tokens": 221490,
+      "build_sec": 16.14
+    }
+  },
+  "heldout_test_ablation": {
+    "dataset": "HuggingFaceTB/everyday-conversations-llama3.1-2k (119 SHA-256-disjoint held-out conversations)",
+    "prev_v3_suffix_only_baseline": {
+      "bpb": 1.8558,
+      "tok_ppl": 60.58,
+      "top1_acc_pct": 43.6
+    },
+    "ablations": [
+      {
+        "label": "1. Unigram Counts Only",
+        "bpb": 2.8372,
+        "tok_ppl": 826.29,
+        "top1_acc_pct": 4.02,
+        "eval_tokens": 17122,
+        "eval_bytes": 58481
+      },
+      {
+        "label": "2. Global Suffix Counts Only (v3-style)",
+        "bpb": 1.83,
+        "tok_ppl": 76.13,
+        "top1_acc_pct": 34.01,
+        "eval_tokens": 17122,
+        "eval_bytes": 58481
+      },
+      {
+        "label": "3. Global Suffix + Cross-Turn PPMI",
+        "bpb": 1.7986,
+        "tok_ppl": 70.69,
+        "top1_acc_pct": 35.1,
+        "eval_tokens": 17122,
+        "eval_bytes": 58481
+      },
+      {
+        "label": "4. Global + BM25 Conditional Counts",
+        "bpb": 1.73,
+        "tok_ppl": 60.08,
+        "top1_acc_pct": 36.64,
+        "eval_tokens": 17122,
+        "eval_bytes": 58481
+      },
+      {
+        "label": "5. Full SGC4 ESP32 (2.2 MiB, 0 matmul)",
+        "bpb": 1.8146,
+        "tok_ppl": 73.4,
+        "top1_acc_pct": 34.25,
+        "eval_tokens": 17122,
+        "eval_bytes": 58481
+      },
+      {
+        "label": "6. Full SGC4 Web (30K turns, 0 matmul)",
+        "bpb": 1.7081,
+        "tok_ppl": 57.04,
+        "top1_acc_pct": 37.41,
+        "eval_tokens": 17122,
+        "eval_bytes": 58481
+      }
+    ]
+  },
+  "live_unseen_transcripts": [
+    {
+      "prev_user": "",
+      "user": "what u doing",
+      "reply_greedy": "Not much \u2014 just hanging out here in your browser, counting token patterns and waiting to chat! What are you up to?",
+      "meta": {
+        "tokens": 34,
+        "elapsed_ms": 94.91,
+        "tok_per_sec": 358.2,
+        "bm25_top_score": 106.94,
+        "matched_feats": 10,
+        "total_feats": 10,
+        "top3_turn_ids": [
+          7,
+          6,
+          6074
+        ]
+      },
+      "reply_synth": "Doing really well! Ready to chat whenever you are. How's your day treating you?"
+    },
+    {
+      "prev_user": "",
+      "user": "hw r u",
+      "reply_greedy": "I'm doing well, thank you! How are you doing today? Is there anything I can help you with, or would you like to chat?",
+      "meta": {
+        "tokens": 32,
+        "elapsed_ms": 56.45,
+        "tok_per_sec": 566.9,
+        "bm25_top_score": 90.84,
+        "matched_feats": 5,
+        "total_feats": 5,
+        "top3_turn_ids": [
+          9211,
+          5,
+          7076
+        ]
+      },
+      "reply_synth": "I'm doing great, thanks for asking! How are you?"
+    },
+    {
+      "prev_user": "",
+      "user": "hi",
+      "reply_greedy": "Hello! How can I help you?",
+      "meta": {
+        "tokens": 10,
+        "elapsed_ms": 15.52,
+        "tok_per_sec": 644.3,
+        "bm25_top_score": 17.14,
+        "matched_feats": 1,
+        "total_feats": 1,
+        "top3_turn_ids": [
+          4848,
+          4849,
+          0
+        ]
+      },
+      "reply_synth": "The law of conservation of energy is demonstrated in a yo-yo, I can help you with today?"
+    },
+    {
+      "prev_user": "",
+      "user": "how does agi counts work without a neural network?",
+      "reply_greedy": "Instead of multiplying matrices, AGI Counts builds hash tables of exact suffix counts (orders 1-10), cross-turn word/character-trigram PPMI counts, and sparse BM25 inverted count lists so matching replies vote token-by-token on the next word.",
+      "meta": {
+        "tokens": 88,
+        "elapsed_ms": 249.76,
+        "tok_per_sec": 352.3,
+        "bm25_top_score": 550.21,
+        "matched_feats": 33,
+        "total_feats": 37,
+        "top3_turn_ids": [
+          15,
+          14,
+          22094
+        ]
+      },
+      "reply_synth": "Instead of multiplying matrices, AGI Counts builds hash tables of exact suffix counts (orders 1-10), cross-turn word/character-trigram PPMI counts, and spending time with lists so matching replies vote token-by-token on the next word."
+    },
+    {
+      "prev_user": "",
+      "user": "im bored wht should i do",
+      "reply_greedy": "You could try cooking something new, going for a short walk, picking up a creative project, watching a documentary, or tinkering with a small coding experiment. What kind of mood are you in?",
+      "meta": {
+        "tokens": 51,
+        "elapsed_ms": 84.33,
+        "tok_per_sec": 604.7,
+        "bm25_top_score": 317.66,
+        "matched_feats": 21,
+        "total_feats": 21,
+        "top3_turn_ids": [
+          25,
+          8477,
+          107
+        ]
+      },
+      "reply_synth": "You could try cooking something new, going for a short walk, picking up a creative project, watching a documentary, or tinkering with a small coding experiment. What kind of mood are you in?"
+    },
+    {
+      "prev_user": "",
+      "user": "tell me a joke",
+      "reply_greedy": "Why do programmers prefer dark mode? Because light attracts bugs!",
+      "meta": {
+        "tokens": 22,
+        "elapsed_ms": 29.79,
+        "tok_per_sec": 738.5,
+        "bm25_top_score": 185.1,
+        "matched_feats": 10,
+        "total_feats": 11,
+        "top3_turn_ids": [
+          23,
+          7585,
+          7586
+        ]
+      },
+      "reply_synth": "Why do programmers prefer dark mode? Because light attracts bugs!"
+    },
+    {
+      "prev_user": "",
+      "user": "what should i eat for dinner tonight?",
+      "reply_greedy": "How about something quick and comforting like stir-fry with veggies, garlic pasta, a loaded jacket potato, or homemade tacos? Do you feel like cooking or keeping it super easy?",
+      "meta": {
+        "tokens": 57,
+        "elapsed_ms": 127.95,
+        "tok_per_sec": 445.5,
+        "bm25_top_score": 344.03,
+        "matched_feats": 28,
+        "total_feats": 28,
+        "top3_turn_ids": [
+          26,
+          11336,
+          5589
+        ]
+      },
+      "reply_synth": "How about something quick and comforting like stir-fry with veggies, garlic pasta, a loaded jacket potato, or homemade tacos? Do you feel like cooking or keeping it super easy?"
+    },
+    {
+      "prev_user": "",
+      "user": "recommend a good sci-fi movie",
+      "reply_greedy": "Some popular sci-fi shows include 'Stranger Things', 'The Expanse', and 'Westworld'.",
+      "meta": {
+        "tokens": 32,
+        "elapsed_ms": 51.72,
+        "tok_per_sec": 618.7,
+        "bm25_top_score": 197.0,
+        "matched_feats": 20,
+        "total_feats": 22,
+        "top3_turn_ids": [
+          2061,
+          14764,
+          20273
+        ]
+      },
+      "reply_synth": "Some popular sci-fi shows include 'Stranger Things', 'The Expanse of the and 'Westworld'."
+    },
+    {
+      "prev_user": "",
+      "user": "how does an esp32 work?",
+      "reply_greedy": "An ESP32 is a tiny dual-core 240 MHz microcontroller with built-in Wi-Fi, Bluetooth, ~328 KiB usable DRAM, and usually 4 MiB of SPI Flash memory \u2014 great for IoT sensors, displays, and ultra-compact offline models.",
+      "meta": {
+        "tokens": 91,
+        "elapsed_ms": 174.44,
+        "tok_per_sec": 521.7,
+        "bm25_top_score": 290.83,
+        "matched_feats": 15,
+        "total_feats": 16,
+        "top3_turn_ids": [
+          29,
+          17,
+          11958
+        ]
+      },
+      "reply_synth": "An ESP32 is a tiny dual-core 240 MHz microcontroller with built-in Wi-Fi, Bluetooth, ~328 KiB usable DRAM, and usually 4 MiB of SPI Flash memory \u2014 great for IoT sensors, displays, and ultra-compact offline models."
+    },
+    {
+      "prev_user": "",
+      "user": "why is the sky blue?",
+      "reply_greedy": "Sunlight contains all colors, and molecules in Earth's atmosphere scatter shorter blue wavelengths much more strongly than red ones \u2014 that's Rayleigh scattering, which fills the sky with blue light.",
+      "meta": {
+        "tokens": 61,
+        "elapsed_ms": 143.87,
+        "tok_per_sec": 424.0,
+        "bm25_top_score": 238.3,
+        "matched_feats": 10,
+        "total_feats": 11,
+        "top3_turn_ids": [
+          28,
+          9340,
+          9488
+        ]
+      },
+      "reply_synth": "Sunlight contains all colors, and molecules in Earth's atmosphere scattering, which fills the sky with blue light."
+    },
+    {
+      "prev_user": "",
+      "user": "I'm looking for a new hobby, something creative",
+      "reply_greedy": "Photography is a great hobby. It allows you to capture and preserve memories, and it can be very relaxing.",
+      "meta": {
+        "tokens": 32,
+        "elapsed_ms": 70.2,
+        "tok_per_sec": 455.9,
+        "bm25_top_score": 330.78,
+        "matched_feats": 36,
+        "total_feats": 37,
+        "top3_turn_ids": [
+          680,
+          738,
+          572
+        ]
+      },
+      "reply_synth": "Photography is a great hobby. It allows you to capture and preserve memories, and it can be very relaxing."
+    },
+    {
+      "prev_user": "I'm looking for a new hobby, something creative",
+      "user": "maybe painting or photography",
+      "reply_greedy": "Playing music is a great hobby. You could try playing an instrument, singing, or even music production.",
+      "meta": {
+        "tokens": 28,
+        "elapsed_ms": 65.48,
+        "tok_per_sec": 427.6,
+        "bm25_top_score": 155.18,
+        "matched_feats": 54,
+        "total_feats": 58,
+        "top3_turn_ids": [
+          738,
+          572,
+          635
+        ]
+      },
+      "reply_synth": "Playing music is a great hobby. You could try playing an instrument, singing, or even music production."
+    },
+    {
+      "prev_user": "",
+      "user": "merry christmas!",
+      "reply_greedy": "Merry Christmas! Hope you're having a cozy, relaxing day with good food and great company.",
+      "meta": {
+        "tokens": 28,
+        "elapsed_ms": 67.38,
+        "tok_per_sec": 415.5,
+        "bm25_top_score": 221.98,
+        "matched_feats": 12,
+        "total_feats": 12,
+        "top3_turn_ids": [
+          22,
+          22968,
+          8362
+        ]
+      },
+      "reply_synth": "Merry Christmas! Hope you're having a cozy, relaxing day with good food and great company."
+    },
+    {
+      "prev_user": "",
+      "user": "thanks a lot!",
+      "reply_greedy": "Yes, it's considered polite to help the driver with your luggage, especially if you have a lot of bags.",
+      "meta": {
+        "tokens": 30,
+        "elapsed_ms": 38.47,
+        "tok_per_sec": 779.8,
+        "bm25_top_score": 51.26,
+        "matched_feats": 7,
+        "total_feats": 9,
+        "top3_turn_ids": [
+          1831,
+          1627,
+          4077
+        ]
+      },
+      "reply_synth": "Yes, it's considered polite to help the driver with your luggage, especially if you're not using to free up bandwidth."
+    }
+  ]
+}

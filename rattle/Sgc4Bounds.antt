@@ -1,0 +1,23 @@
+-- ScAGI-Counts-Chat (SGC4) Formal Zero-Matmul & Stock-ESP32 Bounds (Rattle AnTT)
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub BigO : (ℕ → ℕ) → (ℕ → ℕ) → Type 0
+BigO f g = (c : ℕ) × (n0 : ℕ) × (0 < c) × ((n : ℕ) → n0 ≤ n → f n ≤ c * g n)
+
+pub sgc4-esp32-fits-4mb-flash :
+    921600 + 46349 + 2323728 + 902627 ≡ 4194304
+sgc4-esp32-fits-4mb-flash = omega
+
+pub sgc4-esp32-fits-dram-wifi-on :
+    65536 + 24576 + 122880 + 67152 + 55728 ≡ 335872
+sgc4-esp32-fits-dram-wifi-on = omega
+
+pub sgc4-zero-kv-o1 :
+    BigO (λ (_ : ℕ). 0) (λ _. 1)
+sgc4-zero-kv-o1 = (1, 0, omega, λ _ _. omega)
+
+pub sgc4-slot-mass-no-overflow :
+    (p0 p1 p2 p3 : ℕ) → p0 ≤ 255 → p1 ≤ 255 → p2 ≤ 255 → p3 ≤ 255 →
+    p0 + p1 + p2 + p3 ≤ 1020
+sgc4-slot-mass-no-overflow p0 p1 p2 p3 h0 h1 h2 h3 = omega

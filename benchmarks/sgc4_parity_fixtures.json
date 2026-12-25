@@ -1,0 +1,273 @@
+{
+  "schema": "scagi-counts-chat-sgc4-parity-v1",
+  "web": [
+    {
+      "prev_user": "",
+      "user": "what u doing",
+      "prefix_ids": [],
+      "s_max": 106.94327,
+      "top3_turns": [
+        7,
+        6,
+        6074
+      ],
+      "argmax": 464,
+      "top5_ids": [
+        464,
+        3673,
+        32,
+        56,
+        50
+      ],
+      "top5_probs": [
+        0.1339294,
+        0.0770632,
+        0.0625934,
+        0.0404976,
+        0.037698
+      ]
+    },
+    {
+      "prev_user": "",
+      "user": "what u doing",
+      "prefix_ids": [
+        3673,
+        881
+      ],
+      "s_max": 106.94327,
+      "top3_turns": [
+        7,
+        6,
+        6074
+      ],
+      "argmax": 851,
+      "top5_ids": [
+        851,
+        517,
+        355,
+        286,
+        4025
+      ],
+      "top5_probs": [
+        0.1566871,
+        0.0849859,
+        0.0490705,
+        0.0427412,
+        0.0280681
+      ]
+    },
+    {
+      "prev_user": "",
+      "user": "how does agi counts work without a neural network?",
+      "prefix_ids": [],
+      "s_max": 550.20954,
+      "top3_turns": [
+        15,
+        14,
+        22094
+      ],
+      "argmax": 818,
+      "top5_ids": [
+        818,
+        464,
+        32,
+        56,
+        50
+      ],
+      "top5_probs": [
+        0.1812576,
+        0.1324767,
+        0.0619144,
+        0.0400583,
+        0.0372891
+      ]
+    },
+    {
+      "prev_user": "",
+      "user": "im bored wht should i do",
+      "prefix_ids": [],
+      "s_max": 317.65593,
+      "top3_turns": [
+        25,
+        8477,
+        107
+      ],
+      "argmax": 1639,
+      "top5_ids": [
+        1639,
+        464,
+        32,
+        56,
+        50
+      ],
+      "top5_probs": [
+        0.3015507,
+        0.1118662,
+        0.0522819,
+        0.0390562,
+        0.0314877
+      ]
+    },
+    {
+      "prev_user": "I'm looking for a new hobby",
+      "user": "something creative outdoors",
+      "prefix_ids": [],
+      "s_max": 168.74219,
+      "top3_turns": [
+        680,
+        738,
+        572
+      ],
+      "argmax": 464,
+      "top5_ids": [
+        464,
+        2725,
+        32,
+        3646,
+        56
+      ],
+      "top5_probs": [
+        0.1360374,
+        0.0941883,
+        0.0635785,
+        0.0611954,
+        0.0423494
+      ]
+    }
+  ],
+  "esp32": [
+    {
+      "prev_user": "",
+      "user": "what u doing",
+      "prefix_ids": [],
+      "s_max": 93.31252,
+      "top3_turns": [
+        7,
+        6,
+        9
+      ],
+      "argmax": 56,
+      "top5_ids": [
+        56,
+        1639,
+        3673,
+        50,
+        464
+      ],
+      "top5_probs": [
+        0.1413749,
+        0.0860252,
+        0.0604915,
+        0.0585412,
+        0.0584624
+      ]
+    },
+    {
+      "prev_user": "",
+      "user": "what u doing",
+      "prefix_ids": [
+        3673,
+        881
+      ],
+      "s_max": 93.31252,
+      "top3_turns": [
+        7,
+        6,
+        9
+      ],
+      "argmax": 851,
+      "top5_ids": [
+        851,
+        517,
+        11,
+        355,
+        2347
+      ],
+      "top5_probs": [
+        0.1515097,
+        0.0937569,
+        0.0554121,
+        0.0501876,
+        0.0301881
+      ]
+    },
+    {
+      "prev_user": "",
+      "user": "how does agi counts work without a neural network?",
+      "prefix_ids": [],
+      "s_max": 396.50338,
+      "top3_turns": [
+        15,
+        14,
+        29
+      ],
+      "argmax": 818,
+      "top5_ids": [
+        818,
+        56,
+        1639,
+        50,
+        464
+      ],
+      "top5_probs": [
+        0.1570482,
+        0.145156,
+        0.0883261,
+        0.0601069,
+        0.0600261
+      ]
+    },
+    {
+      "prev_user": "",
+      "user": "im bored wht should i do",
+      "prefix_ids": [],
+      "s_max": 188.6907,
+      "top3_turns": [
+        25,
+        544,
+        108
+      ],
+      "argmax": 1639,
+      "top5_ids": [
+        1639,
+        56,
+        50,
+        464,
+        11
+      ],
+      "top5_probs": [
+        0.2449657,
+        0.1450129,
+        0.0600477,
+        0.0599669,
+        0.0195465
+      ]
+    },
+    {
+      "prev_user": "I'm looking for a new hobby",
+      "user": "something creative outdoors",
+      "prefix_ids": [],
+      "s_max": 123.71126,
+      "top3_turns": [
+        738,
+        572,
+        680
+      ],
+      "argmax": 56,
+      "top5_ids": [
+        56,
+        1639,
+        3646,
+        50,
+        464
+      ],
+      "top5_probs": [
+        0.1459129,
+        0.0887867,
+        0.0821484,
+        0.0626499,
+        0.0603391
+      ]
+    }
+  ]
+}

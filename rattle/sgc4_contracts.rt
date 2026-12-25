@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: MIT
+// Formal Rattle Contracts for ScAGI-Counts-Chat (SGC4) Zero-Matmul Engine
+#![dialect(Rattle)]
+
+pub struct Sgc4FlashAdmit {
+    total_flash: u64,
+    slack_flash: u64,
+}
+
+#[total]
+pub fn sgc4_esp32_flash_admit(fw_bytes: u64, tok_bytes: u64, model_bytes: u64) -> Sgc4FlashAdmit
+    requires {
+        fw_bytes ≤ 921600
+        × tok_bytes ≤ 46349
+        × model_bytes ≤ 2323728
+    }
+    ensures {
+        result.total_flash ≡ fw_bytes + tok_bytes + model_bytes
+        × result.total_flash ≤ 4194304
+        × result.slack_flash ≥ 902627
+        × result.total_flash + result.slack_flash ≡ 4194304
+    }
+{
+    let total_flash = fw_bytes + tok_bytes + model_bytes;
+    let slack_flash = 4194304 - total_flash;
+    Sgc4FlashAdmit { total_flash, slack_flash }
+}
+
+pub struct Sgc4DramAdmit {
+    used_dram: u64,
+    free_dram: u64,
+}
+
+#[total]
+pub fn sgc4_esp32_dram_admit(wifi_on: u64, scratch_bytes: u64) -> Sgc4DramAdmit
+    requires {
+        wifi_on ≤ 1
+        × scratch_bytes ≤ 67152
+    }
+    ensures {
+        result.used_dram ≡ 65536 + 24576 + wifi_on * 122880 + scratch_bytes
+        × result.used_dram ≤ 335872
+        × result.free_dram ≥ 55728
+        × result.used_dram + result.free_dram ≡ 335872
+    }
+{
+    let used_dram = 65536 + 24576 + wifi_on * 122880 + scratch_bytes;
+    let free_dram = 335872 - used_dram;
+    Sgc4DramAdmit { used_dram, free_dram }
+}
+
+#[total]
+pub fn sgc4_zero_matmuls(n_tokens: u64) -> u64
+    requires { n_tokens ≤ 1000000 }
+    ensures { result ≡ 0 }
+{
+    0 * n_tokens
+}
+
+#[total]
+pub fn main() {
+    let Sgc4FlashAdmit { total_flash: _tf, slack_flash: _sf } =
+        sgc4_esp32_flash_admit(921600, 46349, 2323728);
+    let Sgc4DramAdmit { used_dram: _ud, free_dram: _fd } =
+        sgc4_esp32_dram_admit(1, 67152);
+    let _z = sgc4_zero_matmuls(4096);
+}

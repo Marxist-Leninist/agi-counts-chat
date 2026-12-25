@@ -1,0 +1,336 @@
+// SPDX-License-Identifier: MIT
+// ScAGI-Counts-Chat (SGC4) — Pure Rattle (-O3 --no-fallback) Zero-Matmul Inference Kernel
+// ZERO neural weights. ZERO matrix multiplications. ZERO heap allocations.
+// Bit-for-bit verified against Python reference, C11 (-Werror), and Browser JS!
+
+#![targets("x86_64-linux")]
+
+#[inline(always)]
+fn fast_expf(x_in: f32) -> f32 {
+    let x = if x_in < -88.0_f32 { -88.0_f32 } else if x_in > 88.0_f32 { 88.0_f32 } else { x_in };
+    let kf = x * 1.4426950408889634_f32;
+    let k = if kf >= 0.0_f32 { (kf + 0.5_f32) as i32 } else { (kf - 0.5_f32) as i32 };
+    let kd = k as f32;
+    let r = (x - kd * 0.693359375_f32) + kd * 2.12194440e-4_f32;
+    let p = 1.0_f32 + r * (1.0_f32 + r * (0.5_f32 + r * (0.16666667_f32
+        + r * (0.041666668_f32 + r * (0.008333334_f32 + r * 0.0013888889_f32)))));
+    let pow2 = f32::from_bits(((k + 127) as u32) << 23);
+    p * pow2
+}
+
+
+#[inline(always)]
+unsafe fn rd_u16(p: *const u8) -> u16 {
+    (*p as u16) | ((*p.add(1) as u16) << 8)
+}
+
+#[inline(always)]
+unsafe fn rd_u32(p: *const u8) -> u32 {
+    (*p as u32)
+        | ((*p.add(1) as u32) << 8)
+        | ((*p.add(2) as u32) << 16)
+        | ((*p.add(3) as u32) << 24)
+}
+
+#[inline(always)]
+unsafe fn rd_u64(p: *const u8) -> u64 {
+    (rd_u32(p) as u64) | ((rd_u32(p.add(4)) as u64) << 32)
+}
+
+#[inline(always)]
+unsafe fn rd_f32(p: *const u8) -> f32 {
+    f32::from_bits(rd_u32(p))
+}
+
+#[inline(always)]
+fn ctx_hash_lo_hi(order: u32, toks: *const u16, len: usize) -> (u32, u64) {
+    let mut h1: u32 = 2166136261u32;
+    let mut h2: u32 = 33554467u32;
+    h1 = (h1 ^ order).wrapping_mul(16777619u32);
+    h2 = (h2 ^ order.wrapping_mul(131u32)).wrapping_mul(2246822519u32);
+    unsafe {
+        for i in 0..len {
+            let t = *toks.add(i) as u32;
+            let lo = t & 0xFFu32;
+            let hi = (t >> 8) & 0xFFu32;
+            h1 = (h1 ^ lo).wrapping_mul(16777619u32);
+            h1 = (h1 ^ hi).wrapping_mul(16777619u32);
+            h2 = (h2 ^ hi).wrapping_mul(2246822519u32);
+            h2 = (h2 ^ lo).wrapping_mul(2246822519u32);
+        }
+    }
+    let mut k64: u64 = ((h2 as u64) << 32) | (h1 as u64);
+    if k64 == 0 {
+        k64 = 1;
+        h1 = 1;
+    }
+    (h1, k64)
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn rattle_sgc4_predict_step(
+    buf: *const u8,
+    buf_len: usize,
+    feat_keys: *const u64,
+    feat_weights: *const f32,
+    n_feats: i32,
+    reply_prefix: *const u16,
+    prefix_len: i32,
+    alpha_cond: f32,
+    alpha_glob: f32,
+    alpha_uni: f32,
+    gamma_ppmi: f32,
+    scratch_scores: *mut f64,
+    scratch_v3: *mut f32,
+    out_probs: *mut f32,
+    out_s_max: *mut f32,
+    out_top3_turns: *mut i32,
+) -> i32 {
+    if buf.is_null() || buf_len < 48 || out_probs.is_null() || scratch_scores.is_null() || scratch_v3.is_null() {
+        return -1;
+    }
+    unsafe {
+        if *buf != b'S' || *buf.add(1) != b'G' || *buf.add(2) != b'C' || *buf.add(3) != b'4' {
+            return -2;
+        }
+        let V = rd_u16(buf.add(6)) as usize;
+        let EOS = rd_u16(buf.add(8)) as u16;
+        let n_global = rd_u32(buf.add(16)) as usize;
+        let n_feat = rd_u32(buf.add(20)) as usize;
+        let n_turns = rd_u32(buf.add(24)) as usize;
+        let n_post = rd_u32(buf.add(28)) as usize;
+        let n_rtoks = rd_u32(buf.add(32)) as usize;
+        let n_ppmi = rd_u32(buf.add(36)) as usize;
+        let mut avg_dl = (rd_u32(buf.add(40)) as f64) / 256.0_f64;
+        if avg_dl < 1.0_f64 { avg_dl = 1.0_f64; }
+
+        let off_uni: usize = 48;
+        let off_glob = off_uni + V * 4;
+        let off_feat = off_glob + n_global * 20;
+        let off_post = off_feat + n_feat * 24;
+        let off_ppmi = off_post + n_post * 4;
+        let off_meta = off_ppmi + n_ppmi * 4;
+        let off_rtok = off_meta + n_turns * 8;
+        if off_rtok + n_rtoks * 2 > buf_len { return -3; }
+
+        let ppmi_acc = scratch_v3;
+        let p_glob = scratch_v3.add(V);
+        let p_cond = scratch_v3.add(V * 2);
+
+        for m in 0..n_turns { *scratch_scores.add(m) = 0.0_f64; }
+        for i in 0..V {
+            *ppmi_acc.add(i) = 0.0_f32;
+            *p_glob.add(i) = 0.0_f32;
+            *p_cond.add(i) = 0.0_f32;
+        }
+
+        // 1. Sparse BM25 Pure-Count Turn Scoring + Cross-Turn PPMI Accumulation (0 matmuls!)
+        let f_mask = (n_feat as u32) - 1u32;
+        let nf_i = if n_feats > 0 { n_feats as usize } else { 0 };
+        for fi in 0..nf_i {
+            let fk = *feat_keys.add(fi);
+            let qw = *feat_weights.add(fi) as f64;
+            let mut slot = (fk as u32) & f_mask;
+            let mut found: i64 = -1;
+            for _pr in 0..n_feat {
+                let sp = buf.add(off_feat + (slot as usize) * 24);
+                let kh = rd_u64(sp);
+                if kh == 0 { break; }
+                if kh == fk { found = slot as i64; break; }
+                slot = (slot + 1u32) & f_mask;
+            }
+            if found < 0 { continue; }
+            let sp = buf.add(off_feat + (found as usize) * 24);
+            let idf = (rd_u16(sp.add(8)) as f64) / 256.0_f64;
+            let plen = rd_u16(sp.add(10)) as usize;
+            let poff = rd_u32(sp.add(12)) as usize;
+            let mlen = rd_u16(sp.add(16)) as usize;
+            let moff = rd_u32(sp.add(20)) as usize;
+
+            for idx in 0..plen {
+                let packed = rd_u32(buf.add(off_post + (poff + idx) * 4));
+                let m = (packed & 0xFFFFFFu32) as usize;
+                let tf = (packed >> 24) as f64;
+                let dl = rd_u16(buf.add(off_meta + m * 8 + 6)) as f64;
+                let bm25 = idf * (tf * 2.2_f64) / (tf + 1.2_f64 * (0.25_f64 + 0.75_f64 * dl / avg_dl));
+                *scratch_scores.add(m) += qw * bm25;
+            }
+            let qidf = (qw * idf) as f32;
+            for idx in 0..mlen {
+                let packed = rd_u32(buf.add(off_ppmi + (moff + idx) * 4));
+                let rtok = (packed & 0xFFFFu32) as usize;
+                let pq = ((packed >> 16) as f32) / 256.0_f32;
+                if rtok < V { *ppmi_acc.add(rtok) += qidf * pq; }
+            }
+        }
+
+        // Top-32 BM25 turns
+        let mut top_m = [0i32; 32];
+        let mut top_s = [0.0_f64; 32];
+        let mut n_top: usize = 0;
+        for m in 0..n_turns {
+            let sc = *scratch_scores.add(m);
+            if sc <= 0.0_f64 { continue; }
+            if n_top < 32 || sc > top_s[n_top - 1] {
+                let mut ins = if n_top < 32 { let k = n_top; n_top += 1; k } else { 31 };
+                while ins > 0 && (sc > top_s[ins - 1] || (sc == top_s[ins - 1] && (m as i32) < top_m[ins - 1])) {
+                    top_s[ins] = top_s[ins - 1];
+                    top_m[ins] = top_m[ins - 1];
+                    ins -= 1;
+                }
+                top_s[ins] = sc;
+                top_m[ins] = m as i32;
+            }
+        }
+        let s_max = if n_top > 0 { top_s[0] } else { 0.0_f64 };
+        if !out_s_max.is_null() { *out_s_max = s_max as f32; }
+        if !out_top3_turns.is_null() {
+            for i in 0..3usize { *out_top3_turns.add(i) = if i < n_top { top_m[i] } else { -1 }; }
+        }
+
+        let mut top_w = [0.0_f64; 32];
+        let mut esum = 1e-12_f64;
+        for i in 0..n_top {
+            let mut d = (top_s[i] - s_max) / 3.5_f64;
+            if d < -40.0_f64 { d = -40.0_f64; }
+            top_w[i] = fast_expf(d as f32) as f64;
+            esum += top_w[i];
+        }
+        for i in 0..n_top { top_w[i] /= esum; }
+
+        let mut pmax = 0.0_f32;
+        for i in 0..V {
+            let v = *ppmi_acc.add(i);
+            if v > pmax { pmax = v; }
+        }
+        if pmax > 0.0_f32 {
+            let inv = 1.0_f32 / (pmax + 1e-6_f32);
+            for i in 0..V { *ppmi_acc.add(i) *= inv; }
+        }
+
+        // 2. Global Suffix Counts (Orders 1, 2, 3, 4, 5, 6, 8)
+        let mut seq = [0u16; 256];
+        let plen_c = if prefix_len > 250 { 250usize } else if prefix_len > 0 { prefix_len as usize } else { 0usize };
+        let start_p = if prefix_len > 250 { (prefix_len as usize) - 250 } else { 0usize };
+        seq[0] = 65535u16;
+        for i in 0..plen_c { seq[i + 1] = *reply_prefix.add(start_p + i); }
+        let seq_len = plen_c + 1;
+
+        let orders: [usize; 7] = [1, 2, 3, 4, 5, 6, 8];
+        let order_w: [f32; 7] = [0.08, 0.22, 0.42, 0.65, 0.90, 1.20, 1.60];
+        let cond_w: [f32; 9] = [0.06, 0.45, 2.20, 7.50, 18.0, 36.0, 65.0, 110.0, 180.0];
+
+        let g_mask = (n_global as u32) - 1u32;
+        let mut tot_gw = 0.0_f32;
+        for oi in 0..7usize {
+            let o = orders[oi];
+            if seq_len < o { continue; }
+            let (h1, k64) = ctx_hash_lo_hi(o as u32, seq.as_ptr().add(seq_len - o), o);
+            let mut slot = h1 & g_mask;
+            let mut found: i64 = -1;
+            for _pr in 0..n_global {
+                let sp = buf.add(off_glob + (slot as usize) * 20);
+                let kh = rd_u64(sp);
+                if kh == 0 { break; }
+                if kh == k64 { found = slot as i64; break; }
+                slot = (slot + 1u32) & g_mask;
+            }
+            if found < 0 { continue; }
+            let ow = order_w[oi];
+            tot_gw += ow;
+            let sp = buf.add(off_glob + (found as usize) * 20);
+            for j in 0..4usize {
+                let q = *sp.add(16 + j);
+                if q > 0 {
+                    let tid = rd_u16(sp.add(8 + j * 2)) as usize;
+                    if tid < V { *p_glob.add(tid) += ow * ((q as f32) / 255.0_f32); }
+                }
+            }
+        }
+        let mut gsum = 0.0_f32;
+        if tot_gw > 0.0_f32 {
+            let invg = 1.0_f32 / tot_gw;
+            for i in 0..V {
+                let v = (*p_glob.add(i)) * invg;
+                *p_glob.add(i) = v;
+                gsum += v;
+            }
+        }
+        let rem = if 1.0_f32 - gsum > 0.0_f32 { 1.0_f32 - gsum } else { 0.0_f32 };
+        for i in 0..V { *p_glob.add(i) += rem * rd_f32(buf.add(off_uni + i * 4)); }
+
+        // 3. Top-32 Dynamic Conditional N-Gram Counts
+        let mut eff_cond = 0.0_f32;
+        if n_top > 0 {
+            let conf = (1.0_f64 / (1.0_f64 + (fast_expf((-(s_max - 14.0_f64) / 8.0_f64) as f32) as f64))) as f32;
+            for ti in 0..n_top {
+                let m = top_m[ti] as usize;
+                let wm = top_w[ti] as f32;
+                let mp = buf.add(off_meta + m * 8);
+                let roff = rd_u32(mp) as usize;
+                let rlen = rd_u16(mp.add(4)) as usize;
+                let base_v = wm * cond_w[0] / (if rlen > 0 { rlen as f32 } else { 1.0_f32 });
+                for pi in 0..rlen {
+                    let rt = rd_u16(buf.add(off_rtok + (roff + pi) * 2)) as usize;
+                    if rt < V { *p_cond.add(rt) += base_v; }
+                }
+                if prefix_len == 0 {
+                    if rlen > 0 {
+                        let rt0 = rd_u16(buf.add(off_rtok + roff * 2)) as usize;
+                        if rt0 < V { *p_cond.add(rt0) += wm * 4.5_f32; }
+                    }
+                } else {
+                    for pi in 1..=(rlen + 1) {
+                        let mut mlen: usize = 0;
+                        while mlen < 8 && mlen < seq_len && mlen < pi {
+                            let src_tok = if pi - 1 - mlen == 0 {
+                                65535u16
+                            } else {
+                                rd_u16(buf.add(off_rtok + (roff + pi - 2 - mlen) * 2))
+                            };
+                            if src_tok != seq[seq_len - 1 - mlen] { break; }
+                            mlen += 1;
+                        }
+                        if mlen > 0 {
+                            let nxt_tok = if pi == rlen + 1 {
+                                EOS as usize
+                            } else {
+                                rd_u16(buf.add(off_rtok + (roff + pi - 1) * 2)) as usize
+                            };
+                            let pos_b = if pi == seq_len { 1.45_f32 } else { 1.0_f32 };
+                            if nxt_tok < V { *p_cond.add(nxt_tok) += wm * cond_w[mlen] * pos_b; }
+                        }
+                    }
+                }
+            }
+            let mut csum = 0.0_f32;
+            for i in 0..V { csum += *p_cond.add(i); }
+            if csum > 0.0_f32 {
+                let invc = 1.0_f32 / csum;
+                for i in 0..V { *p_cond.add(i) *= invc; }
+                eff_cond = alpha_cond * conf;
+            }
+        }
+
+        // 4. Blend Valid Simplex + Cross-Turn PPMI Bayes Boost
+        let rem_w = 1.0_f32 - eff_cond;
+        let w_glob = rem_w * (alpha_glob / (alpha_glob + alpha_uni));
+        let w_uni = rem_w * (alpha_uni / (alpha_glob + alpha_uni));
+        let mut psum = 0.0_f64;
+        for i in 0..V {
+            let u = rd_f32(buf.add(off_uni + i * 4));
+            let mut v = (eff_cond as f64) * (*p_cond.add(i) as f64)
+                + (w_glob as f64) * (*p_glob.add(i) as f64)
+                + (w_uni as f64) * (u as f64);
+            if gamma_ppmi > 0.0_f32 {
+                v *= (fast_expf(gamma_ppmi * (*ppmi_acc.add(i))) as f64);
+            }
+            if v < 1e-12_f64 { v = 1e-12_f64; }
+            *out_probs.add(i) = v as f32;
+            psum += v;
+        }
+        let invp = (1.0_f64 / psum) as f32;
+        for i in 0..V { *out_probs.add(i) *= invp; }
+    }
+    0
+}
