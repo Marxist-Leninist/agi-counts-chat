@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: MIT
+// Formal Rattle Contracts for SGC5 Generalized Neuro-Symbolic-Counts Architecture
+#![dialect(Rattle)]
+
+pub struct ConvexGateResult {
+    lam_counts_q16: u64,
+    lam_neural_q16: u64,
+    sum_q16: u64,
+}
+
+#[total]
+pub fn sgc5_convex_gate_clamp(raw_q16: u64) -> ConvexGateResult
+    requires { raw_q16 ≤ 65536 }
+    ensures {
+        result.lam_counts_q16 ≥ 1311
+        × result.lam_counts_q16 ≤ 55706
+        × result.lam_counts_q16 + result.lam_neural_q16 ≡ 65536
+        × result.sum_q16 ≡ 65536
+    }
+{
+    let lam: u64 = if raw_q16 < 1311 {
+        1311
+    } else if raw_q16 > 55706 {
+        55706
+    } else {
+        raw_q16
+    };
+    let rem: u64 = 65536 - lam;
+    ConvexGateResult {
+        lam_counts_q16: lam,
+        lam_neural_q16: rem,
+        sum_q16: lam + rem,
+    }
+}
+
+#[total]
+pub fn sgc5_svd32_dot_bound(dim: u64, max_abs_val: u64) -> u64
+    requires {
+        dim ≤ 32
+        × max_abs_val ≤ 127
+    }
+    ensures {
+        result ≡ dim * max_abs_val * max_abs_val
+        × result ≤ 516128
+    }
+{
+    dim * max_abs_val * max_abs_val
+}
+
+#[total]
+pub fn sgc5_algebra_verify_gate(lhs_num: u64, lhs_den: u64, rhs_num: u64, rhs_den: u64) -> u64
+    requires {
+        lhs_num ≤ 1000000
+        × rhs_num ≤ 1000000
+        × lhs_den ≤ 1000000
+        × rhs_den ≤ 1000000
+    }
+    ensures { result ≤ 1 }
+{
+    if lhs_den == 0 {
+        0
+    } else if rhs_den == 0 {
+        0
+    } else if lhs_num * rhs_den == rhs_num * lhs_den {
+        1
+    } else {
+        0
+    }
+}
+
+#[total]
+pub fn sgc5_sandbox_verify_gate(safe_ast: u64, after_pass: u64, n_fixes: u64) -> u64
+    requires {
+        safe_ast ≤ 1
+        × after_pass ≤ 1
+        × n_fixes ≤ 64
+    }
+    ensures { result ≤ 1 }
+{
+    if safe_ast == 1 {
+        if after_pass == 1 {
+            if n_fixes >= 1 { 1 } else { 0 }
+        } else {
+            0
+        }
+    } else {
+        0
+    }
+}
+
+#[total]
+pub fn sgc5_esp32_hybrid_dram_admit(wifi_on: u64, dyadic_ram: u64, sgc5_scratch: u64) -> u64
+    requires {
+        wifi_on ≤ 1
+        × dyadic_ram ≤ 29696
+        × sgc5_scratch ≤ 36864
+    }
+    ensures { result ≤ 335872 }
+{
+    65536 + 24576 + wifi_on * 122880 + dyadic_ram + sgc5_scratch
+}
+
+#[total]
+pub fn main() {
+    let ConvexGateResult { lam_counts_q16: _lc, lam_neural_q16: _ln, sum_q16: _s } =
+        sgc5_convex_gate_clamp(36936);
+    let _b = sgc5_svd32_dot_bound(32, 127);
+    let _a1 = sgc5_algebra_verify_gate(3, 2, 6, 4);
+    let _a0 = sgc5_algebra_verify_gate(3, 0, 6, 4);
+    let _d1 = sgc5_sandbox_verify_gate(1, 1, 2);
+    let _ram = sgc5_esp32_hybrid_dram_admit(1, 29696, 150000);
+}

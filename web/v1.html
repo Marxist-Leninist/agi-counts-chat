@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScAGI Counts-Chat (SGC4) — Zero-Matmul Pure-Counting Offline Chatbot</title>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">0 Neural Networks · 0 Matrix Multiplications · 0 GPU · 100% Client-Side Offline</div>
+        <h1>ScAGI Counts-Chat (SGC4)</h1>
+        <p class="subtitle">
+          A genuinely conversational <b>AGI Counts chatbot</b> built purely from discrete statistical counting —
+          combining <b>Global Multi-Order Suffix Counts (Orders 1–8)</b>, <b>Cross-Turn Word &amp; Bigram PPMI Counts</b>,
+          and <b>Sparse BM25 Inverted Dialogue Memory with Dynamic Top-32 Conditional N-Gram Synthesis</b>
+          over the exact lossless 45.3&nbsp;KiB OpenAI <code>r50k_base</code> BPE tokenizer (<code>V=4096</code>).
+          Handles casual slang, typos (like <code>"what u doing"</code>), and multi-turn follow-ups completely offline in your browser!
+        </p>
+      </div>
+      <div class="hero-links">
+        <a class="btn-link" href="https://huggingface.co/ScAGI/agi-counts-chat" target="_blank" rel="noopener">Hugging Face Weights</a>
+        <a class="btn-link" href="https://github.com/Marxist-Leninist/agi-counts-chat" target="_blank" rel="noopener">GitHub Repo &amp; Code</a>
+        <a class="btn-link" href="https://github.com/Marxist-Leninist/agi-counts-chat/releases/tag/v1.0-counts-chat" target="_blank" rel="noopener">GitHub Release v1.0</a>
+        <a class="btn-link" href="assets/counts_chat_report.json?v=1" target="_blank" rel="noopener">Ablation JSON</a>
+        <a class="btn-link" href="assets/sgc4_qual_receipt.json?v=1" target="_blank" rel="noopener">4-Way Parity JSON</a>
+      </div>
+    </header>
+
+    <section class="stats-strip">
+      <div class="stat-card">
+        <div class="stat-label">Neural Weights / Matmuls</div>
+        <div class="stat-val" style="color:#4ade80;">0 / 0</div>
+        <div class="stat-sub">100% pure discrete counts · zero backprop</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Held-Out Chat Improvement</div>
+        <div class="stat-val" id="statBpb">Loading...</div>
+        <div class="stat-sub" id="statBpbSub">vs v3 Suffix-Only 1.8558 bpb / 60.58 ppl</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Two SGC4 Checkpoints</div>
+        <div class="stat-val" id="statSizes">Loading...</div>
+        <div class="stat-sub">Web (30K turns) &amp; Stock-ESP32 (&lt;2.5 MiB)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">4-Way Bit Parity</div>
+        <div class="stat-val" style="color:#38bdf8;">PASS</div>
+        <div class="stat-sub">Python = Pure Rattle -O3 = C11 = Browser JS</div>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <!-- Left: Interactive Multi-Turn Zero-Matmul Chat -->
+      <section class="panel">
+        <h2>
+          <span>Live Offline Pure-Count Chatbot</span>
+          <span id="loadStatus" class="tag-note">Loading SGC4...</span>
+        </h2>
+
+        <div class="model-switch">
+          <button class="model-btn active" data-ckpt="web">
+            <span class="m-title">1. ScAGI-Counts-Chat-Web (SGC4)</span>
+            <span class="m-meta" id="metaWeb">30,167 counted turns · Full 65K tables</span>
+          </button>
+          <button class="model-btn" data-ckpt="esp32">
+            <span class="m-title">2. ScAGI-Counts-Chat-ESP32 (SGC4)</span>
+            <span class="m-meta" id="metaEsp">4,500 turns · Fits 4 MiB ESP32 Flash!</span>
+          </button>
+        </div>
+
+        <div class="chips" id="presetChips"></div>
+
+        <div class="chat-log" id="chatLog">
+          <div class="msg bot">
+            <div class="bubble">Hi! I'm <b>ScAGI Counts-Chat (SGC4)</b> — running 100% offline in your browser using pure statistical counts with <b>zero neural network weights and zero matrix multiplications</b>. Try typing casual slang like <code>what u doing</code>, <code>hw r u</code>, or multi-turn follow-ups!</div>
+            <div class="msg-meta">System ready · 0 matmuls · OpenAI r50k_base V=4096</div>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <input id="chatInput" type="text" placeholder="Talk to pure AGI Counts (e.g. what u doing, tell me a joke, recommend a sci-fi movie)..." autocomplete="off">
+          <button id="btnSend" class="btn primary">Send</button>
+          <button id="btnClear" class="btn">Clear</button>
+        </div>
+
+        <div class="controls-row">
+          <label><input id="chkSynth" type="checkbox"> Wider Top-32 Synthesis Blend (mixes more n-gram paths)</label>
+          <label>Temp <input id="numTemp" type="number" min="0" max="1.2" step="0.05" value="0.0"></label>
+          <label>Max Tokens <input id="numMaxTok" type="number" min="16" max="128" step="8" value="80"></label>
+        </div>
+      </section>
+
+      <!-- Right: Live Glass-Box Pure-Counting X-Ray Inspector -->
+      <section class="panel">
+        <h2>
+          <span>Glass-Box Counting X-Ray (Live Proof of 0 Matmuls)</span>
+          <span id="xraySpeed" class="tag-pass">0 Matmuls</span>
+        </h2>
+
+        <div class="xray-block">
+          <div class="xray-title">1. Normalized Prompt Count Features (Words + Bigrams + Char 3-Grams)</div>
+          <div id="xrayFeats" class="feat-pills"><span style="font-size:12px;color:#64748b;">Send a message to inspect discrete features &amp; IDF weights.</span></div>
+        </div>
+
+        <div class="xray-block">
+          <div class="xray-title">2. Top Count-Matched Conversations (Sparse BM25 Posting Votes)</div>
+          <div id="xrayTurns"><span style="font-size:12px;color:#64748b;">BM25 pure-count matching turns appear here with exact softmax weights.</span></div>
+        </div>
+
+        <div class="xray-block" style="margin-bottom:0;">
+          <div class="xray-title">3. Step-0 Pure-Count Next-Token Simplex (P_cond + P_global + Cross-Turn PPMI)</div>
+          <div id="xrayProbs"><span style="font-size:12px;color:#64748b;">Top-5 token probabilities over all 4,096 OpenAI r50k_base tokens.</span></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="section-stack">
+      <div class="honesty-note">
+        <b>Scientific Honesty Note:</b> ScAGI Counts-Chat (SGC4) contains <b>zero neural weights, zero matrix multiplications, and zero gradient descent</b>. Every probability is computed strictly from frequency counts, document-frequency IDF counts, cross-turn PPMI co-occurrence counts, and dynamic Top-32 conditional suffix counts. It dramatically beats exact-suffix-only AGI Counts v3 on SHA-256-disjoint held-out conversations and handles casual phrasing, typos, and topic carryover — while still being bounded by what discrete count statistics can represent (unlike neural models, it cannot solve novel multi-step symbolic algebra or code debugging from scratch without explicit count evidence).
+      </div>
+
+      <!-- Held-Out Scientific Ablation Table -->
+      <section class="panel">
+        <h2>
+          <span>Scientific Held-Out Ablation (119 SHA-256-Disjoint Everyday Conversations)</span>
+          <span class="tag-pass">Apples-to-Apples vs Counts v3</span>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pure-Counting Configuration (0 Matmuls)</th>
+                <th>Held-Out bpb (lower = better)</th>
+                <th>Token Perplexity</th>
+                <th>Top-1 Acc %</th>
+                <th>Eval Tokens</th>
+              </tr>
+            </thead>
+            <tbody id="ablationBody">
+              <tr><td colspan="5" style="color:#8ea5c7;">Loading ablation results...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4-Way Bit Parity & Direct Downloads -->
+      <section class="panel">
+        <h2>
+          <span>Live Client-Side 4-Way Bit-Parity Self-Test (Python = Pure Rattle -O3 = C11 = Browser JS)</span>
+          <button id="btnParity" class="btn green">Run Live Parity Self-Test</button>
+        </h2>
+        <div id="parityLog" class="parity-log">Click "Run Live Parity Self-Test" to verify this browser's zero-matmul SGC4 JS engine matches the frozen Python + Pure Rattle (-O3 --no-fallback) + C11 fixtures bit-for-bit across both Web and ESP32 checkpoints.</div>
+      </section>
+
+      <section class="panel">
+        <h2>
+          <span>Download Verified SGC4 Binary Checkpoints &amp; Source Code</span>
+          <span class="tag-note">MIT Code · Apache-2.0 / CC-BY Open Data</span>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Artifact</th>
+                <th>Role &amp; Specs (0 Matmuls)</th>
+                <th>Size</th>
+                <th>Hugging Face</th>
+                <th>Direct Mirror</th>
+              </tr>
+            </thead>
+            <tbody id="dlBody">
+              <tr>
+                <td><code>scagi_counts_chat_web.sgc4</code></td>
+                <td>Full Web/Desktop SGC4 (30,167 counted turns, 65K suffix + 65K feature tables)</td>
+                <td id="dlWebSz">—</td>
+                <td><a href="https://huggingface.co/ScAGI/agi-counts-chat/resolve/main/checkpoints/scagi_counts_chat_web.sgc4" target="_blank" rel="noopener">HF Download</a></td>
+                <td><a href="assets/scagi_counts_chat_web.sgc4?v=1" download>Direct .sgc4</a></td>
+              </tr>
+              <tr>
+                <td><code>scagi_counts_chat_esp32.sgc4</code></td>
+                <td>Stock-ESP32 SGC4 (4,500 turns, 32K suffix + 16K feature tables, fits 4 MiB Flash!)</td>
+                <td id="dlEspSz">—</td>
+                <td><a href="https://huggingface.co/ScAGI/agi-counts-chat/resolve/main/checkpoints/scagi_counts_chat_esp32.sgc4" target="_blank" rel="noopener">HF Download</a></td>
+                <td><a href="assets/scagi_counts_chat_esp32.sgc4?v=1" download>Direct .sgc4</a></td>
+              </tr>
+              <tr>
+                <td><code>tok_r50k_4096.bin</code></td>
+                <td>Shared lossless OpenAI GPT-2 <code>r50k_base</code> closed BPE prefix (V=4096)</td>
+                <td>45.3 KiB</td>
+                <td><a href="https://huggingface.co/ScAGI/agi-counts-chat/resolve/main/checkpoints/tok_r50k_4096.bin" target="_blank" rel="noopener">HF Download</a></td>
+                <td><a href="assets/tok_r50k_4096.bin?v=1" download>Direct .bin</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:10px 0 0;font-size:12.5px;color:#8ea5c7;">
+          Bit-identical HTTPS mirrors:
+          <a href="https://opentransformers.dynv6.net/scagi-counts-chat/">opentransformers.dynv6.net/scagi-counts-chat/</a> &middot;
+          <a href="https://sg1.opentransformers.dynv6.net/scagi-counts-chat/">sg1.opentransformers.dynv6.net/scagi-counts-chat/</a> &middot;
+          <a href="https://sg2.opentransformers.dynv6.net/scagi-counts-chat/">sg2.opentransformers.dynv6.net/scagi-counts-chat/</a> &middot;
+          <a href="https://zqx.lat/scagi-counts-chat/">zqx.lat/scagi-counts-chat/</a>
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      <span>ScAGI Counts-Chat (SGC4) · Pure Zero-Matmul Counting Engine · OpenAI GPT-2 r50k_base V=4096</span>
+      <span><a href="https://huggingface.co/ScAGI/agi-counts-chat" target="_blank" rel="noopener">huggingface.co/ScAGI/agi-counts-chat</a> · <a href="https://github.com/Marxist-Leninist/agi-counts-chat" target="_blank" rel="noopener">github.com/Marxist-Leninist/agi-counts-chat</a></span>
+    </footer>
+  </div>
+
+  <script src="sgc4_engine.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

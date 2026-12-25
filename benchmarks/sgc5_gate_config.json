@@ -1,0 +1,45 @@
+{
+  "schema": "sgc5-adaptive-gate-config-v1",
+  "calibrated_on": "val_unseen_oasst.json (200 turns strictly SHA-256-disjoint from Counts train, Neural train, and Test)",
+  "val_tokens": 9869,
+  "beta_sem": 8.0,
+  "val_beta_sweep_nll": {
+    "0.0": 5.11314,
+    "4.0": 5.11532,
+    "8.0": 5.11936,
+    "12.0": 5.12036,
+    "18.0": 5.12319
+  },
+  "gate_dyadic": {
+    "static_alpha": 0.49,
+    "val_static_nll": 4.55784,
+    "val_adaptive_nll": 4.54654,
+    "val_mean_lambda": 0.4939,
+    "w": [
+      0.125181,
+      0.126784,
+      -0.399395,
+      0.253162,
+      0.133372,
+      0.182711
+    ],
+    "lam_min": 0.02,
+    "lam_max": 0.85
+  },
+  "gate_ts7m": {
+    "static_alpha": 0.56,
+    "val_static_nll": 4.53242,
+    "val_adaptive_nll": 4.52485,
+    "val_mean_lambda": 0.5603,
+    "w": [
+      0.346111,
+      0.18716,
+      -0.282368,
+      0.139509,
+      0.065098,
+      0.096514
+    ],
+    "lam_min": 0.02,
+    "lam_max": 0.85
+  }
+}

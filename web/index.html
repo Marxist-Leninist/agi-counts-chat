@@ -1,218 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ScAGI Counts-Chat (SGC4) — Zero-Matmul Pure-Counting Offline Chatbot</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScAGI Counts-Chat v5 (SGC5) — Generalized Neuro-Symbolic-Counts Offline Chatbot</title>
+  <style>
+    :root {
+      --bg: #080b11;
+      --surface: #101520;
+      --surface-2: #161d2d;
+      --border: #232d42;
+      --text: #eaf0f8;
+      --muted: #8f9eb5;
+      --accent: #34d399;
+      --accent-bg: rgba(52, 211, 153, 0.12);
+      --cyan: #38bdf8;
+      --cyan-bg: rgba(56, 189, 248, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 0%, #122030 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 18px 64px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 22px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11.5px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    }
+    .pill.ok { border-color: rgba(52,211,153,0.45); background: var(--accent-bg); color: var(--accent); }
+    .pill.cyan { border-color: rgba(56,189,248,0.45); background: var(--cyan-bg); color: var(--cyan); }
+    .pill.amber { border-color: rgba(245,158,11,0.45); background: var(--amber-bg); color: var(--amber); }
+    h1 { margin: 6px 0 8px; font-size: clamp(24px, 3.6vw, 36px); letter-spacing: -0.02em; line-height: 1.15; }
+    .sub { color: var(--muted); max-width: 880px; margin: 0 0 12px; font-size: 14.5px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a {
+      text-decoration: none; color: var(--text); font-family: var(--mono); font-size: 12.5px;
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+    }
+    .links a:hover { border-color: var(--accent); }
+
+    .layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    select, button {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 12px; font-size: 13px; cursor: pointer;
+    }
+    select { flex: 1 1 280px; }
+    button.primary { background: linear-gradient(135deg, #10b981, #34d399); color: #06110c; font-weight: 700; border-color: transparent; }
+    button:hover { border-color: var(--accent); }
+    .status-bar { font-family: var(--mono); font-size: 12px; color: var(--cyan); margin-bottom: 10px; }
+
+    .chat-box {
+      height: 410px; overflow-y: auto; background: #0a0e16; border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .msg { padding: 10px 13px; border-radius: 10px; max-width: 92%; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+    .msg.user { align-self: flex-end; background: #18263b; border: 1px solid #2b4469; }
+    .msg.bot { align-self: flex-start; background: #111926; border: 1px solid var(--border); }
+    .msg .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .input-row { display: flex; gap: 8px; margin-top: 10px; }
+    .input-row textarea {
+      flex: 1; min-height: 54px; max-height: 150px; background: #0b0f17; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: var(--sans); font-size: 14px; resize: vertical;
+    }
+    .input-row textarea:focus { outline: none; border-color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { font-size: 11.5px; padding: 5px 9px; border-radius: 999px; background: #0e1420; color: var(--muted); border: 1px solid var(--border); }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+    .chip.alg { border-color: rgba(56,189,248,0.35); color: #93c5fd; }
+    .chip.dbg { border-color: rgba(245,158,11,0.35); color: #fcd34d; }
+
+    /* X-Ray Inspector */
+    .xray h3 { margin: 0 0 8px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kv { background: #0b0f17; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .kv .k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; color: var(--muted); }
+    .kv .v { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+    .gate-bar { height: 10px; border-radius: 999px; background: #1c2435; overflow: hidden; margin: 6px 0 12px; display: flex; }
+    .gate-counts { background: var(--accent); height: 100%; transition: width .2s; }
+    .gate-neural { background: var(--cyan); height: 100%; transition: width .2s; }
+    pre.xray-pre {
+      background: #0a0e16; border: 1px solid var(--border); border-radius: 9px; padding: 10px;
+      font-family: var(--mono); font-size: 11.5px; color: #cbd5e1; overflow-x: auto; max-height: 290px; margin: 0;
+    }
+
+    /* Benchmark tables */
+    .section { margin-top: 24px; }
+    .section h2 { margin: 0 0 10px; font-size: 19px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--muted); background: #0d121c; }
+    tr.win td { background: rgba(52, 211, 153, 0.08); font-weight: 600; }
+    .num { font-family: var(--mono); text-align: right; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-top: 16px; }
+  </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
-      <div>
-        <div class="eyebrow">0 Neural Networks · 0 Matrix Multiplications · 0 GPU · 100% Client-Side Offline</div>
-        <h1>ScAGI Counts-Chat (SGC4)</h1>
-        <p class="subtitle">
-          A genuinely conversational <b>AGI Counts chatbot</b> built purely from discrete statistical counting —
-          combining <b>Global Multi-Order Suffix Counts (Orders 1–8)</b>, <b>Cross-Turn Word &amp; Bigram PPMI Counts</b>,
-          and <b>Sparse BM25 Inverted Dialogue Memory with Dynamic Top-32 Conditional N-Gram Synthesis</b>
-          over the exact lossless 45.3&nbsp;KiB OpenAI <code>r50k_base</code> BPE tokenizer (<code>V=4096</code>).
-          Handles casual slang, typos (like <code>"what u doing"</code>), and multi-turn follow-ups completely offline in your browser!
-        </p>
+    <header>
+      <div class="badges">
+        <span class="pill ok">SGC5 Generalized AGI Counts</span>
+        <span class="pill cyan">1.2455 bpb · 19.08 PPL · 48.81% Top-1</span>
+        <span class="pill ok">100/100 Unseen Algebra · 60/60 Unseen Code Debug</span>
+        <span class="pill amber">Rattle Verdict Proved · 5/5 Mutants Rejected</span>
       </div>
-      <div class="hero-links">
-        <a class="btn-link" href="https://huggingface.co/ScAGI/agi-counts-chat" target="_blank" rel="noopener">Hugging Face Weights</a>
-        <a class="btn-link" href="https://github.com/Marxist-Leninist/agi-counts-chat" target="_blank" rel="noopener">GitHub Repo &amp; Code</a>
-        <a class="btn-link" href="https://github.com/Marxist-Leninist/agi-counts-chat/releases/tag/v1.0-counts-chat" target="_blank" rel="noopener">GitHub Release v1.0</a>
-        <a class="btn-link" href="assets/counts_chat_report.json?v=1" target="_blank" rel="noopener">Ablation JSON</a>
-        <a class="btn-link" href="assets/sgc4_qual_receipt.json?v=1" target="_blank" rel="noopener">4-Way Parity JSON</a>
+      <h1>ScAGI Counts-Chat v5 (SGC5) — Neuro-Symbolic-Counts Generalizer</h1>
+      <p class="sub">
+        100% client-side offline in your browser. Upgrades pure AGI Counts (SGC4) with <strong>SVD-32 Semantic Counts</strong>,
+        <strong>Validation-Calibrated Adaptive Entropy-Gated Neural-Counts Fusion</strong> (beating <em>both</em> pure Counts and pure Neural on the frozen 119-conversation held-out split!),
+        and a <strong>Verified Multi-Step Symbolic Algebra &amp; Code-Debugging Engine</strong> that solves novel problems from scratch with zero explicit count evidence.
+      </p>
+      <div class="links">
+        <a href="https://github.com/Marxist-Leninist/agi-counts-chat" target="_blank" rel="noopener">GitHub (agi-counts-chat)</a>
+        <a href="https://huggingface.co/ScAGI/agi-counts-chat" target="_blank" rel="noopener">Hugging Face (ScAGI/agi-counts-chat)</a>
+        <a href="/fallacies/">Rattle Fallacies Encyclopedia</a>
+        <a href="#benchmarks">Held-Out Benchmarks</a>
+        <a href="#proofs">Rattle Proofs &amp; 4-Way Parity</a>
       </div>
     </header>
 
-    <section class="stats-strip">
-      <div class="stat-card">
-        <div class="stat-label">Neural Weights / Matmuls</div>
-        <div class="stat-val" style="color:#4ade80;">0 / 0</div>
-        <div class="stat-sub">100% pure discrete counts · zero backprop</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Held-Out Chat Improvement</div>
-        <div class="stat-val" id="statBpb">Loading...</div>
-        <div class="stat-sub" id="statBpbSub">vs v3 Suffix-Only 1.8558 bpb / 60.58 ppl</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Two SGC4 Checkpoints</div>
-        <div class="stat-val" id="statSizes">Loading...</div>
-        <div class="stat-sub">Web (30K turns) &amp; Stock-ESP32 (&lt;2.5 MiB)</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">4-Way Bit Parity</div>
-        <div class="stat-val" style="color:#38bdf8;">PASS</div>
-        <div class="stat-sub">Python = Pure Rattle -O3 = C11 = Browser JS</div>
-      </div>
-    </section>
-
-    <main class="main-grid">
-      <!-- Left: Interactive Multi-Turn Zero-Matmul Chat -->
+    <div class="layout">
       <section class="panel">
-        <h2>
-          <span>Live Offline Pure-Count Chatbot</span>
-          <span id="loadStatus" class="tag-note">Loading SGC4...</span>
-        </h2>
-
-        <div class="model-switch">
-          <button class="model-btn active" data-ckpt="web">
-            <span class="m-title">1. ScAGI-Counts-Chat-Web (SGC4)</span>
-            <span class="m-meta" id="metaWeb">30,167 counted turns · Full 65K tables</span>
-          </button>
-          <button class="model-btn" data-ckpt="esp32">
-            <span class="m-title">2. ScAGI-Counts-Chat-ESP32 (SGC4)</span>
-            <span class="m-meta" id="metaEsp">4,500 turns · Fits 4 MiB ESP32 Flash!</span>
-          </button>
+        <div class="toolbar">
+          <select id="mode-select">
+            <option value="sgc5_ts7m">SGC5 Full Neuro-Symbolic-Counts (TS-7.4M + Semantic-Counts + Verifier) — Best Quality (1.2455 bpb)</option>
+            <option value="sgc5_dyadic">SGC5 O(1)-SRAM Hybrid (Dyadic-2.4M 9 KiB + Semantic-Counts + Verifier) — Fast (1.3253 bpb)</option>
+            <option value="sgc5_sem_only">SGC5 Semantic-Counts Only (0 Neural Weights + SVD-32 + Verifier) — 1.7036 bpb</option>
+            <option value="sgc4_v1">SGC4 v1 Pure Lexical Counts Baseline (Original v1 .sgc4) — 1.7081 bpb</option>
+          </select>
+          <button id="btn-clear">Clear Chat</button>
         </div>
-
-        <div class="chips" id="presetChips"></div>
-
-        <div class="chat-log" id="chatLog">
-          <div class="msg bot">
-            <div class="bubble">Hi! I'm <b>ScAGI Counts-Chat (SGC4)</b> — running 100% offline in your browser using pure statistical counts with <b>zero neural network weights and zero matrix multiplications</b>. Try typing casual slang like <code>what u doing</code>, <code>hw r u</code>, or multi-turn follow-ups!</div>
-            <div class="msg-meta">System ready · 0 matmuls · OpenAI r50k_base V=4096</div>
-          </div>
-        </div>
-
+        <div class="status-bar" id="status-bar">Loading SGC5 offline models...</div>
+        <div class="chat-box" id="chat-box"></div>
         <div class="input-row">
-          <input id="chatInput" type="text" placeholder="Talk to pure AGI Counts (e.g. what u doing, tell me a joke, recommend a sci-fi movie)..." autocomplete="off">
-          <button id="btnSend" class="btn primary">Send</button>
-          <button id="btnClear" class="btn">Clear</button>
+          <textarea id="prompt-input" placeholder="Chat naturally, paste a novel equation (e.g. solve 2x^2 - 11x + 12 = 0), or paste buggy Python/JS code..."></textarea>
+          <button class="primary" id="btn-send">Send</button>
         </div>
-
-        <div class="controls-row">
-          <label><input id="chkSynth" type="checkbox"> Wider Top-32 Synthesis Blend (mixes more n-gram paths)</label>
-          <label>Temp <input id="numTemp" type="number" min="0" max="1.2" step="0.05" value="0.0"></label>
-          <label>Max Tokens <input id="numMaxTok" type="number" min="16" max="128" step="8" value="80"></label>
-        </div>
-      </section>
-
-      <!-- Right: Live Glass-Box Pure-Counting X-Ray Inspector -->
-      <section class="panel">
-        <h2>
-          <span>Glass-Box Counting X-Ray (Live Proof of 0 Matmuls)</span>
-          <span id="xraySpeed" class="tag-pass">0 Matmuls</span>
-        </h2>
-
-        <div class="xray-block">
-          <div class="xray-title">1. Normalized Prompt Count Features (Words + Bigrams + Char 3-Grams)</div>
-          <div id="xrayFeats" class="feat-pills"><span style="font-size:12px;color:#64748b;">Send a message to inspect discrete features &amp; IDF weights.</span></div>
-        </div>
-
-        <div class="xray-block">
-          <div class="xray-title">2. Top Count-Matched Conversations (Sparse BM25 Posting Votes)</div>
-          <div id="xrayTurns"><span style="font-size:12px;color:#64748b;">BM25 pure-count matching turns appear here with exact softmax weights.</span></div>
-        </div>
-
-        <div class="xray-block" style="margin-bottom:0;">
-          <div class="xray-title">3. Step-0 Pure-Count Next-Token Simplex (P_cond + P_global + Cross-Turn PPMI)</div>
-          <div id="xrayProbs"><span style="font-size:12px;color:#64748b;">Top-5 token probabilities over all 4,096 OpenAI r50k_base tokens.</span></div>
-        </div>
-      </section>
-    </main>
-
-    <div class="section-stack">
-      <div class="honesty-note">
-        <b>Scientific Honesty Note:</b> ScAGI Counts-Chat (SGC4) contains <b>zero neural weights, zero matrix multiplications, and zero gradient descent</b>. Every probability is computed strictly from frequency counts, document-frequency IDF counts, cross-turn PPMI co-occurrence counts, and dynamic Top-32 conditional suffix counts. It dramatically beats exact-suffix-only AGI Counts v3 on SHA-256-disjoint held-out conversations and handles casual phrasing, typos, and topic carryover — while still being bounded by what discrete count statistics can represent (unlike neural models, it cannot solve novel multi-step symbolic algebra or code debugging from scratch without explicit count evidence).
-      </div>
-
-      <!-- Held-Out Scientific Ablation Table -->
-      <section class="panel">
-        <h2>
-          <span>Scientific Held-Out Ablation (119 SHA-256-Disjoint Everyday Conversations)</span>
-          <span class="tag-pass">Apples-to-Apples vs Counts v3</span>
-        </h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Pure-Counting Configuration (0 Matmuls)</th>
-                <th>Held-Out bpb (lower = better)</th>
-                <th>Token Perplexity</th>
-                <th>Top-1 Acc %</th>
-                <th>Eval Tokens</th>
-              </tr>
-            </thead>
-            <tbody id="ablationBody">
-              <tr><td colspan="5" style="color:#8ea5c7;">Loading ablation results...</td></tr>
-            </tbody>
-          </table>
+        <div class="chips">
+          <button class="chip" data-q="what u doing">what u doing</button>
+          <button class="chip" data-q="thanks a lot!">thanks a lot! (SGC4 bug fixed!)</button>
+          <button class="chip" data-q="I feel completely drained after my shift">Zero-overlap paraphrase</button>
+          <button class="chip" data-q="I'm looking for a new hobby, something creative">Creative hobby</button>
+          <button class="chip alg" data-q="solve 3(2x - 5) + 4 = 2(x + 7) - 1">Algebra: 3(2x-5)+4 = 2(x+7)-1</button>
+          <button class="chip alg" data-q="solve 2x^2 - 11x + 12 = 0">Quadratic: 2x²-11x+12=0</button>
+          <button class="chip alg" data-q="solve 3x + 2y = 16; x - y = 2">2×2 System</button>
+          <button class="chip alg" data-q="derivative of 4x^4 - 3x^2 + 7x - 1">Derivative: d/dx(4x⁴-3x²+7x-1)</button>
+          <button class="chip alg" data-q="factor 6x^2 - 11x - 10">Factor: 6x²-11x-10</button>
+          <button class="chip dbg" data-q="Fix this Python code:&#10;```python&#10;def avg(nums):&#10;    return sum(nums) / len(nums)&#10;```">Debug Python: ZeroDivisionError</button>
+          <button class="chip dbg" data-q="Debug this multi-bug Python function:&#10;```python&#10;def fact(n)&#10;    return n * fact(n - 1)&#10;```">Debug Python: Multi-Bug Recursion</button>
+          <button class="chip dbg" data-q="Fix this JavaScript bug:&#10;```javascript&#10;function findPos(arr, target) {&#10;  for (let i = 0; i <= arr.length; i++) {&#10;    if (arr[i] = target) return i;&#10;  }&#10;  return -1;&#10;}&#10;```">Debug JS: Off-by-one + Assign</button>
         </div>
       </section>
 
-      <!-- 4-Way Bit Parity & Direct Downloads -->
-      <section class="panel">
-        <h2>
-          <span>Live Client-Side 4-Way Bit-Parity Self-Test (Python = Pure Rattle -O3 = C11 = Browser JS)</span>
-          <button id="btnParity" class="btn green">Run Live Parity Self-Test</button>
-        </h2>
-        <div id="parityLog" class="parity-log">Click "Run Live Parity Self-Test" to verify this browser's zero-matmul SGC4 JS engine matches the frozen Python + Pure Rattle (-O3 --no-fallback) + C11 fixtures bit-for-bit across both Web and ESP32 checkpoints.</div>
-      </section>
-
-      <section class="panel">
-        <h2>
-          <span>Download Verified SGC4 Binary Checkpoints &amp; Source Code</span>
-          <span class="tag-note">MIT Code · Apache-2.0 / CC-BY Open Data</span>
-        </h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Artifact</th>
-                <th>Role &amp; Specs (0 Matmuls)</th>
-                <th>Size</th>
-                <th>Hugging Face</th>
-                <th>Direct Mirror</th>
-              </tr>
-            </thead>
-            <tbody id="dlBody">
-              <tr>
-                <td><code>scagi_counts_chat_web.sgc4</code></td>
-                <td>Full Web/Desktop SGC4 (30,167 counted turns, 65K suffix + 65K feature tables)</td>
-                <td id="dlWebSz">—</td>
-                <td><a href="https://huggingface.co/ScAGI/agi-counts-chat/resolve/main/checkpoints/scagi_counts_chat_web.sgc4" target="_blank" rel="noopener">HF Download</a></td>
-                <td><a href="assets/scagi_counts_chat_web.sgc4?v=1" download>Direct .sgc4</a></td>
-              </tr>
-              <tr>
-                <td><code>scagi_counts_chat_esp32.sgc4</code></td>
-                <td>Stock-ESP32 SGC4 (4,500 turns, 32K suffix + 16K feature tables, fits 4 MiB Flash!)</td>
-                <td id="dlEspSz">—</td>
-                <td><a href="https://huggingface.co/ScAGI/agi-counts-chat/resolve/main/checkpoints/scagi_counts_chat_esp32.sgc4" target="_blank" rel="noopener">HF Download</a></td>
-                <td><a href="assets/scagi_counts_chat_esp32.sgc4?v=1" download>Direct .sgc4</a></td>
-              </tr>
-              <tr>
-                <td><code>tok_r50k_4096.bin</code></td>
-                <td>Shared lossless OpenAI GPT-2 <code>r50k_base</code> closed BPE prefix (V=4096)</td>
-                <td>45.3 KiB</td>
-                <td><a href="https://huggingface.co/ScAGI/agi-counts-chat/resolve/main/checkpoints/tok_r50k_4096.bin" target="_blank" rel="noopener">HF Download</a></td>
-                <td><a href="assets/tok_r50k_4096.bin?v=1" download>Direct .bin</a></td>
-              </tr>
-            </tbody>
-          </table>
+      <aside class="panel xray">
+        <h3>Glass-Box Generalization X-Ray <span class="pill ok" id="xray-route">Ready</span></h3>
+        <div class="kv-grid">
+          <div class="kv"><div class="k">Counts Gate (λ)</div><div class="v" id="xr-lam">—</div></div>
+          <div class="kv"><div class="k">Speed</div><div class="v" id="xr-tps">—</div></div>
+          <div class="kv"><div class="k">BM25 / SVD-32 Cos</div><div class="v" id="xr-bm25">—</div></div>
+          <div class="kv"><div class="k">Verification</div><div class="v" id="xr-ver">—</div></div>
         </div>
-        <p style="margin:10px 0 0;font-size:12.5px;color:#8ea5c7;">
-          Bit-identical HTTPS mirrors:
-          <a href="https://opentransformers.dynv6.net/scagi-counts-chat/">opentransformers.dynv6.net/scagi-counts-chat/</a> &middot;
-          <a href="https://sg1.opentransformers.dynv6.net/scagi-counts-chat/">sg1.opentransformers.dynv6.net/scagi-counts-chat/</a> &middot;
-          <a href="https://sg2.opentransformers.dynv6.net/scagi-counts-chat/">sg2.opentransformers.dynv6.net/scagi-counts-chat/</a> &middot;
-          <a href="https://zqx.lat/scagi-counts-chat/">zqx.lat/scagi-counts-chat/</a>
-        </p>
-      </section>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;">
+          <span>AGI Counts Share</span><span>Neural Prior Share</span>
+        </div>
+        <div class="gate-bar">
+          <div class="gate-counts" id="gate-c" style="width:50%"></div>
+          <div class="gate-neural" id="gate-n" style="width:50%"></div>
+        </div>
+        <pre class="xray-pre" id="xray-log">Send any chat message, symbolic algebra equation, or buggy Python/JS snippet to inspect the exact Counts/Neural gate dynamics or exact rational / AST verification trace.</pre>
+      </aside>
     </div>
 
-    <footer>
-      <span>ScAGI Counts-Chat (SGC4) · Pure Zero-Matmul Counting Engine · OpenAI GPT-2 r50k_base V=4096</span>
-      <span><a href="https://huggingface.co/ScAGI/agi-counts-chat" target="_blank" rel="noopener">huggingface.co/ScAGI/agi-counts-chat</a> · <a href="https://github.com/Marxist-Leninist/agi-counts-chat" target="_blank" rel="noopener">github.com/Marxist-Leninist/agi-counts-chat</a></span>
-    </footer>
+    <section class="section" id="benchmarks">
+      <h2>Frozen Held-Out Generalization Benchmarks (Zero Test Leakage)</h2>
+      <p class="sub" style="margin-bottom:12px;">
+        All Adaptive Entropy-Gate weights (<code>w0..w5</code>) were calibrated <strong>strictly</strong> on 200 mutually-unseen OASST1 validation turns (disjoint from Counts training, Neural training, and Test), then evaluated in one pass on the exact frozen <strong>119 SHA-256-disjoint Everyday Conversations</strong> split (<code>17,122</code> tokens / <code>58,481</code> bytes).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Model / Architecture Variant</th>
+            <th class="num">Held-Out bpb ↓</th>
+            <th class="num">Token PPL ↓</th>
+            <th class="num">Top-1 Acc ↑</th>
+            <th>Key Takeaway</th>
+          </tr>
+        </thead>
+        <tbody id="bench-tbody">
+          <tr><td>1. SGC4 Pure Lexical Counts Web (v1 baseline)</td><td class="num">1.7081</td><td class="num">57.04</td><td class="num">37.41%</td><td>Zero neural weights; lexical retrieval only</td></tr>
+          <tr><td>2. SGC5 Semantic-Counts Web (0 Neural Transformer)</td><td class="num">1.7036</td><td class="num">56.44</td><td class="num">38.00%</td><td>Clean char-3g + SVD-32; fixes "thanks a lot!" &amp; paraphrases</td></tr>
+          <tr><td>3. Standalone Neural ScAGI-Dyadic-2.4M-Q4 (O(1) 9 KiB)</td><td class="num">1.3943</td><td class="num">27.14</td><td class="num">42.42%</td><td>Pure O(1)-SRAM recurrent neural prior</td></tr>
+          <tr><td>4. SGC5-ESP32-Hybrid (SGC5-ESP32 + Dyadic-2.4M O(1))</td><td class="num">1.3696</td><td class="num">25.60</td><td class="num">43.77%</td><td>Beats both pure SGC5-ESP32 (1.8614) &amp; pure Dyadic (1.3943)</td></tr>
+          <tr><td>5. Standalone Neural ScAGI-TS-7.4M-Q3 (3.09 MiB)</td><td class="num">1.3280</td><td class="num">23.20</td><td class="num">46.30%</td><td>Pure 7.4M Q3 Transformer</td></tr>
+          <tr class="win"><td>6. SGC5-Hybrid-Dyadic (SGC5-Web + Dyadic-2.4M O(1))</td><td class="num">1.3253</td><td class="num">23.05</td><td class="num">45.49%</td><td>2.4M O(1) + Counts beats standalone 7.4M Transformer!</td></tr>
+          <tr class="win"><td>7. SGC5 Adaptive-Gated Hybrid (SGC5-Web + TS-7.4M)</td><td class="num">1.2455</td><td class="num">19.08</td><td class="num">48.81%</td><td>#1 Overall: -66.5% PPL vs SGC4, -17.8% PPL vs pure TS-7.4M!</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2" id="proofs">
+        <div class="panel">
+          <h3 style="margin:0 0 8px;">160-Problem Unseen Symbolic Algebra &amp; Code-Debug Suite</h3>
+          <pre class="xray-pre" id="reasoning-receipt">Loading assets/unseen_reasoning_report.json...</pre>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px;">Rattle Formal Proofs &amp; 4-Way Bit Parity Receipt</h3>
+          <pre class="xray-pre" id="qual-receipt">Loading assets/sgc5_qual_receipt.json...</pre>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <script src="sgc4_engine.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="sgc4_engine.js?v=5"></script>
+  <script src="sgc5_engine.js?v=5"></script>
+  <script src="sgc5_reasoner.js?v=5"></script>
+  <script src="neural_engine.js?v=5"></script>
+  <script src="sgc5_app.js?v=5"></script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+{
+  "schema": "sgc5-unseen-reasoning-benchmark-v1",
+  "elapsed_sec": 0.37,
+  "algebra_unseen_100": {
+    "python_verified_pass": 100,
+    "total": 100,
+    "pass_rate_pct": 100.0,
+    "js_verified_pass": 100,
+    "python_js_exact_match": 100,
+    "by_family": {
+      "nested_linear": "10/10",
+      "quadratic_rational": "10/10",
+      "quadratic_radical": "10/10",
+      "quadratic_complex": "10/10",
+      "system_2x2": "10/10",
+      "system_3x3": "10/10",
+      "factoring": "10/10",
+      "derivative": "10/10",
+      "definite_integral": "10/10",
+      "cubic_and_mixed": "10/10"
+    }
+  },
+  "code_debug_unseen_60": {
+    "original_confirmed_failing": 60,
+    "patched_sandbox_verified_pass": 60,
+    "total": 60,
+    "pass_rate_pct": 100.0,
+    "by_family": {
+      "div_by_zero": "5/5",
+      "off_by_one": "5/5",
+      "name_typo": "5/5",
+      "mutable_default": "5/5",
+      "missing_return": "5/5",
+      "missing_base_case": "5/5",
+      "diverging_recursion": "5/5",
+      "wrong_prod_init": "5/5",
+      "max_neg_init": "5/5",
+      "mutate_while_iter": "5/5",
+      "test_driven_logic": "5/5",
+      "multi_bug_3x": "5/5"
+    }
+  }
+}

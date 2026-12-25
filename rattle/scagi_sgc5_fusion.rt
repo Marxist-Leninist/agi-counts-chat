@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: MIT
+// Pure Rattle (-O3 --no-fallback) SGC5 SVD-32 Dot Batch & Adaptive Convex Fusion Kernel
+#![targets("x86_64-linux")]
+
+#[inline(always)]
+fn fast_expf_s5(x_in: f32) -> f32 {
+    let x = if x_in < -88.0_f32 { -88.0_f32 } else if x_in > 88.0_f32 { 88.0_f32 } else { x_in };
+    let kf = x * 1.4426950408889634_f32;
+    let k = if kf >= 0.0_f32 { (kf + 0.5_f32) as i32 } else { (kf - 0.5_f32) as i32 };
+    let kd = k as f32;
+    let r = (x - kd * 0.693359375_f32) + kd * 2.12194440e-4_f32;
+    let p = 1.0_f32 + r * (1.0_f32 + r * (0.5_f32 + r * (0.16666667_f32
+        + r * (0.041666668_f32 + r * (0.008333334_f32 + r * 0.0013888889_f32)))));
+    let bits: u32 = ((k + 127) as u32) << 23;
+    let pow2: f32 = unsafe { *(&bits as *const u32 as *const f32) };
+    p * pow2
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn rattle_sgc5_svd32_dot_batch(
+    u_i8: *const i8,
+    q_i8: *const i8,
+    out_dots: *mut i32,
+    n_turns: usize,
+) -> i32 {
+    let mut m: usize = 0;
+    let mut best_dot: i32 = -1000000;
+    while m < n_turns {
+        let base = m * 32;
+        let mut acc: i32 = 0;
+        let mut j: usize = 0;
+        while j < 32 {
+            let uv: i8 = *(((u_i8 as usize) + base + j) as *const i8);
+            let qv: i8 = *(((q_i8 as usize) + j) as *const i8);
+            acc = acc + (uv as i32) * (qv as i32);
+            j = j + 1;
+        }
+        *(((out_dots as usize) + m * 4) as *mut i32) = acc;
+        if acc > best_dot { best_dot = acc; }
+        m = m + 1;
+    }
+    best_dot
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn rattle_sgc5_adaptive_fuse_step(
+    p_counts: *const f32,
+    p_neural: *const f32,
+    weights: *const f32,
+    h_n: f32,
+    h_c: f32,
+    log_smax: f32,
+    sem_cos: f32,
+    p_n_max: f32,
+    out_probs: *mut f32,
+    vocab: usize,
+) -> f32 {
+    let w0 = *((weights as usize) as *const f32);
+    let w1 = *(((weights as usize) + 4) as *const f32);
+    let w2 = *(((weights as usize) + 8) as *const f32);
+    let w3 = *(((weights as usize) + 12) as *const f32);
+    let w4 = *(((weights as usize) + 16) as *const f32);
+    let w5 = *(((weights as usize) + 20) as *const f32);
+    let z = w0 + w1 * h_n + w2 * h_c + w3 * log_smax + w4 * sem_cos + w5 * p_n_max;
+    let zc = if z < -20.0_f32 { -20.0_f32 } else if z > 20.0_f32 { 20.0_f32 } else { z };
+    let sig = 1.0_f32 / (1.0_f32 + fast_expf_s5(-zc));
+    let lam = if sig < 0.02_f32 { 0.02_f32 } else if sig > 0.85_f32 { 0.85_f32 } else { sig };
+    let one_m = 1.0_f32 - lam;
+    let mut i: usize = 0;
+    while i < vocab {
+        let pc = *(((p_counts as usize) + i * 4) as *const f32);
+        let pn = *(((p_neural as usize) + i * 4) as *const f32);
+        *(((out_probs as usize) + i * 4) as *mut f32) = lam * pc + one_m * pn;
+        i = i + 1;
+    }
+    lam
+}

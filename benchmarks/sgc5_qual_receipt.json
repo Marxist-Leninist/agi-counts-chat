@@ -1,0 +1,38 @@
+{
+  "schema": "scagi-counts-chat-sgc5-4way-qual-v1",
+  "created_utc": "2026-12-25T19:34:27Z",
+  "rattle_proofs": {
+    "Sgc5Generalization_antt_sha256": "99acb485202b61d70d6c4343e5c48c6261b34889cfe194970d6222c5551350ea",
+    "sgc5_contracts_rt_sha256": "04f05889dcb5c3618a7c32139126fa3726f0b34020b14624881ff69f7708837f",
+    "theorem_rc": 0,
+    "typing_rc": 0,
+    "unconditional_verdict_elf_rc": 0,
+    "verdict_elf_sha256": "523a7c3c8b30cdda356e112730ae1fadf2e28e55b1f0604cf33d048e7d747df9",
+    "negative_mutants_rejected": "5/5"
+  },
+  "four_way_parity": {
+    "svd32_28900_turns_exact_i32": "5/5",
+    "rattle_o3_svd32_ms_per_query": 1.873,
+    "rattle_o3_fuse_ms_per_step": 0.0316,
+    "rattle_o3_fuse_max_abs_diff": 0.0,
+    "c11_werror_fuse_max_abs_diff": 0.0,
+    "browser_js_svd32_exact": "5/5",
+    "browser_js_sgc5_argmax_exact": "5/5",
+    "browser_js_max_prob_diff": 6e-08,
+    "lam_parity": {
+      "python": 0.6324041,
+      "rattle_o3": 0.6324041,
+      "c11_werror": 0.6324041
+    }
+  },
+  "artifacts_sha256": {
+    "scagi_counts_v5_web.sgc4": "7274694f567e9de5915eab8ae2d47b0ac7f55085ed07e81d1f50a9e56b8b8d12",
+    "scagi_counts_v5_web.sgs5": "103f160f12a1b65a72624759e6d846e93c95c4ff2dd7e528cd0e3248675f65b4",
+    "scagi_counts_v5_esp32.sgc4": "955a8a8204dbc5cf9e118e1034bfe0af0140877cf58e0457b5e997fbb496208e",
+    "scagi_counts_v5_esp32.sgs5": "ee694e17ef6f3f584962552f5920ee9893a1c02209ddd71b3ac4b9996e78edaa",
+    "libscagi_sgc5_rattle.so": "c65c87eb98dd64a14c7fd2f5fc862d6054da1ac58241b863a9ca257421aef73e",
+    "libscagi_sgc5_c.so": "65403ec2bb23397395c3e07d56d3afe977098a0277be909daac8025929b0e664",
+    "sgc5_engine.js": "e276094cd556c7d2d299b392fa6acb06453544a5721cb6dd294ba512c0fdb13c",
+    "sgc5_reasoner.js": "c2f6bdb147c39231cae1c97348fd7ab699469c191c6c1144e791ef2065259014"
+  }
+}
