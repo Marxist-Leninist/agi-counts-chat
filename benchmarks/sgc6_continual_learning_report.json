@@ -1,0 +1,406 @@
+{
+  "schema": "sgc6-continual-learning-report-v1",
+  "n_unseen_facts": 50,
+  "n_queries_total": 100,
+  "gradient_steps": 0,
+  "neural_weights_modified": 0,
+  "total_insert_ms_50_facts": 11.576,
+  "avg_insert_ms_per_fact": 0.2315,
+  "recall_accuracy": {
+    "neural_only_10m_direct": "0/50 (0.0%)",
+    "neural_only_10m_paraphrase": "0/50 (0.0%)",
+    "neural_only_10m_overall": "0/100",
+    "sgc6_base_no_episodic_overall": "0/100",
+    "sgc6_online_episodic_direct": "49/50 (98.0%)",
+    "sgc6_online_episodic_paraphrase": "41/50 (82.0%)",
+    "sgc6_online_episodic_overall": "90/100"
+  },
+  "gate_dynamics": {
+    "mean_gate_without_episodic": 0.0795,
+    "mean_gate_with_episodic": 1.0759
+  },
+  "catastrophic_forgetting_check": {
+    "frozen_test_before_teaching": {
+      "bpb": 1.0044,
+      "tok_ppl": 10.78,
+      "top1_acc_pct": 53.25,
+      "eval_tokens": 17122,
+      "eval_bytes": 58481,
+      "mean_gate_g": 0.0914
+    },
+    "frozen_test_after_50_facts": {
+      "bpb": 1.0044,
+      "tok_ppl": 10.78,
+      "top1_acc_pct": 53.25,
+      "eval_tokens": 17122,
+      "eval_bytes": 58481,
+      "mean_gate_g": 0.0914
+    },
+    "delta_bpb": 0.0,
+    "false_episodic_triggers_on_455_test_turns": "0/455"
+  },
+  "continual_learning_samples": [
+    {
+      "fact": "The vault passphrase for EvalVault-501 is indigo-horizon-59.",
+      "q_direct": "What is the vault passphrase for EvalVault-501?",
+      "q_paraphrase": "Remind me of EvalVault-501's passphrase.",
+      "expected_value": "indigo-horizon-59",
+      "neural_only_reply": "The vault password for EvalVID-501 is 1.5.",
+      "sgc6_episodic_direct_reply": "The vault passphrase for EvalVault-501 is indigo-horizon-59.",
+      "sgc6_episodic_para_reply": "The vault password, EvalVault-501 is indigo-horizon-59.",
+      "direct_hit": true,
+      "para_hit": true,
+      "mean_gate_g": 1.0654,
+      "s_ep": 34.61
+    },
+    {
+      "fact": "The diagnostic port for EvalLab-508 is 4137.",
+      "q_direct": "What is the diagnostic port for EvalLab-508?",
+      "q_paraphrase": "Which port does EvalLab-508 listen on?",
+      "expected_value": "4137",
+      "neural_only_reply": "The diagnostic port for EvalLA is 389.",
+      "sgc6_episodic_direct_reply": "The diagnostic port for EvalLab-508 is 4137.",
+      "sgc6_episodic_para_reply": "The diagnostic port for EvalLab-508 is 4137.",
+      "direct_hit": true,
+      "para_hit": true,
+      "mean_gate_g": 1.0902,
+      "s_ep": 34.79
+    },
+    {
+      "fact": "The chief curator of EvalOrb-515 is Callum Thorne.",
+      "q_direct": "Who is the chief curator of EvalOrb-515?",
+      "q_paraphrase": "Tell me who runs EvalOrb-515.",
+      "expected_value": "Callum Thorne",
+      "neural_only_reply": "The Second Amurm of Evalon is the British Empire.",
+      "sgc6_episodic_direct_reply": "The chief curator of EvalOrb-515 is Callum Thorne.",
+      "sgc6_episodic_para_reply": "The chief curator of EvalOrb-515 is Callum Thorne.",
+      "direct_hit": true,
+      "para_hit": true,
+      "mean_gate_g": 1.0387,
+      "s_ep": 34.44
+    },
+    {
+      "fact": "The thermal threshold for EvalPerson-522 is 142 degrees.",
+      "q_direct": "What is the thermal threshold for EvalPerson-522?",
+      "q_paraphrase": "At how many degrees does EvalPerson-522 trigger?",
+      "expected_value": "142",
+      "neural_only_reply": "Thermal thriller for EvalPal is the foundation of Evaluating Evaluate Evaluating Evaluate Eval",
+      "sgc6_episodic_direct_reply": "The thermal threshold for EvalPerson-522 is 142 degrees.",
+      "sgc6_episodic_para_reply": "The thermal threshold for EvalPerson-522 is 142 degrees.",
+      "direct_hit": true,
+      "para_hit": true,
+      "mean_gate_g": 1.0607,
+      "s_ep": 35.51
+    },
+    {
+      "fact": "The primary fuel of EvalPort-529 is deuterium plasma.",
+      "q_direct": "What is the primary fuel of EvalPort-529?",
+      "q_paraphrase": "What fuel does EvalPort-529 run on?",
+      "expected_value": "deuterium plasma",
+      "neural_only_reply": "The primary fuel of EvalPort is the battery-in electric current, which is a gas-in-in-in-in-in-",
+      "sgc6_episodic_direct_reply": "The primary fuel of EvalPort-529 is deuterium plasma.",
+      "sgc6_episodic_para_reply": "The primary fuel of EvalPort-529 is deuterium plasma.",
+      "direct_hit": true,
+      "para_hit": true,
+      "mean_gate_g": 1.0819,
+      "s_ep": 34.44
+    },
+    {
+      "fact": "The vault passphrase for EvalAnimal-536 is obsidian-pendulum-25.",
+      "q_direct": "What is the vault passphrase for EvalAnimal-536?",
+      "q_paraphrase": "Remind me of EvalAnimal-536's passphrase.",
+      "expected_value": "obsidian-pendulum-25",
+      "neural_only_reply": "The vault password for Evaluating Evaluate Evaluate Evaluate Evaluate Evaluate Evaluate E",
+      "sgc6_episodic_direct_reply": "The vault passphrase for EvalAnimal-536 is obsidian-pendulum-25.",
+      "sgc6_episodic_para_reply": "The vault password, I have a reminder for Evaluasive, and Fitbit Coach. You can find them in your area to rem",
+      "direct_hit": true,
+      "para_hit": false,
+      "mean_gate_g": 1.0568,
+      "s_ep": 35.51
+    }
+  ],
+  "live_general_chat_samples": [
+    {
+      "prompt": "what u doing",
+      "neural_only_10m": "I am a language model, I am not able to answer the question. I am an AI language model, I am not capable of answering questions, but I am not able to answer the question.",
+      "sgc6_countres_10m": "I am a language model, I do not have personal preferences. However, I can answer questions, provide information about the question and the context of the question.",
+      "meta": {
+        "tokens": 36,
+        "mean_gate_g": 0.0626,
+        "max_gate_g": 0.1572,
+        "ep_active": false,
+        "s_ep": 0.0
+      }
+    },
+    {
+      "prompt": "hw r u",
+      "neural_only_10m": "Hello! How can I help you today?",
+      "sgc6_countres_10m": "Here is a list of the following items:\n\n- 2\n- 4\n- 5\n- 5\n- 5\n- 5\n- 5\n- 5\n- 5\n- 5\n- 5\n- 5\n- 5\n- 5\n- 5\n- 5\n- 5\n-",
+      "meta": {
+        "tokens": 64,
+        "mean_gate_g": 0.0576,
+        "max_gate_g": 0.1542,
+        "ep_active": false,
+        "s_ep": 0.0
+      }
+    },
+    {
+      "prompt": "why is the sky blue?",
+      "neural_only_10m": "The sky is a molecular form of light that is used to describe the sky and its orbits. It is a molecular form of light that is used to describe the sky and its orbits. It is a molecular form of light that is",
+      "sgc6_countres_10m": "The sky is a blue because of the sky, and it is a blue. It is a blue light that is used to create a blue.",
+      "meta": {
+        "tokens": 35,
+        "mean_gate_g": 0.0847,
+        "max_gate_g": 0.1551,
+        "ep_active": false,
+        "s_ep": 0.0
+      }
+    },
+    {
+      "prompt": "how does sgc6 work?",
+      "neural_only_10m": "Sgc3 work is a software developed by the development of computer systems that can be used to create and manage their own operations. It is designed to be used by a variety of applications, such as the use of computers, data, and data analysis. In addition, it is used",
+      "sgc6_countres_10m": "Sgc3 work is a software that allows for the development of multiple sizes and applications. It can be used to create software applications, develop applications, and to manage their operations. Additionally, it can be used for a variety of tasks, such as using",
+      "meta": {
+        "tokens": 64,
+        "mean_gate_g": 0.072,
+        "max_gate_g": 0.2473,
+        "ep_active": false,
+        "s_ep": 0.0
+      }
+    },
+    {
+      "prompt": "explain what recursion is in simple terms",
+      "neural_only_10m": "In simple terms, the recursion of a recursive is to use it to convert it into a recursive format. This means that the recursive of the recursive is made from the recursive of the recursive format, and it is used to convert it",
+      "sgc6_countres_10m": "Cursion is a type of recursive approach that uses a combination of two or more subtle pieces of information. It is used to create a variety of different types of recursive methods, such as a fixed dataset, to generate the same amount of time",
+      "meta": {
+        "tokens": 64,
+        "mean_gate_g": 0.0807,
+        "max_gate_g": 0.2325,
+        "ep_active": false,
+        "s_ep": 0.0
+      }
+    },
+    {
+      "prompt": "give me three healthy quick dinner ideas",
+      "neural_only_10m": "Three healthy dinner ideas are:\n1. Take a breakfast bowl with fresh fruits and vegetables.\n2. Pour the eggs into a bowl.\n3. Place the eggs with fresh fruit",
+      "sgc6_countres_10m": "Three healthy dinner ideas are:\n1. Focus on whole grains, such as avocado, chicken, and vegetables.\n2. Focus on whole grains, such as avocado, chicken, and vegetables",
+      "meta": {
+        "tokens": 64,
+        "mean_gate_g": 0.0923,
+        "max_gate_g": 0.1737,
+        "ep_active": false,
+        "s_ep": 0.0
+      }
+    },
+    {
+      "prompt": "I'm feeling a bit stressed after a long week, any advice?",
+      "neural_only_10m": "I'm sorry, I'm not sure what you're feeling stressed and I'm feeling uncomfortable. If you have any questions or need help, please don't hesitate to ask.",
+      "sgc6_countres_10m": "I'm sorry, but I don't have a good idea. If you're feeling stressed, I can help you with that.",
+      "meta": {
+        "tokens": 30,
+        "mean_gate_g": 0.0809,
+        "max_gate_g": 0.1967,
+        "ep_active": false,
+        "s_ep": 0.0
+      }
+    },
+    {
+      "prompt": "what is the difference between a list and a tuple in Python?",
+      "neural_only_10m": "The difference between a tuple and a tuple in Python is that the tag is a type of tag that is used to create a specific tag. The tag is a type of tag that is used to create a tag and a tag.",
+      "sgc6_countres_10m": "The difference between a list and a tuple in Python is that the tag is a type of language. The tag is a type of language, while the tagle is a type of language.",
+      "meta": {
+        "tokens": 46,
+        "mean_gate_g": 0.0718,
+        "max_gate_g": 0.2074,
+        "ep_active": false,
+        "s_ep": 0.0
+      }
+    }
+  ],
+  "sgm6_js_parity_fixtures": [
+    {
+      "prompt": "User: hi\nScAGI:",
+      "p_ids": [
+        52,
+        2655,
+        25,
+        289,
+        72,
+        198,
+        3351,
+        32,
+        38,
+        40,
+        25
+      ],
+      "pure_top5_ids": [
+        39,
+        40,
+        50,
+        35,
+        56
+      ],
+      "pure_top5_logits": [
+        13.8549,
+        11.2486,
+        8.528,
+        8.3145,
+        8.0845
+      ],
+      "sparse_cids": [
+        42,
+        318,
+        262,
+        198,
+        4095,
+        11,
+        13,
+        290,
+        284,
+        345,
+        500,
+        1024,
+        2048,
+        3000,
+        12,
+        99
+      ],
+      "sparse_cllr_q": [
+        255,
+        200,
+        170,
+        140,
+        120,
+        100,
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20,
+        10,
+        5
+      ],
+      "sparse_cfeat": [
+        0.25,
+        0.6,
+        0.35,
+        0.8,
+        0.7,
+        0.85
+      ],
+      "expected_gate": 1.12698,
+      "fused_top5_ids": [
+        42,
+        39,
+        40,
+        318,
+        50
+      ],
+      "fused_top5_logits": [
+        16.5605,
+        13.8549,
+        11.2486,
+        8.9533,
+        8.528
+      ]
+    },
+    {
+      "prompt": "User: why is the sky blue?\nScAGI:",
+      "p_ids": [
+        52,
+        2655,
+        25,
+        1521,
+        318,
+        262,
+        1341,
+        88,
+        698,
+        518,
+        30,
+        198,
+        3351,
+        32,
+        38,
+        40,
+        25
+      ],
+      "pure_top5_ids": [
+        464,
+        50,
+        1026,
+        44,
+        43
+      ],
+      "pure_top5_logits": [
+        12.0753,
+        10.1209,
+        10.0523,
+        9.8293,
+        9.6115
+      ],
+      "sparse_cids": [
+        42,
+        318,
+        262,
+        198,
+        4095,
+        11,
+        13,
+        290,
+        284,
+        345,
+        500,
+        1024,
+        2048,
+        3000,
+        12,
+        99
+      ],
+      "sparse_cllr_q": [
+        255,
+        200,
+        170,
+        140,
+        120,
+        100,
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20,
+        10,
+        5
+      ],
+      "sparse_cfeat": [
+        0.25,
+        0.6,
+        0.35,
+        0.8,
+        0.7,
+        0.85
+      ],
+      "expected_gate": 1.03585,
+      "fused_top5_ids": [
+        42,
+        464,
+        50,
+        1026,
+        44
+      ],
+      "fused_top5_logits": [
+        16.5944,
+        12.0753,
+        10.1209,
+        10.0523,
+        9.8293
+      ]
+    }
+  ]
+}

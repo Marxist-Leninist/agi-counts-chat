@@ -1,0 +1,27 @@
+{
+  "schema": "sgc6-data-audit-v1",
+  "total_conversations": 69278,
+  "total_turns": 76232,
+  "non_episodic_turns_by_source": {
+    "everyday": 7743,
+    "oasst1": 5645,
+    "dolly15k": 10347,
+    "alpaca": 50077,
+    "scagi_v6_core": 20
+  },
+  "meta_episodic_train_turns": 2400,
+  "turns_by_fold": {
+    "0": 36814,
+    "1": 37018,
+    "-1": 2400
+  },
+  "skipped_blocked": 494,
+  "leak_hits_vs_test_and_val": 0,
+  "frozen_test_everyday": {
+    "convs": 119,
+    "tokens": 17122,
+    "bytes": 58481
+  },
+  "val_everyday_convs": 120,
+  "val_unseen_oasst_turns": 200
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "sgc6-rattle-proof-receipt-v1",
+  "unproved_flag_used": false,
+  "antt_file": "Sgc6Bounds.antt",
+  "rattle_file": "scagi_sgc6_rattle.rt",
+  "theorem_sec": 7.336,
+  "typing_sec": 2.611,
+  "verdict_elf_sec": 3.683,
+  "verdict_elf_run_rc": 0,
+  "verdict_cdylib_sec": 3.237,
+  "exports_count": 10,
+  "foreign_caller_safe_zero_unchecked_requires": true,
+  "artifacts": {
+    "scagi_sgc6_rattle.elf": {
+      "bytes": 63352,
+      "sha256": "13e153e518ecfea715c31d75eb667b26f56c7514f6ecff5f3a1e0458187f9c80"
+    },
+    "libscagi_sgc6_rattle.so": {
+      "bytes": 133968,
+      "sha256": "44c29adf9d98c255d292f1f0b17ab5cfce5fc0de75b02f9360c403163280973f"
+    },
+    "libscagi_sgc6_c.so": {
+      "bytes": 15704,
+      "sha256": "9851fe6d0aa3936f1f7bd28ceab2ba8b6ac52da59f7a7fbc5fc30931e2484ae0"
+    }
+  },
+  "native_bench_us_per_step": {
+    "rattle_o3_no_fallback": 4.2105,
+    "c11_o3_werror": 4.5668
+  },
+  "mutants_rejected": "7/7",
+  "mutants": {
+    "mutant_gate_breach_2500": {"rejected": true, "rc": 1, "sec": 7.987},
+    "mutant_boost_bad_gate_accepted": {"rejected": true, "rc": 1, "sec": 7.47},
+    "mutant_tid_oob_4096_accepted": {"rejected": true, "rc": 1, "sec": 8.292},
+    "mutant_episodic_simplex_drift": {"rejected": true, "rc": 1, "sec": 8.627},
+    "mutant_episodic_overwrites_static": {"rejected": true, "rc": 1, "sec": 7.401},
+    "mutant_dyadic_alpha_ge_1": {"rejected": true, "rc": 1, "sec": 7.591},
+    "mutant_q4_unaligned_accepted": {"rejected": true, "rc": 1, "sec": 8.172}
+  },
+  "parity_fixtures": [
+    {
+      "name": "base_chat_normal",
+      "g_mlp_m": 820,
+      "g_ep_m": 0,
+      "cids": [42, 318, 262, 198, 4095, 11, 13, 290, 284, 345, 500, 1024, 2048, 3000, 12, 99],
+      "cllr": [255, 210, 180, 160, 140, 120, 100, 90, 80, 70, 60, 50, 40, 30, 20, 10],
+      "expected_applied": 16,
+      "expected_sha256": "d97f53ca5b0e17b057e74275e2f4845d99e8d45cfe6780566f33acab5b7f9028",
+      "sample_outputs": {"42": 17106, "318": 19536, "262": 18036, "198": 16689}
+    },
+    {
+      "name": "episodic_override_fire",
+      "g_mlp_m": 1650,
+      "g_ep_m": 780,
+      "cids": [777, 888, 999, 4095, 123, 456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "cllr": [255, 240, 225, 190, 110, 85, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "expected_applied": 6,
+      "expected_sha256": "5930ae921944c23add6b6fe158c771613284fdd108b47dca499c480f5bae9518",
+      "sample_outputs": {"777": 29541, "888": 29839, "999": 30137, "4095": 27717}
+    },
+    {
+      "name": "adversarial_oob_clamped",
+      "g_mlp_m": 2400,
+      "g_ep_m": 1200,
+      "cids": [4096, 50000, 17, 4095, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "cllr": [255, 200, 256, 128, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "expected_applied": 2,
+      "expected_sha256": "8710b13abbd2cad25524e247460b3453a2c415b3e4f46fbab0ba3779f87e16b8",
+      "sample_outputs": {"17": 10221, "4095": 23272}
+    }
+  ]
+}

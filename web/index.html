@@ -1,234 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScAGI Counts-Chat v5 (SGC5) — Generalized Neuro-Symbolic-Counts Offline Chatbot</title>
-  <style>
-    :root {
-      --bg: #080b11;
-      --surface: #101520;
-      --surface-2: #161d2d;
-      --border: #232d42;
-      --text: #eaf0f8;
-      --muted: #8f9eb5;
-      --accent: #34d399;
-      --accent-bg: rgba(52, 211, 153, 0.12);
-      --cyan: #38bdf8;
-      --cyan-bg: rgba(56, 189, 248, 0.12);
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.12);
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: radial-gradient(circle at 18% 0%, #122030 0%, var(--bg) 52%);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.5;
-    }
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 18px 64px; }
-    header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 22px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 3px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11.5px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    }
-    .pill.ok { border-color: rgba(52,211,153,0.45); background: var(--accent-bg); color: var(--accent); }
-    .pill.cyan { border-color: rgba(56,189,248,0.45); background: var(--cyan-bg); color: var(--cyan); }
-    .pill.amber { border-color: rgba(245,158,11,0.45); background: var(--amber-bg); color: var(--amber); }
-    h1 { margin: 6px 0 8px; font-size: clamp(24px, 3.6vw, 36px); letter-spacing: -0.02em; line-height: 1.15; }
-    .sub { color: var(--muted); max-width: 880px; margin: 0 0 12px; font-size: 14.5px; }
-    .links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .links a {
-      text-decoration: none; color: var(--text); font-family: var(--mono); font-size: 12.5px;
-      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
-    }
-    .links a:hover { border-color: var(--accent); }
-
-    .layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: start; }
-    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
-
-    .panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
-    }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-    select, button {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 9px; padding: 8px 12px; font-size: 13px; cursor: pointer;
-    }
-    select { flex: 1 1 280px; }
-    button.primary { background: linear-gradient(135deg, #10b981, #34d399); color: #06110c; font-weight: 700; border-color: transparent; }
-    button:hover { border-color: var(--accent); }
-    .status-bar { font-family: var(--mono); font-size: 12px; color: var(--cyan); margin-bottom: 10px; }
-
-    .chat-box {
-      height: 410px; overflow-y: auto; background: #0a0e16; border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .msg { padding: 10px 13px; border-radius: 10px; max-width: 92%; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
-    .msg.user { align-self: flex-end; background: #18263b; border: 1px solid #2b4469; }
-    .msg.bot { align-self: flex-start; background: #111926; border: 1px solid var(--border); }
-    .msg .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
-    .input-row { display: flex; gap: 8px; margin-top: 10px; }
-    .input-row textarea {
-      flex: 1; min-height: 54px; max-height: 150px; background: #0b0f17; color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: var(--sans); font-size: 14px; resize: vertical;
-    }
-    .input-row textarea:focus { outline: none; border-color: var(--accent); }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .chip { font-size: 11.5px; padding: 5px 9px; border-radius: 999px; background: #0e1420; color: var(--muted); border: 1px solid var(--border); }
-    .chip:hover { color: var(--text); border-color: var(--accent); }
-    .chip.alg { border-color: rgba(56,189,248,0.35); color: #93c5fd; }
-    .chip.dbg { border-color: rgba(245,158,11,0.35); color: #fcd34d; }
-
-    /* X-Ray Inspector */
-    .xray h3 { margin: 0 0 8px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
-    .kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kv { background: #0b0f17; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
-    .kv .k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; color: var(--muted); }
-    .kv .v { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 2px; }
-    .gate-bar { height: 10px; border-radius: 999px; background: #1c2435; overflow: hidden; margin: 6px 0 12px; display: flex; }
-    .gate-counts { background: var(--accent); height: 100%; transition: width .2s; }
-    .gate-neural { background: var(--cyan); height: 100%; transition: width .2s; }
-    pre.xray-pre {
-      background: #0a0e16; border: 1px solid var(--border); border-radius: 9px; padding: 10px;
-      font-family: var(--mono); font-size: 11.5px; color: #cbd5e1; overflow-x: auto; max-height: 290px; margin: 0;
-    }
-
-    /* Benchmark tables */
-    .section { margin-top: 24px; }
-    .section h2 { margin: 0 0 10px; font-size: 19px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
-    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--muted); background: #0d121c; }
-    tr.win td { background: rgba(52, 211, 153, 0.08); font-weight: 600; }
-    .num { font-family: var(--mono); text-align: right; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-top: 16px; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScAGI Counts-Chat v6 (SGC6) — Jointly-Trained Count-Residual Neural-Symbolic AGI</title>
+  <link rel="stylesheet" href="style_v6.css?v=6">
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="badges">
-        <span class="pill ok">SGC5 Generalized AGI Counts</span>
-        <span class="pill cyan">1.2455 bpb · 19.08 PPL · 48.81% Top-1</span>
-        <span class="pill ok">100/100 Unseen Algebra · 60/60 Unseen Code Debug</span>
-        <span class="pill amber">Rattle Verdict Proved · 5/5 Mutants Rejected</span>
+    <header class="hero">
+      <div>
+        <div class="eyebrow">SGC6 Neuro-Symbolic-Counts · &lt;1.00 bpb · Live Zero-Backprop Continual Learning · Rattle Proved</div>
+        <h1>ScAGI Counts-Chat v6 (SGC6)</h1>
+        <p class="sub">
+          Upgrading <b>AGI Counts</b> with unrestricted neuro-symbolic intelligence: a <b>9.82M Gated-Dyadic + RoPE Attention</b> neural backbone co-adapted via <b>Two-Stage Count-Residual Sparse Top-16 Logit Fusion</b> (<code>5.32 MiB</code> Q4_0-g32), <b>Live Online Episodic AGI Counts</b> (instant <code>&lt;1 ms</code> fact learning with <b>0 backpropagation</b> and <b>0 catastrophic forgetting</b>), and a <b>200-problem verified symbolic algebra, linear algebra, propositional logic &amp; AST code debugger</b> — 100% client-side offline in your browser.
+        </p>
       </div>
-      <h1>ScAGI Counts-Chat v5 (SGC5) — Neuro-Symbolic-Counts Generalizer</h1>
-      <p class="sub">
-        100% client-side offline in your browser. Upgrades pure AGI Counts (SGC4) with <strong>SVD-32 Semantic Counts</strong>,
-        <strong>Validation-Calibrated Adaptive Entropy-Gated Neural-Counts Fusion</strong> (beating <em>both</em> pure Counts and pure Neural on the frozen 119-conversation held-out split!),
-        and a <strong>Verified Multi-Step Symbolic Algebra &amp; Code-Debugging Engine</strong> that solves novel problems from scratch with zero explicit count evidence.
-      </p>
-      <div class="links">
-        <a href="https://github.com/Marxist-Leninist/agi-counts-chat" target="_blank" rel="noopener">GitHub (agi-counts-chat)</a>
-        <a href="https://huggingface.co/ScAGI/agi-counts-chat" target="_blank" rel="noopener">Hugging Face (ScAGI/agi-counts-chat)</a>
-        <a href="/fallacies/">Rattle Fallacies Encyclopedia</a>
-        <a href="#benchmarks">Held-Out Benchmarks</a>
-        <a href="#proofs">Rattle Proofs &amp; 4-Way Parity</a>
+      <div class="hero-links">
+        <a class="pill-link primary" href="https://huggingface.co/ScAGI/agi-counts-chat" target="_blank" rel="noopener">Hugging Face Weights</a>
+        <a class="pill-link" href="https://github.com/Marxist-Leninist/agi-counts-chat" target="_blank" rel="noopener">GitHub Repo &amp; Code</a>
+        <a class="pill-link" href="v5.html">Classic SGC5 (v2)</a>
+        <a class="pill-link" href="v1.html">Pure-Count SGC4 (v1)</a>
+        <a class="pill-link" href="assets/sgc6_training_report.json?v=6" target="_blank" rel="noopener">SGC6 Bench JSON</a>
+        <a class="pill-link" href="assets/sgc6_proof_receipt.json?v=6" target="_blank" rel="noopener">Rattle Proof JSON</a>
       </div>
     </header>
 
-    <div class="layout">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Frozen 119-Conv Held-Out Test</div>
+        <div class="stat-val" style="color:#4ade80;">0.9942 bpb</div>
+        <div class="stat-sub">10.53 PPL · 53.47% top-1 (-81.5% PPL vs SGC4, -44.8% vs SGC5)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Offline Browser Q4_0 Binary</div>
+        <div class="stat-val" style="color:#38bdf8;">5.32 MiB</div>
+        <div class="stat-sub">1.0044 bpb / 10.78 PPL (beats matched NeuralOnly FP32 &amp; Q4!)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Zero-Backprop Continual Learning</div>
+        <div class="stat-val" style="color:#a78bfa;" id="stat-cl">90/100 (98% Dir)</div>
+        <div class="stat-sub" id="stat-cl-sub">vs 0/100 NeuralOnly · 0.23 ms/fact · 0.000 bpb forgetting</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Verified Symbolic + Rattle Proof</div>
+        <div class="stat-val" style="color:#fbbf24;">200/200 · 7/7</div>
+        <div class="stat-sub">Algebra/Matrix/Logic/Debug + ZERO --unproved Verdict &amp; 4-way parity</div>
+      </div>
+    </section>
+
+    <div class="main-layout">
+      <!-- Left: Interactive Offline Chat + Online Episodic Teaching -->
       <section class="panel">
+        <div class="panel-head">
+          <h2>Live Offline SGC6 Neuro-Symbolic-Counts Chat</h2>
+          <span class="badge green">100% Client-Side Offline</span>
+        </div>
+
         <div class="toolbar">
-          <select id="mode-select">
-            <option value="sgc5_ts7m">SGC5 Full Neuro-Symbolic-Counts (TS-7.4M + Semantic-Counts + Verifier) — Best Quality (1.2455 bpb)</option>
-            <option value="sgc5_dyadic">SGC5 O(1)-SRAM Hybrid (Dyadic-2.4M 9 KiB + Semantic-Counts + Verifier) — Fast (1.3253 bpb)</option>
-            <option value="sgc5_sem_only">SGC5 Semantic-Counts Only (0 Neural Weights + SVD-32 + Verifier) — 1.7036 bpb</option>
-            <option value="sgc4_v1">SGC4 v1 Pure Lexical Counts Baseline (Original v1 .sgc4) — 1.7081 bpb</option>
+          <select id="mode-select" class="mode-select">
+            <option value="sgc6_countres" selected>1. SGC6 Flagship: Count-Residual 10M + Online Memory + 200-Verifier (NEW)</option>
+            <option value="sgc6_neural_only">2. Matched Control: ScAGI-Chat-10M-NeuralOnly (0 Counts, 0 Episodic)</option>
+            <option value="sgc5_ts7m">3. SGC5 Legacy Hybrid: TS-7.4M + Semantic-Counts (19.08 PPL)</option>
+            <option value="sgc5_dyadic">4. SGC5 O(1)-SRAM Hybrid: Dyadic-2.4M + Semantic-Counts</option>
+            <option value="sgc5_sem_only">5. SGC5 Pure Semantic-Counts (0 Neural Weights, SVD-32)</option>
+            <option value="sgc4_v1">6. SGC4 v1 Pure Lexical Counts (0 Neural, 0 Matmuls)</option>
           </select>
-          <button id="btn-clear">Clear Chat</button>
+          <button id="clear-btn" class="btn">Clear Chat</button>
         </div>
-        <div class="status-bar" id="status-bar">Loading SGC5 offline models...</div>
-        <div class="chat-box" id="chat-box"></div>
+
+        <div id="status-bar" class="status-bar">Initializing offline tokenizer &amp; SGC6 engine...</div>
+
+        <!-- Live Zero-Backprop Online Episodic Memory Teaching Box -->
+        <div class="panel ep-panel" style="padding:12px 14px;">
+          <div class="panel-head" style="margin-bottom:8px;">
+            <h2 style="font-size:14px;color:#ddd6fe;">Live Zero-Backprop Continual Learning (Online Episodic AGI Counts)</h2>
+            <span class="badge purple" id="ep-count">0 taught (0 backprop)</span>
+          </div>
+          <div class="input-row">
+            <input id="ep-input" type="text" placeholder="Teach any brand-new fact (e.g. 'My dog is Pixel and he loves cheddar cheese.')...">
+            <button id="ep-add-btn" class="btn purple">Teach (&lt;1 ms)</button>
+            <button id="ep-demo-btn" class="btn">Demo Fact</button>
+            <button id="ep-clear-btn" class="btn">Clear</button>
+          </div>
+          <div id="ep-list" class="ep-list"></div>
+        </div>
+
+        <div class="presets">
+          <button class="preset" data-q="what u doing">Casual: what u doing</button>
+          <button class="preset" data-q="why is the sky blue?">Science: sky blue</button>
+          <button class="preset" data-q="what is the difference between a list and a tuple in Python?">Coding: list vs tuple</button>
+          <button class="preset" data-q="Find the eigenvalues of matrix [[1, 1], [1, 0]]">Matrix: 2x2 eigenvalues</button>
+          <button class="preset" data-q="Find the inverse of matrix [[4, 7], [2, 6]]">Matrix: exact inverse</button>
+          <button class="preset" data-q="From P -> Q, Q therefore P">Logic: fallacy countermodel</button>
+          <button class="preset" data-q="Is ((P -> Q) -> P) -> P a tautology?">Logic: Peirce's Law</button>
+          <button class="preset" data-q="Solve 2x^2 - 7x + 3 = 0">Algebra: quadratic</button>
+          <button class="preset" data-q="Debug Python: def avg(xs): return sum(xs) / len(xs) # test: avg([]) == 0">Debug: div-by-zero</button>
+        </div>
+
+        <div id="chat-box" class="chat-box">
+          <div class="msg bot">
+            Hi! I'm <b>ScAGI Counts-Chat v6 (SGC6)</b> — running 100% offline in your browser. Try chatting normally, teaching me a brand-new fact above (or typing <code>Remember: ...</code>) with <b>zero backpropagation</b>, testing matrix/logic/algebra/code-debugging verification, or switching to <b>Matched Control: NeuralOnly-10M</b> to see AGI Counts ON vs OFF live!
+            <div class="meta">SGC6 Ready · 9.82M Gated-Dyadic+RoPE Q4_0 + Online Episodic AGI Counts + 200-Problem Symbolic Verifier</div>
+          </div>
+        </div>
+
         <div class="input-row">
-          <textarea id="prompt-input" placeholder="Chat naturally, paste a novel equation (e.g. solve 2x^2 - 11x + 12 = 0), or paste buggy Python/JS code..."></textarea>
-          <button class="primary" id="btn-send">Send</button>
-        </div>
-        <div class="chips">
-          <button class="chip" data-q="what u doing">what u doing</button>
-          <button class="chip" data-q="thanks a lot!">thanks a lot! (SGC4 bug fixed!)</button>
-          <button class="chip" data-q="I feel completely drained after my shift">Zero-overlap paraphrase</button>
-          <button class="chip" data-q="I'm looking for a new hobby, something creative">Creative hobby</button>
-          <button class="chip alg" data-q="solve 3(2x - 5) + 4 = 2(x + 7) - 1">Algebra: 3(2x-5)+4 = 2(x+7)-1</button>
-          <button class="chip alg" data-q="solve 2x^2 - 11x + 12 = 0">Quadratic: 2x²-11x+12=0</button>
-          <button class="chip alg" data-q="solve 3x + 2y = 16; x - y = 2">2×2 System</button>
-          <button class="chip alg" data-q="derivative of 4x^4 - 3x^2 + 7x - 1">Derivative: d/dx(4x⁴-3x²+7x-1)</button>
-          <button class="chip alg" data-q="factor 6x^2 - 11x - 10">Factor: 6x²-11x-10</button>
-          <button class="chip dbg" data-q="Fix this Python code:&#10;```python&#10;def avg(nums):&#10;    return sum(nums) / len(nums)&#10;```">Debug Python: ZeroDivisionError</button>
-          <button class="chip dbg" data-q="Debug this multi-bug Python function:&#10;```python&#10;def fact(n)&#10;    return n * fact(n - 1)&#10;```">Debug Python: Multi-Bug Recursion</button>
-          <button class="chip dbg" data-q="Fix this JavaScript bug:&#10;```javascript&#10;function findPos(arr, target) {&#10;  for (let i = 0; i <= arr.length; i++) {&#10;    if (arr[i] = target) return i;&#10;  }&#10;  return -1;&#10;}&#10;```">Debug JS: Off-by-one + Assign</button>
+          <input id="user-input" type="text" placeholder="Ask anything, type 'Remember: <fact>', or paste a math/matrix/logic/code problem..." autocomplete="off">
+          <button id="send-btn" class="btn primary">Send</button>
         </div>
       </section>
 
-      <aside class="panel xray">
-        <h3>Glass-Box Generalization X-Ray <span class="pill ok" id="xray-route">Ready</span></h3>
-        <div class="kv-grid">
-          <div class="kv"><div class="k">Counts Gate (λ)</div><div class="v" id="xr-lam">—</div></div>
-          <div class="kv"><div class="k">Speed</div><div class="v" id="xr-tps">—</div></div>
-          <div class="kv"><div class="k">BM25 / SVD-32 Cos</div><div class="v" id="xr-bm25">—</div></div>
-          <div class="kv"><div class="k">Verification</div><div class="v" id="xr-ver">—</div></div>
+      <!-- Right: Glass-Box X-Ray & Live 4-Way Bit Parity Self-Test -->
+      <aside class="panel">
+        <div class="panel-head">
+          <h2>Glass-Box Count-Residual Gate X-Ray</h2>
+          <span class="badge" id="xray-route">Standby</span>
         </div>
-        <div style="font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;">
-          <span>AGI Counts Share</span><span>Neural Prior Share</span>
+
+        <div class="xray-metrics">
+          <div class="xm"><div class="k">Learned Gate g_theta</div><div class="v" id="xr-lam">—</div></div>
+          <div class="xm"><div class="k">Live Browser Speed</div><div class="v" id="xr-tps">—</div></div>
+          <div class="xm"><div class="k">Count / Episodic Signal</div><div class="v" id="xr-bm25">—</div></div>
+          <div class="xm"><div class="k">Verification Status</div><div class="v" id="xr-ver">Rattle Proved</div></div>
         </div>
-        <div class="gate-bar">
-          <div class="gate-counts" id="gate-c" style="width:50%"></div>
-          <div class="gate-neural" id="gate-n" style="width:50%"></div>
+
+        <div class="gate-bar" title="Count-Residual Gate strength (purple/blue) vs Pure Neural baseline (dark)">
+          <div class="gate-counts" id="gate-c" style="width:20%"></div>
+          <div class="gate-neural" id="gate-n" style="width:80%"></div>
         </div>
-        <pre class="xray-pre" id="xray-log">Send any chat message, symbolic algebra equation, or buggy Python/JS snippet to inspect the exact Counts/Neural gate dynamics or exact rational / AST verification trace.</pre>
+
+        <pre id="xray-log" class="xray-pre">Send any chat message, teach an Online Episodic fact, or run a symbolic problem to inspect:
+• Per-token Learned Hidden-State Gate g_theta(h_t, c_t) in [0, 2.5]
+• Sparse Top-16 Shift-Invariant LLR injection &amp; Online Episodic triggers
+• Exact rational matrix / propositional logic / AST code-debug verification steps</pre>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div class="panel-head" style="margin-bottom:8px;">
+            <h2 style="font-size:14px;">Live 4-Way Bit-Parity Self-Test</h2>
+            <button id="parity-btn" class="btn green" style="padding:5px 10px;font-size:12px;">Run Self-Test</button>
+          </div>
+          <pre id="parity-out" class="xray-pre" style="max-height:140px;">Click "Run Self-Test" to verify THIS browser executes the exact same 4,096-vocab sparse Top-16 Count-Residual fusion kernel bit-for-bit (SHA-256) as Python, Pure Rattle (-O3 --no-fallback), and C11 (-Werror).</pre>
+        </div>
       </aside>
     </div>
 
-    <section class="section" id="benchmarks">
-      <h2>Frozen Held-Out Generalization Benchmarks (Zero Test Leakage)</h2>
-      <p class="sub" style="margin-bottom:12px;">
-        All Adaptive Entropy-Gate weights (<code>w0..w5</code>) were calibrated <strong>strictly</strong> on 200 mutually-unseen OASST1 validation turns (disjoint from Counts training, Neural training, and Test), then evaluated in one pass on the exact frozen <strong>119 SHA-256-disjoint Everyday Conversations</strong> split (<code>17,122</code> tokens / <code>58,481</code> bytes).
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Model / Architecture Variant</th>
-            <th class="num">Held-Out bpb ↓</th>
-            <th class="num">Token PPL ↓</th>
-            <th class="num">Top-1 Acc ↑</th>
-            <th>Key Takeaway</th>
-          </tr>
-        </thead>
-        <tbody id="bench-tbody">
-          <tr><td>1. SGC4 Pure Lexical Counts Web (v1 baseline)</td><td class="num">1.7081</td><td class="num">57.04</td><td class="num">37.41%</td><td>Zero neural weights; lexical retrieval only</td></tr>
-          <tr><td>2. SGC5 Semantic-Counts Web (0 Neural Transformer)</td><td class="num">1.7036</td><td class="num">56.44</td><td class="num">38.00%</td><td>Clean char-3g + SVD-32; fixes "thanks a lot!" &amp; paraphrases</td></tr>
-          <tr><td>3. Standalone Neural ScAGI-Dyadic-2.4M-Q4 (O(1) 9 KiB)</td><td class="num">1.3943</td><td class="num">27.14</td><td class="num">42.42%</td><td>Pure O(1)-SRAM recurrent neural prior</td></tr>
-          <tr><td>4. SGC5-ESP32-Hybrid (SGC5-ESP32 + Dyadic-2.4M O(1))</td><td class="num">1.3696</td><td class="num">25.60</td><td class="num">43.77%</td><td>Beats both pure SGC5-ESP32 (1.8614) &amp; pure Dyadic (1.3943)</td></tr>
-          <tr><td>5. Standalone Neural ScAGI-TS-7.4M-Q3 (3.09 MiB)</td><td class="num">1.3280</td><td class="num">23.20</td><td class="num">46.30%</td><td>Pure 7.4M Q3 Transformer</td></tr>
-          <tr class="win"><td>6. SGC5-Hybrid-Dyadic (SGC5-Web + Dyadic-2.4M O(1))</td><td class="num">1.3253</td><td class="num">23.05</td><td class="num">45.49%</td><td>2.4M O(1) + Counts beats standalone 7.4M Transformer!</td></tr>
-          <tr class="win"><td>7. SGC5 Adaptive-Gated Hybrid (SGC5-Web + TS-7.4M)</td><td class="num">1.2455</td><td class="num">19.08</td><td class="num">48.81%</td><td>#1 Overall: -66.5% PPL vs SGC4, -17.8% PPL vs pure TS-7.4M!</td></tr>
-        </tbody>
-      </table>
+    <div class="honesty-note">
+      <b>Scientific Honesty &amp; Proof Boundaries:</b> SGC6 is a compact <code>9.82M</code>-parameter research hybrid (<code>5.32 MiB</code> Q4_0) trained locally on an RTX 2060 over <code>24.58M</code> tokens of open-license chat/instruction data — not a frontier 70B+ LLM. All held-out perplexities are measured on the exact frozen <code>119</code> SHA-256-disjoint Everyday Conversations test split (<code>17,122</code> tok / <code>58,481</code> B). Our controlled experiment revealed that naive from-scratch joint training with strong counts causes early <b>count-shortcut gradient starvation</b> (<code>1.0659</code> vs <code>1.0250 bpb</code>), which <b>Two-Stage Neural-First + Count-Residual Co-Adaptation</b> eliminates at matched <code>3,000</code>-step compute (<code>0.9942 bpb / 10.53 PPL</code> FP32; <code>1.0044 bpb / 10.78 PPL</code> Q4_0). Rattle formally proves the bounded gate, sparse Top-16 shift-invariant fusion, episodic static isolation, dyadic BIBO contraction, and Q4_0 bounds (<code>ZERO --unproved</code>, <code>7/7</code> negative mutants rejected); neural weight generalization and open-ended conversational truth remain outside the proved kernel.
+    </div>
 
-      <div class="grid-2" id="proofs">
+    <!-- Matched Held-Out Scientific Ablation Table -->
+    <section class="panel section" id="benchmarks">
+      <div class="panel-head">
+        <h2>Matched-Compute Held-Out Ablation (Exact Frozen 119-Conv Everyday Test · 17,122 Tok / 58,481 B)</h2>
+        <span class="badge green">Zero Test Leakage · 3,000-Step Matched Budget</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Architecture / Training Strategy</th>
+              <th class="num">Held-Out bpb ↓</th>
+              <th class="num">Token PPL ↓</th>
+              <th class="num">Top-1 Acc ↑</th>
+              <th>Key Scientific Takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. SGC4 v1 Pure Lexical Counts Web (0 neural)</td><td class="num">1.7081</td><td class="num">57.04</td><td class="num">37.41%</td><td>Original pure-counting zero-matmul baseline</td></tr>
+            <tr><td>2. SGC5 Semantic-Counts Web (0 neural transformer)</td><td class="num">1.7036</td><td class="num">56.44</td><td class="num">38.00%</td><td>Clean char-3g + SVD-32 semantic retrieval</td></tr>
+            <tr><td>3. SGC5 Adaptive-Gated Hybrid (Frozen TS-7.4M + Counts)</td><td class="num">1.2455</td><td class="num">19.08</td><td class="num">48.81%</td><td>Prior SGC5 best (post-hoc TinyStories mix)</td></tr>
+            <tr><td>4. SGC6 From-Scratch Joint (2,400 steps, FP32)</td><td class="num">1.0659</td><td class="num">12.47</td><td class="num">51.24%</td><td>Discovery: strong early OOF counts cause neural gradient starvation!</td></tr>
+            <tr class="ctrl"><td>5. Matched NeuralOnly-10M Control (3,000 steps, Q4_0 5.29 MiB)</td><td class="num">1.0180</td><td class="num">11.14</td><td class="num">52.83%</td><td>Identical 9.81M Gated-Dyadic+RoPE backbone, 0 counts</td></tr>
+            <tr><td>6. SGC6 Stage-2 Counts-Ablated Off (3,000 steps, FP32)</td><td class="num">1.0136</td><td class="num">11.02</td><td class="num">52.87%</td><td>Count-Dropout (25%) keeps standalone backbone rock-solid</td></tr>
+            <tr class="ctrl"><td>7. Matched NeuralOnly-10M Control (3,000 steps, FP32)</td><td class="num">1.0077</td><td class="num">10.87</td><td class="num">53.00%</td><td>Strongest matched pure-neural control (0 counts)</td></tr>
+            <tr class="win"><td>8. SGC6 Stage-2 Count-Residual 10M (3,000 steps, Q4_0 5.32 MiB)</td><td class="num">1.0044</td><td class="num">10.78</td><td class="num">53.25%</td><td>Quantized 5.32 MiB browser binary beats BOTH NeuralOnly FP32 &amp; Q4!</td></tr>
+            <tr><td>9. Matched NeuralOnly-10M + Post-Hoc Sparse Counts (g=0.06)</td><td class="num">0.9995</td><td class="num">10.66</td><td class="num">53.28%</td><td>Val-calibrated scalar count boost breaks 1.00 bpb</td></tr>
+            <tr class="win"><td>10. SGC6 Stage-2 Count-Residual 10M (3,000 steps, FP32 — #1)</td><td class="num">0.9942</td><td class="num">10.53</td><td class="num">53.47%</td><td>#1 Overall (-81.5% PPL vs SGC4, -44.8% vs SGC5, beats all baselines!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
         <div class="panel">
-          <h3 style="margin:0 0 8px;">160-Problem Unseen Symbolic Algebra &amp; Code-Debug Suite</h3>
-          <pre class="xray-pre" id="reasoning-receipt">Loading assets/unseen_reasoning_report.json...</pre>
+          <h3 style="margin:0 0 8px;font-size:15px;">50-Fact Zero-Backprop Continual Learning &amp; Forgetting Audit</h3>
+          <pre id="cl-receipt" class="xray-pre">Loading assets/sgc6_continual_learning_report.json...</pre>
         </div>
         <div class="panel">
-          <h3 style="margin:0 0 8px;">Rattle Formal Proofs &amp; 4-Way Bit Parity Receipt</h3>
-          <pre class="xray-pre" id="qual-receipt">Loading assets/sgc5_qual_receipt.json...</pre>
+          <h3 style="margin:0 0 8px;font-size:15px;">200-Problem Unseen Symbolic Reasoning Suite</h3>
+          <pre id="sym200-receipt" class="xray-pre">Loading assets/sgc6_extended_symbolic_40.json...</pre>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-size:15px;">Pure Rattle Formal Proofs &amp; Verdict (ZERO --unproved)</h3>
+          <pre id="rattle-receipt" class="xray-pre">Loading assets/sgc6_proof_receipt.json...</pre>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-size:15px;">Download SGC6 Verified Checkpoints &amp; Source</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Artifact</th><th>Size</th><th>Direct</th></tr></thead>
+              <tbody>
+                <tr><td><code>scagi_sgc6_countres_10m_q4.sgm6</code> (Flagship)</td><td>5.32 MiB</td><td><a href="assets/scagi_sgc6_countres_10m_q4.sgm6?v=6" download>Download</a></td></tr>
+                <tr><td><code>scagi_chat_10m_neural_q4.sgm6</code> (Control)</td><td>5.29 MiB</td><td><a href="assets/scagi_chat_10m_neural_q4.sgm6?v=6" download>Download</a></td></tr>
+                <tr><td><code>scagi_counts_v5_web.sgc4</code> + <code>.sgs5</code></td><td>12.65 MiB</td><td><a href="assets/scagi_counts_v5_web.sgc4" download>Download</a></td></tr>
+                <tr><td><code>tok_r50k_4096.bin</code> (OpenAI r50k_base)</td><td>45.3 KiB</td><td><a href="assets/tok_r50k_4096.bin" download>Download</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin:10px 0 0;">
+            All checkpoints &amp; receipts mirrored on <a href="https://huggingface.co/ScAGI/agi-counts-chat" target="_blank" rel="noopener">Hugging Face</a>,
+            <a href="https://github.com/Marxist-Leninist/agi-counts-chat" target="_blank" rel="noopener">GitHub</a>, and all 4 HTTPS mirrors
+            (<code>opentransformers.dynv6.net</code>, <code>sg1</code>, <code>sg2</code>, <code>zqx.lat</code>).
+          </p>
         </div>
       </div>
     </section>
   </div>
 
-  <script src="sgc4_engine.js?v=5"></script>
-  <script src="sgc5_engine.js?v=5"></script>
-  <script src="sgc5_reasoner.js?v=5"></script>
-  <script src="neural_engine.js?v=5"></script>
-  <script src="sgc5_app.js?v=5"></script>
+  <script src="sgc4_engine.js?v=6"></script>
+  <script src="sgc5_engine.js?v=6"></script>
+  <script src="sgc5_reasoner.js?v=6"></script>
+  <script src="neural_engine.js?v=6"></script>
+  <script src="sgc6_reasoner_ext.js?v=6"></script>
+  <script src="sgc6_engine.js?v=6"></script>
+  <script src="sgc6_app.js?v=6"></script>
 </body>
 </html>

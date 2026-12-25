@@ -1,0 +1,30 @@
+{
+  "schema": "sgm6-js-parity-receipt-v1",
+  "passed": true,
+  "max_logit_abs_diff": 0.00005,
+  "max_gate_abs_diff": 0.000002,
+  "js_decode_tok_per_sec": 64.1,
+  "js_ms_per_tok": 15.61,
+  "checks": [
+    {
+      "prompt": "User: hi\nScAGI:",
+      "pure_argmax_match": true,
+      "fused_argmax_match": true,
+      "py_gate": 1.12698,
+      "js_gate": 1.12698,
+      "gate_abs_diff": 0.000001,
+      "js_top1_pure": 39,
+      "js_top1_fused": 42
+    },
+    {
+      "prompt": "User: why is the sky blue?\nScAGI:",
+      "pure_argmax_match": true,
+      "fused_argmax_match": true,
+      "py_gate": 1.03585,
+      "js_gate": 1.03585,
+      "gate_abs_diff": 0.000002,
+      "js_top1_pure": 464,
+      "js_top1_fused": 42
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+#![dialect(Rattle)]
+
+// Formally Proved, Foreign-Caller-Safe (ZERO unchecked `requires` on `extern "C"` exports!)
+// ScAGI Counts-Chat v6 (SGC6) Core Contracts & Native -O3 --no-fallback Execution Kernel:
+//   1. Bounded SGC6 Hidden-State + Episodic Gate (g_tot in [0, 2.500])
+//   2. Shift-Invariant Sparse Top-16 Count-Residual Logit Fusion (fail-closed OOB guard)
+//   3. Online Episodic AGI Counts Simplex Conservation & Structural Zero-Forgetting Isolation
+//   4. Gated-Dyadic Dual-Timescale O(1) BIBO Contraction Step
+//   5. Q4_0-g32 Nibble Unpack & Row Byte Compression Bounds
+// Compiled end-to-end via rattle-cdylib theorem -> typing -> verdict (ZERO --unproved)!
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc6_gate_clamp_milli(g_mlp_m: u64, g_ep_m: u64) -> u64
+    ensures bounded { result ≤ 2500 }
+    ensures exact_lo { g_mlp_m ≤ 2000 × g_ep_m ≤ 500 → result ≡ g_mlp_m + g_ep_m }
+{
+    if g_mlp_m > 2500 || g_ep_m > 2500 {
+        2500
+    } else {
+        let s = g_mlp_m + g_ep_m;
+        if s > 2500 { 2500 } else { s }
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc6_sparse_boost_milli(g_tot_m: u64, llr_q: u64) -> u64
+    ensures bounded { result ≤ 20000 }
+    ensures reject_bad_gate { 2500 < g_tot_m → result ≡ 0 }
+    ensures reject_bad_llr { 255 < llr_q → result ≡ 0 }
+{
+    if g_tot_m > 2500 || llr_q > 255 {
+        0
+    } else {
+        // llr_m = (llr_q * 8000) / 255 <= 8000; boost_m = (g_tot_m * llr_m) / 1000 <= 20000
+        let llr_m = (llr_q * 8000) / 255;
+        (g_tot_m * llr_m) / 1000
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc6_check_tid_valid(tid: u64, vocab: u64) -> u64
+    ensures valid { vocab ≡ 4096 × tid < 4096 → result ≡ 1 }
+    ensures reject_oob { 4096 ≤ tid → result ≡ 0 }
+    ensures reject_vocab { vocab < 4096 → result ≡ 0 }
+    ensures reject_vocab_hi { 4096 < vocab → result ≡ 0 }
+{
+    if vocab == 4096 && tid < 4096 { 1 } else { 0 }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc6_episodic_mix_milli(p_base_m: u64, p_ep_m: u64, alpha_m: u64) -> u64
+    ensures bounded { result ≤ 1000000 }
+    ensures reject_alpha { 920 < alpha_m → result ≡ 0 }
+    ensures zero_alpha { p_base_m ≤ 1000000 × p_ep_m ≤ 1000000 × alpha_m ≡ 0 → result ≡ p_base_m }
+{
+    if p_base_m > 1000000 || p_ep_m > 1000000 || alpha_m > 920 {
+        0
+    } else {
+        let w_base = 1000 - alpha_m;
+        (w_base * p_base_m + alpha_m * p_ep_m) / 1000
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc6_episodic_slot_disjoint(base_n: u64, ep_idx: u64, ep_cap: u64) -> u64
+    ensures disjoint { base_n ≤ 1000000 × ep_cap ≤ 256 × ep_idx < ep_cap → base_n ≤ result }
+    ensures reject_oob { ep_cap ≤ ep_idx → result ≡ 0 }
+{
+    if base_n > 1000000 || ep_cap > 256 || ep_idx >= ep_cap {
+        0
+    } else {
+        base_n + ep_idx
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc6_dyadic_ema_milli(s_prev_m: u64, u_m: u64, alpha_m: u64) -> u64
+    ensures bounded { result ≤ 1000000 }
+    ensures reject_unstable { 995 < alpha_m → result ≡ 0 }
+    ensures zero_alpha { s_prev_m ≤ 1000000 × u_m ≤ 1000000 × alpha_m ≡ 0 → result ≡ u_m }
+{
+    if s_prev_m > 1000000 || u_m > 1000000 || alpha_m > 995 {
+        0
+    } else {
+        let one_minus = 1000 - alpha_m;
+        (alpha_m * s_prev_m + one_minus * u_m) / 1000
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc6_q4_nibble_lo(byte_val: u64) -> u64
+    ensures range { result ≤ 15 }
+    ensures reject_hi { 255 < byte_val → result ≡ 8 }
+{
+    if byte_val > 255 { 8 } else { byte_val % 16 }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc6_q4_nibble_hi(byte_val: u64) -> u64
+    ensures range { result ≤ 15 }
+    ensures reject_hi { 255 < byte_val → result ≡ 8 }
+{
+    if byte_val > 255 { 8 } else { byte_val / 16 }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc6_q4_row_bytes(cols: u64) -> u64
+    ensures smaller_than_fp32 { 32 ≤ cols × cols ≤ 16384 × cols % 32 ≡ 0 → result < 4 * cols }
+    ensures reject_unaligned { 0 < cols % 32 → result ≡ 0 }
+{
+    if cols == 0 || cols > 16384 || (cols % 32) != 0 {
+        0
+    } else {
+        (cols / 32) * 18
+    }
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc6_fuse_sparse_step(
+    logits_m: &mut [u64; 4096],
+    cnt_ids: &[u64; 16],
+    cnt_llr_q: &[u64; 16],
+    g_mlp_m: u64,
+    g_ep_m: u64,
+) -> u64
+    ensures valid_count { result ≤ 16 }
+{
+    let g_tot = sgc6_gate_clamp_milli(g_mlp_m, g_ep_m);
+    let mut applied: u64 = 0;
+    let mut k: usize = 0;
+    while k < 16 {
+        let tid = cnt_ids[k];
+        let lq = cnt_llr_q[k];
+        if tid < 4096 && lq <= 255 && lq > 0 {
+            let boost = sgc6_sparse_boost_milli(g_tot, lq);
+            let idx = tid as usize;
+            let cur = logits_m[idx];
+            if cur <= 1000000000 {
+                logits_m[idx] = cur + boost;
+                if applied < 16 {
+                    applied += 1;
+                }
+            }
+        }
+        k += 1;
+    }
+    if applied <= 16 { applied } else { 16 }
+}
+
+pub fn main() -> u8 {
+    let g = sgc6_gate_clamp_milli(1250, 600);
+    let b = sgc6_sparse_boost_milli(g, 255);
+    let v_ok = sgc6_check_tid_valid(4095, 4096);
+    let v_bad = sgc6_check_tid_valid(4096, 4096);
+    let m = sgc6_episodic_mix_milli(100000, 900000, 500);
+    let sl = sgc6_episodic_slot_disjoint(28900, 7, 256);
+    let ema = sgc6_dyadic_ema_milli(400000, 600000, 900);
+    let qb = sgc6_q4_row_bytes(288);
+    if g == 1850 && b == 14800 && v_ok == 1 && v_bad == 0
+        && m == 500000 && sl == 28907 && ema == 420000 && qb == 162
+    {
+        0
+    } else {
+        1
+    }
+}
