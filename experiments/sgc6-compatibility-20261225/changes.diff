@@ -1,0 +1,20 @@
+--- a/web/sgc6_app.js
++++ b/web/sgc6_app.js
+@@ -350,7 +350,7 @@
+       const V = 4096, EOS = 4095;
+ 
+       // Build multi-turn prompt matching exact SGC6 training format (+ Dual-Path Online Episodic Context Conditioning!)
+-      const ts5 = useCounts ? state.sgc5Model.prepareTurnV5(userText, state.prevUser, 32, 3.5, 8.0, state.usedTurns) : null;
++      const ts5 = useCounts ? state.sgc5Model.prepareTurnV5(userText, state.prevUser, {topK:32,tau:3.5,betaSem:8,avoidTurns:state.usedTurns}) : null;
+       const epState = useCounts ? state.epCounts.prepare(userText, state.prevUser) : null;
+ 
+       let ctxNote = '';
+@@ -388,7 +388,7 @@
+           const aC = (epState && epState.active) || strongBase ? 0.62 : 0.16;
+           const aG = aC > 0.3 ? 0.34 : 0.80;
+           const res5 = state.sgc5Model.predictNext(ts5, gen, { alphaCond: aC, alphaGlob: aG, alphaUni: 0.04, gammaPpmi: 1.15 });
+-          sparse = state.epCounts.mixAndExtractSparseTop16(res5.probs, state.sgc5Model.unigram, gen, ts5.sMax, ts5.semTopCos, epState);
++          sparse = state.epCounts.mixAndExtractSparseTop16(res5, state.sgc5Model.unigram, gen, ts5.sMax, ts5.semTopCos, epState);
+         }
+         const out = model.step(prevTok, sparse, useCounts);
+         if (useCounts) gates.push(out.gate);

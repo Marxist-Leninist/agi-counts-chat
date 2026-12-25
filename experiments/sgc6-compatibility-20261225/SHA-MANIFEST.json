@@ -1,0 +1,22 @@
+{
+  "README.md": {
+    "sha256": "5b6646887873555a71bc6fee88f436fad0ccab89c827ce251d805bafbd84ecdb",
+    "bytes": 2682
+  },
+  "changes.diff": {
+    "sha256": "3d35e9fd80e58ec8f0a9d6b8a1b364962000dab6f820dd3f4a6575a1b08af467",
+    "bytes": 1280
+  },
+  "smoke.js": {
+    "sha256": "5f517961fc4f5f8da44dfe944a7c1dceb161c361c8263f197b78c12c4f555245",
+    "bytes": 6798
+  },
+  "smoke-receipt.json": {
+    "sha256": "9a8308095a3ba18b2fff33aa43e6f94d7d0e5bcb85d83f52c520227a75682d6f",
+    "bytes": 4358
+  },
+  "sgc6_app.js": {
+    "sha256": "22d8ec1771666318a22a3856b5f198786ba7a46bfca46ddebff765d1a0204457",
+    "bytes": 31717
+  }
+}

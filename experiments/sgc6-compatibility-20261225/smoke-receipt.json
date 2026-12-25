@@ -1,0 +1,140 @@
+{
+  "scope": "Exact full app source diff is two SGC6 call-site substitutions; browser-equivalent generated branch executed in Node with actual public Q4 and tokenizer, in-memory fresh UI state, DOM rendering replaced by a trace callback; no live page/mirror/physical hardware claim. Strict type/finite/normalized checks and unchanged neural-mode reply hashes, no answer quality claim. Previous frozen TEST not used.",
+  "old_sha": "0a0457c0319feddf3e01a12d5bbe92306f198d349030afba45c0bdbb7b3e8289",
+  "new_sha": "22d8ec1771666318a22a3856b5f198786ba7a46bfca46ddebff765d1a0204457",
+  "stock_failure": "TypeError: Cannot read properties of undefined (reading '0')",
+  "checks": [
+    {
+      "case": 0,
+      "neural_unchanged": true,
+      "neural": {
+        "reply_sha": "c9f03e0aae7db71ac5fceffa6246a2150803dd21588ec6b73a8ecb5f13e69517",
+        "reply_chars": 53,
+        "tokens": 17,
+        "trace_mode": "sgc6_neural_only",
+        "metrics": {
+          "prepare": 0,
+          "predictions": 0,
+          "sparse_calls": 0,
+          "neural_steps": 36,
+          "fused_steps": 0,
+          "logit_values": 147456,
+          "min_gate": 0,
+          "max_gate": 0
+        },
+        "episode_active": false
+      },
+      "hybrid": {
+        "reply_sha": "09a75f2491419b430a33d43111304dc481436133d29234dbfc226e72ea019408",
+        "reply_chars": 139,
+        "tokens": 36,
+        "trace_mode": "sgc6_countres",
+        "metrics": {
+          "prepare": 1,
+          "predictions": 37,
+          "sparse_calls": 37,
+          "neural_steps": 55,
+          "fused_steps": 37,
+          "logit_values": 225280,
+          "min_gate": 0,
+          "max_gate": 0.2011759305693712
+        },
+        "episode_active": false
+      }
+    },
+    {
+      "case": 1,
+      "neural_unchanged": true,
+      "neural": {
+        "reply_sha": "1bceadfaf82cd1e50f630c832f877a8dffbfbdc9867fa3def5286d968f4273e2",
+        "reply_chars": 281,
+        "tokens": 84,
+        "trace_mode": "sgc6_neural_only",
+        "metrics": {
+          "prepare": 0,
+          "predictions": 0,
+          "sparse_calls": 0,
+          "neural_steps": 102,
+          "fused_steps": 0,
+          "logit_values": 417792,
+          "min_gate": 0,
+          "max_gate": 0
+        },
+        "episode_active": false
+      },
+      "hybrid": {
+        "reply_sha": "abf8b86df4e79edae66477fbe275939dfce6c57f22ccbdb8c74ba559f76bc48d",
+        "reply_chars": 155,
+        "tokens": 48,
+        "trace_mode": "sgc6_countres",
+        "metrics": {
+          "prepare": 1,
+          "predictions": 49,
+          "sparse_calls": 49,
+          "neural_steps": 67,
+          "fused_steps": 49,
+          "logit_values": 274432,
+          "min_gate": 0,
+          "max_gate": 0.2548843843201305
+        },
+        "episode_active": false
+      }
+    },
+    {
+      "case": 2,
+      "neural_unchanged": true,
+      "neural": {
+        "reply_sha": "16629f076a3c64c60a651590eaa58bc08943c9e64e266fbfd0c925d088474ab2",
+        "reply_chars": 75,
+        "tokens": 31,
+        "trace_mode": "sgc6_neural_only",
+        "metrics": {
+          "prepare": 0,
+          "predictions": 0,
+          "sparse_calls": 0,
+          "neural_steps": 53,
+          "fused_steps": 0,
+          "logit_values": 217088,
+          "min_gate": 0,
+          "max_gate": 0
+        },
+        "episode_active": false
+      },
+      "hybrid": {
+        "reply_sha": "79274fe39cdb3c3187a85e312db5aacad658e136a2c62708e0ed4388d80d67e7",
+        "reply_chars": 69,
+        "tokens": 27,
+        "trace_mode": "sgc6_countres",
+        "metrics": {
+          "prepare": 1,
+          "predictions": 28,
+          "sparse_calls": 28,
+          "neural_steps": 49,
+          "fused_steps": 28,
+          "logit_values": 200704,
+          "min_gate": 0,
+          "max_gate": 0.25066027455834844
+        },
+        "episode_active": false
+      }
+    }
+  ],
+  "episode": {
+    "reply_sha": "09671d1ca2e0209f8ffaf12854c44a98a5ea63c214528f0d067b561f78bfddbf",
+    "reply_chars": 27,
+    "tokens": 9,
+    "trace_mode": "sgc6_countres",
+    "metrics": {
+      "prepare": 1,
+      "predictions": 10,
+      "sparse_calls": 10,
+      "neural_steps": 62,
+      "fused_steps": 10,
+      "logit_values": 253952,
+      "min_gate": 0,
+      "max_gate": 0.9819667081680891
+    },
+    "episode_active": true
+  },
+  "legacy_code_byte_unchanged": true
+}
