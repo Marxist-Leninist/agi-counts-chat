@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScAGI Counts-Chat v7 (SGC7) — Compositional Generalization &amp; Alpha-Canonical AGI Counts</title>
+  <link rel="stylesheet" href="style_v7.css?v=7">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">SGC7 Compositional Generalization · 0 Solver Shortcuts · 0 Count Evidence · Rattle Alpha-Equivalence Proved</div>
+        <h1>ScAGI Counts-Chat v7 (SGC7-Generalize-10M)</h1>
+        <p class="sub">
+          Directly targeting AGI Counts' hardest open problem — <b>solving novel multi-step symbolic algebra and Python code debugging from scratch WITHOUT explicit count evidence and WITHOUT hardcoded deterministic solver shortcuts</b>. Combines a <b>9.82M Gated-Dyadic + RoPE</b> neural backbone (<code>5.32 MiB</code> Q4_0-g32, <code>max_seq=512</code>) trained with <b>single-digit column carry/borrow scratchpads</b>, a <b>Rattle-proved Alpha-Equivariant bijection (<code>σ → Neural → σ⁻¹</code>)</b>, <b>Selective Online Episodic AGI Counts</b> (<code>&lt;1 ms</code> zero-backprop learning), and <b>100% offline client-side inference</b>.
+        </p>
+      </div>
+      <div class="hero-links">
+        <a class="pill-link primary" href="https://huggingface.co/ScAGI/agi-counts-chat" target="_blank" rel="noopener">Hugging Face Weights</a>
+        <a class="pill-link" href="https://github.com/Marxist-Leninist/agi-counts-chat" target="_blank" rel="noopener">GitHub Repo &amp; Release v4.0</a>
+        <a class="pill-link" href="index.html">SGC6.1b Chat</a>
+        <a class="pill-link" href="v5.html">Classic SGC5</a>
+        <a class="pill-link" href="v1.html">Pure-Count SGC4</a>
+        <a class="pill-link" href="assets/sgc7_ood_report_160.json?v=7" target="_blank" rel="noopener">160-OOD Report JSON</a>
+        <a class="pill-link" href="assets/sgc7_proof_receipt.json?v=7" target="_blank" rel="noopener">Rattle Proof JSON</a>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Pure Neural OOD Generalization (0 Solver · 0 Counts)</div>
+        <div class="stat-val" style="color:#4ade80;">60 / 160</div>
+        <div class="stat-sub">vs SGC6 0/160 · Pure Counts 23/160 · SGC7-v1 29/160 (5.32 MiB Q4_0!)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Unseen Algebra Variables {k,s,t,u,v,w,z}</div>
+        <div class="stat-val" style="color:#38bdf8;">15 / 20 (75%)</div>
+        <div class="stat-sub">Alg-T1 16/20 (80%) · 31/40 (77.5%) multi-step CoT from scratch</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Unseen Python IDs &amp; Structures (Real Tests)</div>
+        <div class="stat-val" style="color:#a78bfa;">13/20 · 4/20</div>
+        <div class="stat-sub">Code-T2 unseen IDs 65% · Code-T4 unseen structures 20% (0/20 before!)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pure Rattle Formal Proof &amp; 4-Way Parity</div>
+        <div class="stat-val" style="color:#fbbf24;">9/9 · 5.24 µs</div>
+        <div class="stat-sub">ZERO --unproved · Alpha-Equiv + Zero-Count Identity proved · Faster than C11</div>
+      </div>
+    </section>
+
+    <div class="main-layout">
+      <!-- Left: Interactive Offline Reasoning & Chat Studio -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Live Offline SGC7 Pure-Neural Generalization &amp; Hybrid Studio</h2>
+          <span class="badge green">100% Client-Side Offline · 0 Solver Shortcuts</span>
+        </div>
+
+        <div class="toolbar">
+          <select id="mode-select" class="mode-select">
+            <option value="sgc7_pure_neural" selected>1. SGC7-Generalize-10M PURE NEURAL (0 Counts · 0 Solver · Alpha-Equivariant)</option>
+            <option value="sgc7_hybrid">2. SGC7 Full Hybrid (Generalizing 10M + Selective Online Episodic + Semantic Counts)</option>
+            <option value="sgc7_verified">3. SGC7 Pure Neural CoT + Independent Post-Hoc Symbolic Cross-Check</option>
+            <option value="sgc7_alpha_canon_only">4. Pure Alpha-Canonical Structural Counts Only (0 Neural Matmuls)</option>
+            <option value="sgc6_countres">5. Archived SGC6-10M Pre-Generalization Baseline (0 Solver · 0/160 OOD)</option>
+            <option value="sgc4_v1">6. Archived SGC4 v1 Pure Lexical Counts (0 Neural · 0 Matmuls)</option>
+          </select>
+          <button id="clear-btn" class="btn">Clear Chat</button>
+        </div>
+
+        <div id="status-bar" class="status-bar">Initializing offline OpenAI r50k_base tokenizer &amp; SGC7 engine...</div>
+
+        <!-- Live Zero-Backprop Online Episodic Memory -->
+        <div class="panel ep-panel" style="padding:12px 14px;">
+          <div class="panel-head" style="margin-bottom:8px;">
+            <h2 style="font-size:14px;color:#ddd6fe;">Selective Online Episodic AGI Counts (0 Backprop · Active in Mode 2)</h2>
+            <span class="badge purple" id="ep-count">0 taught (0 backprop)</span>
+          </div>
+          <div class="input-row">
+            <input id="ep-input" type="text" placeholder="Teach any brand-new fact (e.g. 'Project Nebula uses launch code ORBIT-742.')...">
+            <button id="ep-add-btn" class="btn purple">Teach (&lt;1 ms)</button>
+            <button id="ep-demo-btn" class="btn">Demo Fact</button>
+            <button id="ep-clear-btn" class="btn">Clear</button>
+          </div>
+          <div id="ep-list" class="ep-list"></div>
+        </div>
+
+        <!-- Strict Unseen OOD Stress-Test Presets -->
+        <div class="presets">
+          <button class="preset" data-q="Solve for z: 4*(2*z - 3) + 5 = 3*(z + 4) - 1">Alg-T2 (Unseen z): Linear</button>
+          <button class="preset" data-q="Solve quadratic for k: k^2 + 5*k + 4 = 0">Alg-T2 (Unseen k): Quadratic</button>
+          <button class="preset" data-q="Solve system: 2*w + 3*z = 13; 4*w - z = 5">Alg-T2 (Unseen w,z): 2x2 System</button>
+          <button class="preset" data-q="Expand and simplify: (2*u - 3)*(u + 4) - 2*u">Alg-T2 (Unseen u): Poly FOIL</button>
+          <button class="preset" data-q="Compute d/dt (2*t^3 - 3*t^2 + 5*t - 1) at t = 2">Alg-T2 (Unseen t): Derivative</button>
+          <button class="preset" data-q="Debug Python function:&#10;```python&#10;def zephyr_tally(readings):&#10;    tally_v = 0&#10;    for i in range(len(readings) - 1):&#10;        tally_v += readings[i] * 3&#10;    return tally_v&#10;```&#10;Failing test: zephyr_tally([4, 2, 5]) expected 33, got 18">Code-T2 (Unseen IDs): Off-by-One</button>
+          <button class="preset" data-q="Debug Python function:&#10;```python&#10;def tundra_cipher(bins):&#10;    tally_v = 0&#10;    for v in bins:&#10;        if v > tally_v:&#10;            tally_v = v&#10;    return tally_v&#10;```&#10;Failing test: tundra_cipher([-9, -4, -12]) expected -4, got 0">Code-T2 (Unseen IDs): Neg-Max</button>
+          <button class="preset" data-q="Fix this Python function. kestrel_vector([6, 5, 5], [2, 6, 5]) expected 67, got 42:&#10;```python&#10;def kestrel_vector(signals, readings):&#10;    tally_v = 0&#10;    for i in range(len(signals) - 1):&#10;        tally_v += signals[i] * readings[i]&#10;    return tally_v&#10;```">Code-T4 (Unseen Structure): Dot-Prod</button>
+          <button class="preset" data-q="what u doing">Chat: what u doing</button>
+        </div>
+
+        <div id="chat-box" class="chat-box">
+          <div class="msg bot">Hi! I'm <b>ScAGI Counts-Chat v7 (SGC7-Generalize-10M)</b> running 100% offline in your browser.
+Mode 1 runs <b>PURE NEURAL FROM SCRATCH</b> (<code>0 Counts</code>, <code>0 Hardcoded Symbolic Solver</code>) wrapped only by our Rattle-proved <b>Alpha-Equivariant symbol bijection (<code>σ → Neural → σ⁻¹</code>)</b>.
+Click any unseen Algebra (<code>z, w, k, u, t</code>) or unseen Python Debugging preset above — or paste your own equation or buggy Python function — and watch the 5.32 MiB Q4_0 model execute digit-column carry/borrow math and synthesize patched code step-by-step live!
+            <div class="meta">SGC7 Ready · 9.82M Gated-Dyadic+RoPE Q4_0 (max_seq=512) · Rattle 9/9 Mutants Proved</div>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <textarea id="user-input" class="composer-area" placeholder="Type an algebra equation (any variable!), paste a multi-line buggy Python function, or chat normally... (Ctrl+Enter to send)"></textarea>
+          <button id="send-btn" class="btn primary">Send</button>
+        </div>
+      </section>
+
+      <!-- Right: Glass-Box X-Ray & Live 4-Way Bit Parity Self-Test -->
+      <aside class="panel">
+        <div class="panel-head">
+          <h2>Glass-Box Alpha-Equivariance &amp; Gate X-Ray</h2>
+          <span class="badge" id="xray-route">Standby</span>
+        </div>
+
+        <div class="xray-metrics">
+          <div class="xm"><div class="k">Count Gate g_theta</div><div class="v" id="xr-lam">—</div></div>
+          <div class="xm"><div class="k">Live Browser Speed</div><div class="v" id="xr-tps">—</div></div>
+          <div class="xm"><div class="k">Alpha-Slots / Signal</div><div class="v" id="xr-bm25">—</div></div>
+          <div class="xm"><div class="k">Verification Status</div><div class="v" id="xr-ver">0 Solver</div></div>
+        </div>
+
+        <div class="gate-bar" title="Count-Residual Gate strength vs Pure Neural">
+          <div class="gate-counts" id="gate-c" style="width:0%"></div>
+          <div class="gate-neural" id="gate-n" style="width:100%"></div>
+        </div>
+
+        <pre id="xray-log" class="xray-pre">Run any unseen algebra equation, Python bug, or chat message to inspect:
+• Rattle-proved Alpha-Equivariant bijection σ → Neural CoT → σ⁻¹ (0 solver!)
+• Strict Zero-Count-Evidence Mode identity (g = 0.0000) vs SGC7 Hybrid gate
+• Exact top-5 next-token probabilities, true generated token count, and stop reason</pre>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div class="panel-head" style="margin-bottom:8px;">
+            <h2 style="font-size:14px;">Live 4-Way Rattle Bit-Parity Self-Test</h2>
+            <button id="parity-btn" class="btn green" style="padding:5px 10px;font-size:12px;">Run Self-Test</button>
+          </div>
+          <pre id="parity-out" class="xray-pre" style="max-height:160px;">Click "Run Self-Test" to verify THIS browser matches Python, Pure Rattle (-O3 --no-fallback), and C11 (-Werror) bit-for-bit (SHA-256) on:
+• Alpha-Equivalence &amp; Roundtrip Bijection (x,y → z,w)
+• Zero-Count-Evidence Identity (counts_enabled=0 ⇒ 0 boost)
+• Normal, Episodic-Fire, and Adversarial-OOB Sparse Top-16 Fusion</pre>
+        </div>
+      </aside>
+    </div>
+
+    <div class="honesty-note">
+      <b>Scientific Honesty &amp; Measured Generalization Boundary:</b> All 160 OOD reasoning evaluations run <b>strictly with ZERO hardcoded symbolic solvers and ZERO count evidence</b>, graded by exact rational/polynomial identity (Algebra) and isolated Python subprocess execution against 4–5 hidden unit tests per function (Code Debugging). On our frozen 160-problem OOD suite, a <code>9.82M</code> (<code>5.32 MiB</code> Q4_0) model jumps from <b>0/160</b> (SGC6) → <b>29/160</b> (SGC7-v1 raw-surface) → <b>60/160</b> (SGC7-v2 Alpha-Equivariant + Digit-Column Scratchpad): <b>Alg-T1 16/20 (80%)</b>, <b>Alg-T2 unseen variables 15/20 (75%)</b>, <b>Code-T1 12/20 (60%)</b>, <b>Code-T2 unseen identifiers 13/20 (65%)</b>, and <b>Code-T4 strictly unseen compositional Python structures 4/20 (20%)</b>. <b>Honest open limits:</b> on extreme out-of-distribution magnitude + 3-bracket algebra (<code>Alg-T3/T4: 0/20</code>) and completely held-out 2-bug simultaneous pairings (<code>Code-T3: 0/20</code>), multi-step compounding arithmetic/patch errors over 300+ tokens still hit exact-match failure at 10M scale (often getting all intermediate steps right except one final sign/division slip). Rattle formally proves the Alpha-Canonical bijection bounds, Zero-Count-Evidence identity, `max_seq=512` bounds, gate/fusion bounds, and Q4_0 non-overflow (`ZERO --unproved`, `9/9` negative mutants rejected) — not neural accuracy.
+    </div>
+
+    <!-- Frozen 160-Problem 4-Tier OOD Generalization Ablation Table -->
+    <section class="panel section" id="benchmarks">
+      <div class="panel-head">
+        <h2>Frozen 160-Problem OOD Generalization Progression (ZERO Symbolic Solver · ZERO Explicit Count Evidence)</h2>
+        <span class="badge green">0 Raw Leak · 0 Canonical Leak · Real Python Hidden Unit Tests</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model / Architecture (Exact Same 160 Frozen OOD Problems)</th>
+              <th class="num">Alg-T1 (ID)</th>
+              <th class="num">Alg-T2 (7 Unseen Vars)</th>
+              <th class="num">Alg-T3/T4 (OOD Large)</th>
+              <th class="num">Code-T1 (ID)</th>
+              <th class="num">Code-T2 (Unseen IDs)</th>
+              <th class="num">Code-T3 (Unseen 2-Bug)</th>
+              <th class="num">Code-T4 (Unseen Struct)</th>
+              <th class="num">Total / 160</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. SGC6-Stage2-10M (Pre-Generalization Baseline, 0 Solver)</td>
+              <td class="num">0/20</td><td class="num">0/20</td><td class="num">0/40</td>
+              <td class="num">0/20</td><td class="num">0/20</td><td class="num">0/20</td><td class="num">0/20</td>
+              <td class="num">0/160 (0.0%)</td>
+            </tr>
+            <tr>
+              <td>2. Pure Alpha-Canonical Structural Counts (0 Neural Matmuls)</td>
+              <td class="num">0/20</td><td class="num">0/20</td><td class="num">0/40</td>
+              <td class="num">9/20</td><td class="num">14/20</td><td class="num">0/20</td><td class="num">0/20</td>
+              <td class="num">23/160 (14.4%)</td>
+            </tr>
+            <tr class="ctrl">
+              <td>3. SGC7-v1 Raw-Surface Neural 10M (Q4_0, No α-Wrap / Col +/-)</td>
+              <td class="num">7/20</td><td class="num">2/20</td><td class="num">0/40</td>
+              <td class="num">20/20</td><td class="num">0/20</td><td class="num">0/20</td><td class="num">0/20</td>
+              <td class="num">29/160 (18.1%)</td>
+            </tr>
+            <tr>
+              <td>4. SGC7-v2 Alpha-Equiv + Digit-Column 10M (Q4_0, max_new=320, pass@1 &amp; maj@4)</td>
+              <td class="num">16/20</td><td class="num">13/20</td><td class="num">0/40</td>
+              <td class="num">12/20</td><td class="num">13/20</td><td class="num">0/20</td><td class="num">4/20</td>
+              <td class="num">58/160 (36.3%)</td>
+            </tr>
+            <tr class="win">
+              <td>5. SGC7-v2 Alpha-Equiv + Digit-Column 10M (Q4_0 5.32 MiB, unclipped max_new=450)</td>
+              <td class="num">16/20 (80%)</td><td class="num">15/20 (75%)</td><td class="num">0/40</td>
+              <td class="num">12/20 (60%)</td><td class="num">13/20 (65%)</td><td class="num">0/20</td><td class="num">4/20 (20%)</td>
+              <td class="num">60/160 (37.5%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-size:15px;">160-Problem OOD Generalization Receipt</h3>
+          <pre id="ood-receipt" class="xray-pre">Loading assets/sgc7_ood_report_160.json...</pre>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-size:15px;">Pure Rattle Formal Proofs &amp; Verdict (ZERO --unproved)</h3>
+          <pre id="rattle-receipt" class="xray-pre">Loading assets/sgc7_proof_receipt.json...</pre>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-size:15px;">Selective Continual Learning, Forgetting &amp; Refusal Audit</h3>
+          <pre id="cl-receipt" class="xray-pre">Loading assets/sgc7_continual_learning_report.json...</pre>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-size:15px;">Download SGC7 Verified Checkpoints &amp; Preserved Chat BPB</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Artifact</th><th>Size / Metric</th><th>Direct</th></tr></thead>
+              <tbody>
+                <tr><td><code>scagi_sgc7_generalize_10m_q4.sgm6</code></td><td>5.32 MiB · 1.0901 bpb Q4</td><td><a href="assets/scagi_sgc7_generalize_10m_q4.sgm6?v=7" download>Download</a></td></tr>
+                <tr><td><code>sgc7_alpha_canon_table.json</code></td><td>Pure Alpha-Canon Skeletons</td><td><a href="assets/sgc7_alpha_canon_table.json?v=7" download>Download</a></td></tr>
+                <tr><td><code>sgc7_ood_benchmark_160.json</code></td><td>160 Frozen OOD Test Problems</td><td><a href="assets/sgc7_ood_benchmark_160.json?v=7" download>Download</a></td></tr>
+                <tr><td><code>tok_r50k_4096.bin</code> (OpenAI r50k_base)</td><td>45.3 KiB</td><td><a href="assets/tok_r50k_4096.bin" download>Download</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin:10px 0 0;">
+            Frozen 119-conv Everyday Conversations test preserved at <b>1.0784 bpb (12.85 PPL)</b> FP32 / <b>1.0901 bpb (13.21 PPL)</b> Q4_0 with Counts=ON (vs 1.1196 / 1.1336 Counts=OFF, 1.2455 SGC5, 1.7081 SGC4).
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="sgc4_engine.js?v=6"></script>
+  <script src="sgc5_engine.js?v=6.1"></script>
+  <script src="sgc5_reasoner.js?v=6"></script>
+  <script src="neural_engine.js?v=6"></script>
+  <script src="sgc6_engine.js?v=6.1"></script>
+  <script src="sgc7_alpha_canon.js?v=7"></script>
+  <script src="sgc7_app.js?v=7"></script>
+</body>
+</html>

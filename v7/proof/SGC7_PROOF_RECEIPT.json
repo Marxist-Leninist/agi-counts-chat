@@ -1,0 +1,168 @@
+{
+  "schema": "sgc7-rattle-proof-receipt-v1",
+  "created_utc": "2026-12-25T21:51:07Z",
+  "unproved_flag_used": false,
+  "verdict_elf": {
+    "file": "scagi_sgc7_rattle.elf",
+    "bytes": 63352,
+    "sha256": "8b91ad6b9f0f01222307746f8feeab7ac57c374f9cd81c7fb7f6c71b555685f1",
+    "exec_rc": 0,
+    "theorem_s": 8.801,
+    "typing_s": 2.401,
+    "verdict_s": 3.319
+  },
+  "verdict_cdylib_so": {
+    "file": "libscagi_sgc7_rattle.so",
+    "bytes": 139824,
+    "sha256": "926cf0b0c370cda302fc0f8888d2042aa31397f24960832f9d20f3a0454af8ea",
+    "flags": "-O3 --no-fallback",
+    "verdict_s": 3.457,
+    "c_exports": 13
+  },
+  "alpha_equivalence_4way": {
+    "stream_a_train_syms": [
+      10,
+      2001,
+      20,
+      2002,
+      30,
+      2001,
+      40,
+      2002,
+      50,
+      100,
+      2001,
+      200
+    ],
+    "stream_b_ood_syms": [
+      10,
+      9001,
+      20,
+      9002,
+      30,
+      9001,
+      40,
+      9002,
+      50,
+      100,
+      9001,
+      200
+    ],
+    "canonical_stream": [
+      10,
+      1024,
+      20,
+      1025,
+      30,
+      1024,
+      40,
+      1025,
+      50,
+      100,
+      1024,
+      200
+    ],
+    "alpha_equiv_4way_exact": true,
+    "roundtrip_bijection_exact": true,
+    "sha256_4way": "d7d80a34717963755f3a9709eda9804afe7cf3fe2e7f7329058de090e2450290"
+  },
+  "fusion_4way_bit_parity": [
+    {
+      "name": "zero_count_evidence_identity",
+      "applied": 0,
+      "sha256_4way": "0c1e4ed1fd58151c1e67b8ba6187fa26af692cf5fc5280e67546bb85d06fbeef",
+      "parity_4way": true
+    },
+    {
+      "name": "base_chat_normal",
+      "applied": 16,
+      "sha256_4way": "550113a5971db45b3f5719f79f60f9bf4e6011153bcbe38ad71cbde8955596f6",
+      "parity_4way": true
+    },
+    {
+      "name": "episodic_override_fire",
+      "applied": 6,
+      "sha256_4way": "09cc8777db077b22a1b43874f02e17c29db1f99507d1a6a86623decee8500cc8",
+      "parity_4way": true
+    },
+    {
+      "name": "adversarial_oob_clamped",
+      "applied": 2,
+      "sha256_4way": "f1de2a4ccb5f01ba2c7cc6fcaddff0dea803c14c2b33c623d405af0b51bc2769",
+      "parity_4way": true
+    }
+  ],
+  "throughput_us_per_step": {
+    "rattle_o3_no_fallback": 5.24,
+    "c11_o3_werror": 6.73
+  },
+  "negative_mutants": {
+    "rejected": 9,
+    "total": 9,
+    "details": [
+      {
+        "name": "mutant_alpha_slot_collides_keyword",
+        "rc": 1,
+        "theorem_emitted": false,
+        "rejected": true,
+        "sec": 10.452
+      },
+      {
+        "name": "mutant_alpha_oob_slot_accepted",
+        "rc": 1,
+        "theorem_emitted": false,
+        "rejected": true,
+        "sec": 9.927
+      },
+      {
+        "name": "mutant_zero_counts_leaks_boost",
+        "rc": 1,
+        "theorem_emitted": false,
+        "rejected": true,
+        "sec": 11.363
+      },
+      {
+        "name": "mutant_pos_512_oob_accepted",
+        "rc": 1,
+        "theorem_emitted": false,
+        "rejected": true,
+        "sec": 11.231
+      },
+      {
+        "name": "mutant_gate_breach_2500",
+        "rc": 1,
+        "theorem_emitted": false,
+        "rejected": true,
+        "sec": 11.371
+      },
+      {
+        "name": "mutant_boost_bad_gate_accepted",
+        "rc": 1,
+        "theorem_emitted": false,
+        "rejected": true,
+        "sec": 10.767
+      },
+      {
+        "name": "mutant_tid_oob_4096_accepted",
+        "rc": 1,
+        "theorem_emitted": false,
+        "rejected": true,
+        "sec": 9.75
+      },
+      {
+        "name": "mutant_dyadic_alpha_ge_1",
+        "rc": 1,
+        "theorem_emitted": false,
+        "rejected": true,
+        "sec": 10.695
+      },
+      {
+        "name": "mutant_q4_unaligned_accepted",
+        "rc": 1,
+        "theorem_emitted": false,
+        "rejected": true,
+        "sec": 10.254
+      }
+    ]
+  }
+}

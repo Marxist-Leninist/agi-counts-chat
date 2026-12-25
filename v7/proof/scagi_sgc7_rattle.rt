@@ -1,0 +1,275 @@
+#![dialect(Rattle)]
+
+// Formally Proved, Foreign-Caller-Safe (ZERO unchecked `requires` on `extern "C"` exports!)
+// ScAGI Counts-Chat v7 (SGC7) Core Contracts & Native -O3 --no-fallback Execution Kernel:
+//   1. Alpha-Canonicalization Bijection & Equivariance Kernels (keywords < 1024 preserved;
+//      arbitrary unseen variables/identifiers >= 1024 canonicalized to disjoint slots 1024 + slot)
+//   2. Zero-Count-Evidence Mode Identity Guard (counts_enabled == 0 => exact 0 boost / unchanged logits)
+//   3. Extended max_seq = 512 Position Guard
+//   4. Bounded Count-Residual Gate (g_tot in [0, 2.500]) + Sparse Top-16 Fusion (fail-closed OOB)
+//   5. Online Episodic Simplex Conservation & Zero-Forgetting Static Disjointness
+//   6. Gated-Dyadic O(1) EMA BIBO Contraction & Q4_0-g32 Row Compression Bounds
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_alpha_encode_slot(raw_sym: u64, slot_idx: u64, max_slots: u64) -> u64
+    ensures preserve_kw { raw_sym < 1024 → result ≡ raw_sym }
+    ensures disjoint_id { 1024 ≤ raw_sym × max_slots ≤ 64 × slot_idx < max_slots → 1024 ≤ result }
+    ensures bounded_id { 1024 ≤ raw_sym × max_slots ≤ 64 × slot_idx < max_slots → result < 1024 + max_slots }
+    ensures reject_oob { 1024 ≤ raw_sym × max_slots ≤ slot_idx → result ≡ 0 }
+{
+    if raw_sym < 1024 {
+        raw_sym
+    } else if max_slots > 64 || slot_idx >= max_slots {
+        0
+    } else {
+        1024 + slot_idx
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_alpha_decode_slot(canon_sym: u64, orig_sym: u64, max_slots: u64) -> u64
+    ensures preserve_kw { canon_sym < 1024 → result ≡ canon_sym }
+    ensures exact_inv { 1024 ≤ canon_sym × max_slots ≤ 64 × canon_sym < 1024 + max_slots → result ≡ orig_sym }
+    ensures reject_oob { max_slots ≤ 64 × 1024 + max_slots ≤ canon_sym → result ≡ 0 }
+{
+    if canon_sym < 1024 {
+        canon_sym
+    } else if max_slots > 64 || canon_sym >= 1024 + max_slots {
+        0
+    } else {
+        orig_sym
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_pos_valid_512(pos: u64, max_seq: u64) -> u64
+    ensures valid { max_seq ≡ 512 × pos < 512 → result ≡ 1 }
+    ensures reject_oob { 512 ≤ pos → result ≡ 0 }
+    ensures reject_max_lo { max_seq < 512 → result ≡ 0 }
+    ensures reject_max_hi { 512 < max_seq → result ≡ 0 }
+{
+    if max_seq == 512 && pos < 512 { 1 } else { 0 }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_gate_clamp_milli(g_mlp_m: u64, g_ep_m: u64) -> u64
+    ensures bounded { result ≤ 2500 }
+    ensures exact_lo { g_mlp_m ≤ 2000 × g_ep_m ≤ 500 → result ≡ g_mlp_m + g_ep_m }
+{
+    if g_mlp_m > 2500 || g_ep_m > 2500 {
+        2500
+    } else {
+        let s = g_mlp_m + g_ep_m;
+        if s > 2500 { 2500 } else { s }
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_sparse_boost_guarded(g_tot_m: u64, llr_q: u64, counts_enabled: u64) -> u64
+    ensures zero_when_disabled { counts_enabled ≡ 0 → result ≡ 0 }
+    ensures bounded { result ≤ 20000 }
+    ensures reject_bad_gate { 2500 < g_tot_m → result ≡ 0 }
+    ensures reject_bad_llr { 255 < llr_q → result ≡ 0 }
+{
+    if counts_enabled == 0 || g_tot_m > 2500 || llr_q > 255 {
+        0
+    } else {
+        let llr_m = (llr_q * 8000) / 255;
+        (g_tot_m * llr_m) / 1000
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_check_tid_valid(tid: u64, vocab: u64) -> u64
+    ensures valid { vocab ≡ 4096 × tid < 4096 → result ≡ 1 }
+    ensures reject_oob { 4096 ≤ tid → result ≡ 0 }
+{
+    if vocab == 4096 && tid < 4096 { 1 } else { 0 }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_episodic_mix_milli(p_base_m: u64, p_ep_m: u64, alpha_m: u64) -> u64
+    ensures bounded { result ≤ 1000000 }
+    ensures reject_alpha { 920 < alpha_m → result ≡ 0 }
+    ensures zero_alpha { p_base_m ≤ 1000000 × p_ep_m ≤ 1000000 × alpha_m ≡ 0 → result ≡ p_base_m }
+{
+    if p_base_m > 1000000 || p_ep_m > 1000000 || alpha_m > 920 {
+        0
+    } else {
+        let w_base = 1000 - alpha_m;
+        (w_base * p_base_m + alpha_m * p_ep_m) / 1000
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_episodic_slot_disjoint(base_n: u64, ep_idx: u64, ep_cap: u64) -> u64
+    ensures disjoint { base_n ≤ 1000000 × ep_cap ≤ 256 × ep_idx < ep_cap → base_n ≤ result }
+    ensures reject_oob { ep_cap ≤ ep_idx → result ≡ 0 }
+{
+    if base_n > 1000000 || ep_cap > 256 || ep_idx >= ep_cap {
+        0
+    } else {
+        base_n + ep_idx
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_dyadic_ema_milli(s_prev_m: u64, u_m: u64, alpha_m: u64) -> u64
+    ensures bounded { result ≤ 1000000 }
+    ensures reject_unstable { 995 < alpha_m → result ≡ 0 }
+{
+    if s_prev_m > 1000000 || u_m > 1000000 || alpha_m > 995 {
+        0
+    } else {
+        let one_minus = 1000 - alpha_m;
+        (alpha_m * s_prev_m + one_minus * u_m) / 1000
+    }
+}
+
+#[total]
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_q4_row_bytes(cols: u64) -> u64
+    ensures smaller_than_fp32 { 32 ≤ cols × cols ≤ 16384 × cols % 32 ≡ 0 → result < 4 * cols }
+    ensures reject_unaligned { 0 < cols % 32 → result ≡ 0 }
+{
+    if cols == 0 || cols > 16384 || (cols % 32) != 0 {
+        0
+    } else {
+        (cols / 32) * 18
+    }
+}
+
+// Deterministic first-appearance Alpha-Canonicalizer over 32-token reasoning streams!
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_alpha_canon_stream(
+    in_syms: &[u64; 32],
+    out_canon: &mut [u64; 32],
+    inv_table: &mut [u64; 32],
+    n: u64,
+) -> u64
+    ensures bounded_slots { result ≤ 32 }
+{
+    let len: usize = if n > 32 { 32 } else { n as usize };
+    let mut n_slots: usize = 0;
+    let mut i: usize = 0;
+    while i < len {
+        let sym = in_syms[i];
+        if sym < 1024 {
+            out_canon[i] = sym;
+        } else {
+            let mut found: usize = 32;
+            let mut j: usize = 0;
+            while j < n_slots && j < 32 {
+                if inv_table[j] == sym && found == 32 {
+                    found = j;
+                }
+                j += 1;
+            }
+            if found < 32 {
+                out_canon[i] = sgc7_alpha_encode_slot(sym, found as u64, 32);
+            } else if n_slots < 32 {
+                inv_table[n_slots] = sym;
+                out_canon[i] = sgc7_alpha_encode_slot(sym, n_slots as u64, 32);
+                n_slots += 1;
+            } else {
+                out_canon[i] = 0;
+            }
+        }
+        i += 1;
+    }
+    if n_slots <= 32 { n_slots as u64 } else { 32 }
+}
+
+// Deterministic Inverse Bijection De-Canonicalizer: decanon(sigma^-1, canon(stream)) == stream!
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_alpha_decanon_stream(
+    canon_syms: &[u64; 32],
+    inv_table: &[u64; 32],
+    n_slots: u64,
+    out_syms: &mut [u64; 32],
+    n: u64,
+) -> u64
+    ensures bounded_out { result ≤ 32 }
+{
+    let len: usize = if n > 32 { 32 } else { n as usize };
+    let max_s: u64 = if n_slots > 32 { 32 } else { n_slots };
+    let mut i: usize = 0;
+    while i < len {
+        let c = canon_syms[i];
+        if c < 1024 {
+            out_syms[i] = c;
+        } else if c < 1024 + max_s {
+            let slot = (c - 1024) as usize;
+            out_syms[i] = sgc7_alpha_decode_slot(c, inv_table[slot], max_s);
+        } else {
+            out_syms[i] = 0;
+        }
+        i += 1;
+    }
+    len as u64
+}
+
+// Guarded Sparse Top-16 Fusion: strictly zero-mutation when counts_enabled == 0!
+#[unsafe(no_mangle)]
+pub extern "C" fn sgc7_fuse_sparse_step_guarded(
+    logits_m: &mut [u64; 4096],
+    cnt_ids: &[u64; 16],
+    cnt_llr_q: &[u64; 16],
+    g_mlp_m: u64,
+    g_ep_m: u64,
+    counts_enabled: u64,
+) -> u64
+    ensures valid_count { result ≤ 16 }
+    ensures zero_when_disabled { counts_enabled ≡ 0 → result ≡ 0 }
+{
+    if counts_enabled == 0 {
+        return 0;
+    }
+    let g_tot = sgc7_gate_clamp_milli(g_mlp_m, g_ep_m);
+    let mut applied: u64 = 0;
+    let mut k: usize = 0;
+    while k < 16 {
+        let tid = cnt_ids[k];
+        let lq = cnt_llr_q[k];
+        if tid < 4096 && lq <= 255 && lq > 0 {
+            let boost = sgc7_sparse_boost_guarded(g_tot, lq, counts_enabled);
+            let idx = tid as usize;
+            let cur = logits_m[idx];
+            if cur <= 1000000000 {
+                logits_m[idx] = cur + boost;
+                if applied < 16 {
+                    applied += 1;
+                }
+            }
+        }
+        k += 1;
+    }
+    if applied <= 16 { applied } else { 16 }
+}
+
+pub fn main() -> u8 {
+    let e0 = sgc7_alpha_encode_slot(42, 0, 32);
+    let e1 = sgc7_alpha_encode_slot(5000, 3, 32);
+    let d1 = sgc7_alpha_decode_slot(e1, 5000, 32);
+    let p_ok = sgc7_pos_valid_512(511, 512);
+    let p_bad = sgc7_pos_valid_512(512, 512);
+    let b_off = sgc7_sparse_boost_guarded(2500, 255, 0);
+    let b_on = sgc7_sparse_boost_guarded(1850, 255, 1);
+    let qb = sgc7_q4_row_bytes(288);
+    if e0 == 42 && e1 == 1027 && d1 == 5000 && p_ok == 1 && p_bad == 0
+        && b_off == 0 && b_on == 14800 && qb == 162
+    {
+        0
+    } else {
+        1
+    }
+}

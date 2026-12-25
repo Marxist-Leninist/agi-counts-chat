@@ -1,0 +1,5 @@
+from RattleGenerated.Prelude use ThisTarget
+from Prim.Native.Nat use ◌*◌, ◌+◌
+pub mod Sgc7AlphaCanon
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from native.List use lengths as default_tactic

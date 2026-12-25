@@ -1,0 +1,101 @@
+{
+  "schema": "sgc7-alpha-canon-v1",
+  "code_skeletons": {
+    "def ID0(ID1, ID2):\n    return ID1 + ID2 / NUM": {
+      "fixed_template": "def ID0(ID1, ID2):\n    return (ID1 + ID2) / NUM",
+      "count": 921
+    },
+    "def ID0(ID1):\n    return [ID2 for ID2 in ID1 if ID2 // NUM == NUM]": {
+      "fixed_template": "def ID0(ID1):\n    return [ID2 for ID2 in ID1 if ID2 % NUM == NUM]",
+      "count": 874
+    },
+    "def ID0(ID1, ID2):\n    ID3 = []\n    for ID4 in ID1:\n        if ID4 < ID2:\n            ID3.append(ID4)\n    return ID3": {
+      "fixed_template": "def ID0(ID1, ID2):\n    ID3 = []\n    for ID4 in ID1:\n        if ID4 >= ID2:\n            ID3.append(ID4)\n    return ID3",
+      "count": 894
+    },
+    "def ID0(ID1):\n    ID2 = []\n    for ID3 in range(len(ID1)):\n        ID2.append(ID1[ID3 + NUM] - ID1[ID3])\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2 = []\n    for ID3 in range(len(ID1) - NUM):\n        ID2.append(ID1[ID3 + NUM] - ID1[ID3])\n    return ID2",
+      "count": 906
+    },
+    "def ID0(ID1):\n    return sum(ID1) / len(ID1)": {
+      "fixed_template": "def ID0(ID1):\n    if not ID1:\n        return NUM.NUM\n    return sum(ID1) / len(ID1)",
+      "count": 927
+    },
+    "def ID0(ID1, ID2):\n    return ID1 + ID1 * ID2 / NUM": {
+      "fixed_template": "def ID0(ID1, ID2):\n    return ID1 - ID1 * ID2 / NUM",
+      "count": 887
+    },
+    "def ID0(ID1):\n    if ID1 >= NUM:\n        return 'ID2'\n    elif ID1 >= NUM:\n        return 'ID3'\n    return 'ID4'": {
+      "fixed_template": "def ID0(ID1):\n    if ID1 >= NUM:\n        return 'ID3'\n    elif ID1 >= NUM:\n        return 'ID2'\n    return 'ID4'",
+      "count": 862
+    },
+    "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in range(NUM, ID1):\n        ID2 *= ID3\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in range(NUM, ID1 + NUM):\n        ID2 *= ID3\n    return ID2",
+      "count": 964
+    },
+    "def ID0(ID1, ID2):\n    ID3 = ID2\n    for ID4 in ID1:\n        ID3 += ID4\n        return ID3\n    return ID3": {
+      "fixed_template": "def ID0(ID1, ID2):\n    ID3 = ID2\n    for ID4 in ID1:\n        ID3 -= ID4\n    return ID3",
+      "count": 1023
+    },
+    "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in range(len(ID1) - NUM):\n        ID2 += ID1[ID3] * NUM\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in range(len(ID1)):\n        ID2 += ID1[ID3] * NUM\n    return ID2",
+      "count": 873
+    },
+    "def ID0(ID1, ID2):\n    ID3 = NUM\n    for ID4 in ID1:\n        if ID4 < ID2:\n            ID3 = ID4\n    return ID3": {
+      "fixed_template": "def ID0(ID1, ID2):\n    ID3 = NUM\n    for ID4 in ID1:\n        if ID4 >= ID2:\n            ID3 += ID4\n    return ID3",
+      "count": 969
+    },
+    "def ID0(ID1, ID2, ID3):\n    return ID2 <= ID1 or ID1 <= ID3": {
+      "fixed_template": "def ID0(ID1, ID2, ID3):\n    return ID2 <= ID1 and ID1 <= ID3",
+      "count": 931
+    },
+    "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in range(len(ID1) - NUM):\n        ID2 += ID1[ID3]\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in range(len(ID1)):\n        ID2 += ID1[ID3]\n    return ID2",
+      "count": 1028
+    },
+    "def ID0(ID1, ID2):\n    return sum(ID1) + ID2 / len(ID1)": {
+      "fixed_template": "def ID0(ID1, ID2):\n    if not ID1:\n        return NUM.NUM\n    return (sum(ID1) + ID2) / len(ID1)",
+      "count": 1042
+    },
+    "def ID0(ID1, ID2):\n    ID3 = []\n    ID4 = set()\n    for ID5 in ID1:\n        if ID5 < ID2 and ID5 not in ID4:\n            ID3.append(ID5)\n    return ID3": {
+      "fixed_template": "def ID0(ID1, ID2):\n    ID3 = []\n    ID4 = set()\n    for ID5 in ID1:\n        if ID5 >= ID2 and ID5 not in ID4:\n            ID4.add(ID5)\n            ID3.append(ID5)\n    return ID3",
+      "count": 974
+    },
+    "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in ID1:\n        ID2 += ID3\n        return ID2\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in ID1:\n        ID2 += ID3\n    return ID2",
+      "count": 872
+    },
+    "def ID0(ID1):\n    return ID1[NUM:] == ID1[NUM:][::-NUM]": {
+      "fixed_template": "def ID0(ID1):\n    return ID1 == ID1[::-NUM]",
+      "count": 867
+    },
+    "def ID0(ID1, ID2, ID3):\n    if ID1 < ID2:\n        return ID3\n    if ID1 > ID3:\n        return ID2\n    return ID1": {
+      "fixed_template": "def ID0(ID1, ID2, ID3):\n    if ID1 < ID2:\n        return ID2\n    if ID1 > ID3:\n        return ID3\n    return ID1",
+      "count": 932
+    },
+    "def ID0(ID1):\n    ID2, ID3 = NUM, NUM\n    for ID4 in range(ID1):\n        ID2 = ID3\n        ID3 = ID2 + ID3\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2, ID3 = NUM, NUM\n    for ID4 in range(ID1):\n        ID2, ID3 = ID3, ID2 + ID3\n    return ID2",
+      "count": 879
+    },
+    "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in ID1:\n        if ID3 > ID2:\n            ID2 = ID3\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2 = ID1[NUM]\n    for ID3 in ID1[NUM:]:\n        if ID3 > ID2:\n            ID2 = ID3\n    return ID2",
+      "count": 851
+    },
+    "def ID0(ID1):\n    ID2 = {}\n    for ID3 in ID1:\n        ID2[ID3] = NUM\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2 = {}\n    for ID3 in ID1:\n        ID2[ID3] = ID2.get(ID3, NUM) + NUM\n    return ID2",
+      "count": 869
+    },
+    "def ID0(ID1):\n    ID2 = []\n    ID3 = set()\n    for ID4 in ID1:\n        if ID4 not in ID3:\n            ID2.append(ID4)\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2 = []\n    ID3 = set()\n    for ID4 in ID1:\n        if ID4 not in ID3:\n            ID3.add(ID4)\n            ID2.append(ID4)\n    return ID2",
+      "count": 890
+    },
+    "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in ID1:\n        ID2 *= ID3\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in ID1:\n        ID2 *= ID3\n    return ID2",
+      "count": 855
+    },
+    "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in ID1:\n        if ID3 > NUM:\n            ID2 = ID3\n    return ID2": {
+      "fixed_template": "def ID0(ID1):\n    ID2 = NUM\n    for ID3 in ID1:\n        if ID3 > NUM:\n            ID2 += ID3\n    return ID2",
+      "count": 910
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "sgc7-data-audit-v1",
+  "created_utc": "2026-12-25T21:41:26Z",
+  "train_total": 50000,
+  "train_counts_by_domain": {
+    "algebra": 21000,
+    "arith_micro": 7000,
+    "code_debug": 22000
+  },
+  "val_total": 80,
+  "frozen_ood_test_total": 160,
+  "frozen_ood_tiers": {
+    "Alg-T1": 20,
+    "Alg-T2": 20,
+    "Alg-T3": 20,
+    "Alg-T4": 20,
+    "Code-T1": 20,
+    "Code-T2": 20,
+    "Code-T3": 20,
+    "Code-T4": 20
+  },
+  "algebra_train_vars": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "f",
+    "g",
+    "h",
+    "j",
+    "l",
+    "m",
+    "n",
+    "p",
+    "q",
+    "r",
+    "x",
+    "y"
+  ],
+  "algebra_heldout_ood_vars": [
+    "k",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "z"
+  ],
+  "zero_leak_checks": {
+    "test_prompt_in_train_hits": 0,
+    "ood_algebra_var_in_train_hits": 0,
+    "ood_code_identifier_in_train_hits": 0,
+    "everyday_frozen_test_overlap_hits": 0,
+    "all_passed": true
+  },
+  "alpha_canon_code_skeletons": 24,
+  "elapsed_sec": 6.61
+}

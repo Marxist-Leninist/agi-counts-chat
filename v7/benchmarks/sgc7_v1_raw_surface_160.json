@@ -1,0 +1,269 @@
+{
+  "model": "SGC7-v1 Raw-Surface (Q4, Counts=OFF, Solver=OFF)",
+  "checkpoint": "scagi_sgc7_generalize_10m_q4deq.pt",
+  "counts_enabled": false,
+  "symbolic_solver_enabled": false,
+  "pass_at_1_greedy": {
+    "algebra_pass": 9,
+    "algebra_total": 80,
+    "code_pass": 20,
+    "code_total": 80,
+    "overall_pass": 29,
+    "overall_total": 160,
+    "tiers": {
+      "Alg-T1": {
+        "pass": 7,
+        "total": 20
+      },
+      "Alg-T2": {
+        "pass": 2,
+        "total": 20
+      },
+      "Alg-T3": {
+        "pass": 0,
+        "total": 20
+      },
+      "Alg-T4": {
+        "pass": 0,
+        "total": 20
+      },
+      "Code-T1": {
+        "pass": 20,
+        "total": 20
+      },
+      "Code-T2": {
+        "pass": 0,
+        "total": 20
+      },
+      "Code-T3": {
+        "pass": 0,
+        "total": 20
+      },
+      "Code-T4": {
+        "pass": 0,
+        "total": 20
+      }
+    }
+  },
+  "elapsed_sec": 60.51,
+  "sample_failures": [
+    {
+      "id": "Alg-T1-001",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "linear_multi_step",
+      "pass": false,
+      "info": "l = -6",
+      "pred_tail": " 7*l, const -15 -> 10*l + 2 = 7*l - 15.\nStep 3 (Isolate l): 10-(7)=3; -15-(2)=-18 -> 3*l = -18.\nStep 4 (Solve): l = -18/3=-6.\nAnswer: l = -6"
+    },
+    {
+      "id": "Alg-T1-002",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "linear_multi_step",
+      "pass": false,
+      "info": "n = 3/5",
+      "pred_tail": "const 49-48=-3 -> -9*n - 14 = -14*n - 3.\nStep 3 (Isolate n): -9-(-14)=5; -3-(-14)=9 -> 5*n = 9.\nStep 4 (Solve): n = 9/5=3/5.\nAnswer: n = 3/5"
+    },
+    {
+      "id": "Alg-T1-003",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "system_2x2",
+      "pass": false,
+      "info": "y = 0, n = 2",
+      "pred_tail": "=-6.\nStep 2 (Find y): -6+(3)=-3; 6+(-6)=0 -> y = 0/-3=0.\nStep 3 (Find n): 6*0=0; -6-(0)=-6 -> -3*n = -6 -> n = -6/-3=2.\nAnswer: y = 0, n = 2"
+    },
+    {
+      "id": "Alg-T1-005",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "poly_expand",
+      "pass": false,
+      "info": "3*l^2 + 10*l - 10",
+      "pred_tail": "1 (FOIL): -3*-1=3*l^2; -3*-5=15*l; 2*-1=-2*l; 2*-5=-10.\nStep 2 (Combine): l^2: 3; l: 15-2=13; 13-5=10; const: -10.\nAnswer: 3*l^2 + 10*l - 10"
+    },
+    {
+      "id": "Alg-T1-006",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "deriv_eval",
+      "pass": false,
+      "info": "93",
+      "pred_tail": ".\nStep 2 (Substitute a=-3): -3^2=9; 15*9=(10*9+5*9)=(90+45)=135; 12*-3=-(10*3+2*3)=-(30+6)=-36.\nStep 3 (Sum): 135-36=93; 93+2=93.\nAnswer: 93"
+    },
+    {
+      "id": "Alg-T1-008",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "linear_multi_step",
+      "pass": false,
+      "info": "l = -3",
+      "pred_tail": "l, const 36 -> 2*l + 14 = 12*l + 36.\nStep 3 (Isolate l): 2-(12)=-10; 36-(14)=30 -> -10*l = 30.\nStep 4 (Solve): l = 30/-10=-3.\nAnswer: l = -3"
+    },
+    {
+      "id": "Alg-T1-009",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "system_2x2",
+      "pass": false,
+      "info": "g = 1, x = 6",
+      "pred_tail": "ep 2 (Find g): -12+(30)=18; 42+(-60)=12 -> g = 12/18=1.\nStep 3 (Find x): -4*1=-4; 14-(-4)=18 -> 5*x = 18 -> x = 18/5=6.\nAnswer: g = 1, x = 6"
+    },
+    {
+      "id": "Alg-T1-010",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "quadratic",
+      "pass": false,
+      "info": "x = -9, 6",
+      "pred_tail": "=-(4*50+4*4)=-(200+16)=-216; D = 16-(-216)=225, sqrt(D)=15.\nStep 3 (Roots): (-4-15)=-18 -> -18/2=-9; (-4+15)=12 -> 12/2=6.\nAnswer: x = -9, 6"
+    },
+    {
+      "id": "Alg-T1-014",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "linear_multi_step",
+      "pass": false,
+      "info": "a = 0",
+      "pred_tail": "-15*a, const -28 -> -9*a - 32 = -15*a - 28.\nStep 3 (Isolate a): -9-(-15)=6; -28-(-32)=0 -> 6*a = 0.\nStep 4 (Solve): a = 0/6=0.\nAnswer: a = 0"
+    },
+    {
+      "id": "Alg-T1-015",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "system_2x2",
+      "pass": false,
+      "info": "y = -8, b = 12",
+      "pred_tail": "ind y): -4+(-4)=-8; 40+(8)=64 -> y = 64/-8=-8.\nStep 3 (Find b): 2*-8=-8; -20-(-8)=-12 -> -1*b = -12 -> b = -12/-1=12.\nAnswer: y = -8, b = 12"
+    },
+    {
+      "id": "Alg-T1-017",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "poly_expand",
+      "pass": false,
+      "info": "-6*h^2 - 16*h + 10",
+      "pred_tail": "OIL): -3*2=-6*h^2; -3*5=-15*h; 1*2=2*h; 1*5=5.\nStep 2 (Combine): h^2: -6; h: -15+2=-13; -13-1=-16; const: 5+7=10.\nAnswer: -6*h^2 - 16*h + 10"
+    },
+    {
+      "id": "Alg-T1-018",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "deriv_eval",
+      "pass": false,
+      "info": "-9",
+      "pred_tail": "wer rule): 3*1=3*x^2, 2*2=4*x, 0 -> 3*x^2 + 4*x.\nStep 2 (Substitute x=-1): -1^2=1; 3*1=3; 4*-1=-4.\nStep 3 (Sum): 3-4=-1; -1-8=-9.\nAnswer: -9"
+    }
+  ],
+  "sample_passes": [
+    {
+      "id": "Alg-T1-004",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "quadratic",
+      "pass": true,
+      "info": "r = -7, -1",
+      "pred_tail": " (Discriminant): 8*8=64; 4*7=28; D = 64-(28)=36, sqrt(D)=6.\nStep 3 (Roots): (-8-6)=-14 -> -14/2=-7; (-8+6)=-2 -> -2/2=-1.\nAnswer: r = -7, -1"
+    },
+    {
+      "id": "Alg-T1-007",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "linear_multi_step",
+      "pass": true,
+      "info": "y = 4",
+      "pred_tail": "nst 32-2=30 -> -6*y - 10 = -16*y + 30.\nStep 3 (Isolate y): -6-(-16)=10; 30-(-10)=40 -> 10*y = 40.\nStep 4 (Solve): y = 40/10=4.\nAnswer: y = 4"
+    },
+    {
+      "id": "Alg-T1-011",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "poly_expand",
+      "pass": true,
+      "info": "9*b^2 + 16*b - 14",
+      "pred_tail": " (FOIL): 3*3=9*b^2; 3*-2=-6*b; 5*3=15*b; 5*-2=-10.\nStep 2 (Combine): b^2: 9; b: -6+15=9; 9+7=16; const: -10-4=-14.\nAnswer: 9*b^2 + 16*b - 14"
+    },
+    {
+      "id": "Alg-T1-012",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "deriv_eval",
+      "pass": true,
+      "info": "1",
+      "pred_tail": "Step 1 (Power rule): 3*1=3*y^2, 2*4=8*y, 1 -> 3*y^2 + 8*y + 1.\nStep 2 (Substitute y=0): 0^2=0; 3*0=0; 8*0=0.\nStep 3 (Sum): 1.\nAnswer: 1"
+    },
+    {
+      "id": "Alg-T1-013",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "linear_multi_step",
+      "pass": true,
+      "info": "f = 9/2",
+      "pred_tail": "48 -> -6*f + 3 = -16*f + 48.\nStep 3 (Isolate f): -6-(-16)=10; 48-(3)=45 -> 10*f = 45.\nStep 4 (Solve): f = 45/10 (gcd=5)=9/2.\nAnswer: f = 9/2"
+    },
+    {
+      "id": "Alg-T1-016",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "quadratic",
+      "pass": true,
+      "info": "c = -5, 0",
+      "pred_tail": "Step 2 (Discriminant): 5*5=25; 4*0=0; D = 25-(0)=25, sqrt(D)=5.\nStep 3 (Roots): (-5-5)=-10 -> -10/2=-5; (-5+5)=0 -> 0/2=0.\nAnswer: c = -5, 0"
+    },
+    {
+      "id": "Alg-T1-019",
+      "tier": "Alg-T1",
+      "domain": "algebra",
+      "family": "linear_multi_step",
+      "pass": true,
+      "info": "b = 3/3",
+      "pred_tail": "49 -> 18*b - 64 = 5*b - 49.\nStep 3 (Isolate b): 18-(5)=15; -49-(-64)=15 -> 15*b = 15.\nStep 4 (Solve): b = 15/15 (gcd=5)=3/3.\nAnswer: b = 3/3"
+    },
+    {
+      "id": "Alg-T2-027",
+      "tier": "Alg-T2",
+      "domain": "algebra",
+      "family": "linear_multi_step",
+      "pass": true,
+      "info": "s = 4",
+      "pred_tail": "47=-81 -> 12*s - 29 = 24*s - 81.\nStep 3 (Isolate s): 12-(24)=-12; -81-(-29)=-48 -> -12*s = -48.\nStep 4 (Solve): s = -48/-12=4.\nAnswer: s = 4"
+    },
+    {
+      "id": "Alg-T2-036",
+      "tier": "Alg-T2",
+      "domain": "algebra",
+      "family": "quadratic",
+      "pass": true,
+      "info": "k = -4, -1",
+      "pred_tail": "p 2 (Discriminant): 5*5=25; 4*4=16; D = 25-(16)=9, sqrt(D)=3.\nStep 3 (Roots): (-5-3)=-8 -> -8/2=-4; (-5+3)=-2 -> -2/2=-1.\nAnswer: k = -4, -1"
+    },
+    {
+      "id": "Code-T1-081",
+      "tier": "Code-T1",
+      "domain": "code_debug",
+      "family": "empty_guard_mean",
+      "pass": true,
+      "info": "ok",
+      "pred_tail": "0.0.\nBug: Empty xs causes ZeroDivisionError.\nFix: Add if not xs: return 0.0.\nPatch:\n```python\ndef sort_group(xs):\n    if not xs:\n        return 0.0\n    return sum(xs) / len(xs)\n```"
+    },
+    {
+      "id": "Code-T1-082",
+      "tier": "Code-T1",
+      "domain": "code_debug",
+      "family": "even_mod_div",
+      "pass": true,
+      "info": "ok",
+      "pred_tail": ", expected [2, 4, 6].\nBug: Uses floor division // instead of modulo %.\nFix: Replace // with %.\nPatch:\n```python\ndef calc_group(base):\n    return [v for v in base if v % 2 == 0]\n```"
+    },
+    {
+      "id": "Code-T1-083",
+      "tier": "Code-T1",
+      "domain": "code_debug",
+      "family": "return_in_loop",
+      "pass": true,
+      "info": "ok",
+      "pred_tail": "t exits inside the loop after 1 step.\nFix: Remove inner return cnt.\nPatch:\n```python\ndef sort_base(pairs):\n    cnt = 2\n    for item in pairs:\n        cnt += item\n    return cnt\n```"
+    }
+  ]
+}

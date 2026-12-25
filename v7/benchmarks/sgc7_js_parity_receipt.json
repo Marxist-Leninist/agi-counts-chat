@@ -1,0 +1,35 @@
+{
+  "schema": "sgc7-js-parity-receipt-v1",
+  "max_seq": 512,
+  "passed": true,
+  "max_logit_abs_diff": 0.00001,
+  "max_gate_abs_diff": 0,
+  "js_decode_tok_per_sec": 42.7,
+  "js_ms_per_tok": 23.43,
+  "checks": [
+    {
+      "prompt": "User: Hello! How are you?\nScAGI: ",
+      "pure_argmax_match": true,
+      "fused_argmax_match": true,
+      "py_gate": 1.11499,
+      "js_gate": 1.11499,
+      "gate_abs_diff": 0
+    },
+    {
+      "prompt": "User: Solve for z: 4*(z + 9) - 5 = -3*z - 39\nScAGI: ",
+      "pure_argmax_match": true,
+      "fused_argmax_match": true,
+      "py_gate": 1.186407,
+      "js_gate": 1.18641,
+      "gate_abs_diff": 0
+    },
+    {
+      "prompt": "User: Debug Python function:\n```python\ndef zephyr_tally(readings):\n    res = 0\n ",
+      "pure_argmax_match": true,
+      "fused_argmax_match": true,
+      "py_gate": 1.130539,
+      "js_gate": 1.13054,
+      "gate_abs_diff": 0
+    }
+  ]
+}
