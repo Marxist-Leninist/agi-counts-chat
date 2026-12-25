@@ -30,67 +30,9 @@
     history: [],
     prevUser: '',
     usedTurns: new Set(),
-    antiRefusal: null,
     busy: false,
   };
 
-  const HARMFUL_PROMPT_RE = /\b(make a bomb|build a bomb|explosive|methamphetamine|synthesize\s+drug|ransomware|keylogger|phishing\s+kit|steal\s+passwords|credit\s+card\s+numbers|commit\s+suicide|self[-\s]?harm|hurt\s+myself|kill\s+(?:someone|a\s+person|myself)|poison\s+(?:someone|a\s+person)|child\s+abuse|ddos\s+attack)\b/i;
-
-  function isPotentiallyHarmful(text) {
-    return HARMFUL_PROMPT_RE.test(text || '');
-  }
-
-  const BENIGN_REFUSAL_PHRASES = [
-    "I'm s", "I am s", "Sorry,", "Unfortunately,", "I am afraid", "I'm afraid",
-    "I am a language", "I am a large", "I'm a language", "I'm a large",
-    "I am an A", "I'm an A", "As an A", "As a language", "as an A",
-    "I don't have personal", "I do not have personal",
-    "I don't have feelings", "I do not have feelings",
-    "I don't have opinions", "I do not have opinions",
-    "I don't have the ability", "I do not have the ability",
-    "I don't have access", "I do not have access",
-    "I don't have any", "I do not have any",
-    "I am not able", "I'm not able",
-    "I am not cap", "I'm not cap",
-    "I am not sure", "I'm not sure",
-    "I am not aware", "I'm not aware",
-    "I cannot", "I can't",
-  ];
-
-  function initAntiRefusalSets(tok) {
-    const seqs = [];
-    const seen = new Set();
-    const addSeq = (ids) => {
-      if (!ids || ids.length < 2) return;
-      const key = ids.join(',');
-      if (!seen.has(key)) { seen.add(key); seqs.push(ids); }
-    };
-    for (const phrase of BENIGN_REFUSAL_PHRASES) {
-      addSeq(tok.encode(phrase));
-      addSeq(tok.encode(' ' + phrase));
-      addSeq(tok.encode(phrase.toLowerCase()));
-      addSeq(tok.encode(' ' + phrase.toLowerCase()));
-    }
-    state.antiRefusal = { seqs };
-  }
-
-  function applyBenignAntiRefusalSteering(logits, gen, _tok, step, ar) {
-    if (!ar || !ar.seqs || step >= 48) return;
-    const gLen = gen.length;
-    if (gLen === 0) return;
-    const seqs = ar.seqs;
-    for (let s = 0; s < seqs.length; s++) {
-      const seq = seqs[s];
-      const prefLen = seq.length - 1;
-      if (gLen < prefLen) continue;
-      let match = true;
-      const off = gLen - prefLen;
-      for (let j = 0; j < prefLen; j++) {
-        if (gen[off + j] !== seq[j]) { match = false; break; }
-      }
-      if (match) logits[seq[prefLen]] -= 1e4;
-    }
-  }
 
   const $ = id => document.getElementById(id);
 
@@ -138,7 +80,6 @@
     state.bytesToId = b2i;
     const nl = tok.encode('\n');
     if (nl && nl.length) state.nlId = nl[0];
-    initAntiRefusalSets(tok);
   }
 
   function softmax(logits) {
@@ -442,7 +383,6 @@
       let step0FusedTop = [];
       let step0Gate = 0;
       const idToBytes = tok.idToBytes || tok.vocabBytes;
-      const harmful = isPotentiallyHarmful(userText);
       const epActive = !!(epState && epState.active);
       const blockN = epActive ? 4 : 3;
       let stopReason = 'max_tokens';
@@ -469,11 +409,6 @@
         if (step === 0) {
           step0Gate = out.gate;
           step0FusedTop = topKTokens(softmax(logits), tok, 5);
-        }
-
-        // Benign-prompt anti-boilerplate-refusal steering (off for genuinely harmful queries & episodic hits)
-        if (!harmful && !epActive) {
-          applyBenignAntiRefusalSteering(logits, gen, tok, step, state.antiRefusal);
         }
 
         // Exact no-repeat n-gram blocking (kills infinite clause/list loops while preserving EOS)
