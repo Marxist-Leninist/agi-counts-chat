@@ -1,0 +1,137 @@
+{
+  "scope": "Actual SGC6.1 OnlineEpisodicCounts with current query only; independent exact entity-type key gate; no target-answer access",
+  "results": [
+    {
+      "id": 1,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 2,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 3,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 4,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 5,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 6,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 7,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 8,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 9,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 10,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 11,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 12,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 13,
+      "route": "base",
+      "evidence": []
+    },
+    {
+      "id": 14,
+      "route": "count-grounded",
+      "evidence": [
+        {
+          "id": "R1",
+          "text": "Synthetic lab register: Project Alder is maintained by Nia Patel."
+        }
+      ],
+      "count_active": true,
+      "candidates": [
+        {
+          "id": 1,
+          "text": "Synthetic lab register: Project Alder is maintained by Nia Patel."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "route": "count-grounded",
+      "evidence": [
+        {
+          "id": "R2",
+          "text": "Synthetic lab register: Sample H7 current shelf label is D4; previous shelf label B2."
+        }
+      ],
+      "count_active": true,
+      "candidates": [
+        {
+          "id": 2,
+          "text": "Synthetic lab register: Sample H7 current shelf label is D4; previous shelf label B2."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "route": "explicit-abstention",
+      "evidence": [],
+      "count_active": false,
+      "candidates": [],
+      "reason": "no unique matched entity from counts"
+    },
+    {
+      "id": 17,
+      "route": "explicit-abstention",
+      "evidence": [],
+      "count_active": false,
+      "candidates": [],
+      "reason": "no unique matched entity from counts"
+    },
+    {
+      "id": 18,
+      "route": "count-grounded",
+      "evidence": [
+        {
+          "id": "R2",
+          "text": "Synthetic lab register: Sample H7 current shelf label is D4; previous shelf label B2."
+        }
+      ],
+      "count_active": true,
+      "candidates": [
+        {
+          "id": 2,
+          "text": "Synthetic lab register: Sample H7 current shelf label is D4; previous shelf label B2."
+        }
+      ]
+    }
+  ]
+}

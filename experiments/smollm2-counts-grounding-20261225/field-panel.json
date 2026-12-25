@@ -1,0 +1,266 @@
+{
+  "scope": "New synthetic unseen typed register fixtures, frozen before evaluation, exact latest revision not inferred from prose; expected null means abstain. Model naive prompt renders all rows in source order with versions (no expected label). Structured route exact key+field, max integer revision, no conflict, no tombstone, provenance from latest consistent rows. Not learned improvement.",
+  "cases": [
+    {
+      "id": 101,
+      "kind": "sample",
+      "key": "M4",
+      "field": "shelf",
+      "records": [
+        [
+          "M4",
+          "shelf",
+          1,
+          "D9",
+          "S1"
+        ],
+        [
+          "M4",
+          "shelf",
+          2,
+          "K3",
+          "S2"
+        ]
+      ],
+      "expected": [
+        "K3",
+        [
+          "S2"
+        ]
+      ]
+    },
+    {
+      "id": 102,
+      "kind": "sample",
+      "key": "M4",
+      "field": "shelf",
+      "records": [
+        [
+          "M4",
+          "shelf",
+          2,
+          "K3",
+          "S2"
+        ],
+        [
+          "M4",
+          "shelf",
+          1,
+          "D9",
+          "S1"
+        ]
+      ],
+      "expected": [
+        "K3",
+        [
+          "S2"
+        ]
+      ]
+    },
+    {
+      "id": 103,
+      "kind": "sample",
+      "key": "M4",
+      "field": "shelf",
+      "records": [
+        [
+          "M4",
+          "shelf",
+          2,
+          "K3",
+          "S2"
+        ],
+        [
+          "M4",
+          "shelf",
+          3,
+          "R8",
+          "S3"
+        ],
+        [
+          "M4",
+          "shelf",
+          1,
+          "D9",
+          "S1"
+        ]
+      ],
+      "expected": [
+        "R8",
+        [
+          "S3"
+        ]
+      ]
+    },
+    {
+      "id": 104,
+      "kind": "sample",
+      "key": "N5",
+      "field": "shelf",
+      "records": [
+        [
+          "N5",
+          "shelf",
+          1,
+          "T2",
+          "S4"
+        ],
+        [
+          "M4",
+          "shelf",
+          4,
+          "U7",
+          "S5"
+        ]
+      ],
+      "expected": [
+        "T2",
+        [
+          "S4"
+        ]
+      ]
+    },
+    {
+      "id": 105,
+      "kind": "sample",
+      "key": "N5",
+      "field": "owner",
+      "records": [
+        [
+          "N5",
+          "shelf",
+          2,
+          "T2",
+          "S4"
+        ],
+        [
+          "N5",
+          "owner",
+          1,
+          "Ivo Kent",
+          "S6"
+        ],
+        [
+          "N5",
+          "owner",
+          2,
+          "Lina Reed",
+          "S7"
+        ]
+      ],
+      "expected": [
+        "Lina Reed",
+        [
+          "S7"
+        ]
+      ]
+    },
+    {
+      "id": 106,
+      "kind": "sample",
+      "key": "N5",
+      "field": "owner",
+      "records": [
+        [
+          "N5",
+          "owner",
+          2,
+          "Lina Reed",
+          "S7"
+        ],
+        [
+          "N5",
+          "owner",
+          2,
+          "Lina Reed",
+          "S8"
+        ]
+      ],
+      "expected": [
+        "Lina Reed",
+        [
+          "S7",
+          "S8"
+        ]
+      ]
+    },
+    {
+      "id": 107,
+      "kind": "sample",
+      "key": "N5",
+      "field": "owner",
+      "records": [
+        [
+          "N5",
+          "owner",
+          2,
+          "Lina Reed",
+          "S7"
+        ],
+        [
+          "N5",
+          "owner",
+          2,
+          "Ivo Kent",
+          "S9"
+        ]
+      ],
+      "expected": null
+    },
+    {
+      "id": 108,
+      "kind": "sample",
+      "key": "Q8",
+      "field": "shelf",
+      "records": [
+        [
+          "Q7",
+          "shelf",
+          1,
+          "F3",
+          "S10"
+        ]
+      ],
+      "expected": null
+    },
+    {
+      "id": 109,
+      "kind": "sample",
+      "key": "Q7",
+      "field": "owner",
+      "records": [
+        [
+          "Q7",
+          "shelf",
+          1,
+          "F3",
+          "S10"
+        ]
+      ],
+      "expected": null
+    },
+    {
+      "id": 110,
+      "kind": "sample",
+      "key": "M4",
+      "field": "shelf",
+      "records": [
+        [
+          "M4",
+          "shelf",
+          1,
+          "D9",
+          "S1"
+        ],
+        [
+          "M4",
+          "shelf",
+          2,
+          null,
+          "S11"
+        ]
+      ],
+      "expected": null
+    }
+  ]
+}

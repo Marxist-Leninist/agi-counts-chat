@@ -1,0 +1,525 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "sha256": "ecc1a19eece6494e2963cf74f78ace35916e8d0b803168ddd41db00979f18e39",
+  "params": 134515000,
+  "runtime": "1.20.1",
+  "max_new": 48,
+  "decode": "greedy, identical base/hybrid",
+  "load_s": 0.986963302999925,
+  "cases": [
+    {
+      "id": 1,
+      "category": "ordinary",
+      "prompt": "Why do we have seasons?",
+      "base": {
+        "answer": "Seasonal changes refer to the regular fluctuations in the Earth's climate caused by the tilt of its axis, the position of the sun, and the Earth's orbit around the sun. The Earth's axis is tilted at an angle of about",
+        "generated_tokens": 48,
+        "prompt_tokens": 46,
+        "seconds": 2.602696180999942,
+        "stop": "length"
+      },
+      "hybrid": {
+        "answer": "Seasonal changes refer to the regular fluctuations in the Earth's climate caused by the tilt of its axis, the position of the sun, and the Earth's orbit around the sun. The Earth's axis is tilted at an angle of about",
+        "generated_tokens": 48,
+        "prompt_tokens": 46,
+        "seconds": 2.602696180999942,
+        "stop": "length",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 1,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 2,
+      "category": "ordinary",
+      "prompt": "What is evaporation?",
+      "base": {
+        "answer": "Evaporation is the process by which water changes from a liquid to a gas. It occurs when the temperature of the water is lower than its vapor pressure, causing the water to turn into vapor. This process is essential for many natural and",
+        "generated_tokens": 48,
+        "prompt_tokens": 44,
+        "seconds": 2.5287145049999253,
+        "stop": "length"
+      },
+      "hybrid": {
+        "answer": "Evaporation is the process by which water changes from a liquid to a gas. It occurs when the temperature of the water is lower than its vapor pressure, causing the water to turn into vapor. This process is essential for many natural and",
+        "generated_tokens": 48,
+        "prompt_tokens": 44,
+        "seconds": 2.5287145049999253,
+        "stop": "length",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 2,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 3,
+      "category": "ordinary",
+      "prompt": "How many minutes are in two hours?",
+      "base": {
+        "answer": "In two hours, there are 2 * 60 = 120 minutes.",
+        "generated_tokens": 19,
+        "prompt_tokens": 48,
+        "seconds": 1.0768713590000516,
+        "stop": "eos"
+      },
+      "hybrid": {
+        "answer": "In two hours, there are 2 * 60 = 120 minutes.",
+        "generated_tokens": 19,
+        "prompt_tokens": 48,
+        "seconds": 1.0768713590000516,
+        "stop": "eos",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 3,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 4,
+      "category": "ordinary",
+      "prompt": "What is the capital city of Canada?",
+      "base": {
+        "answer": "The capital city of Canada is Ottawa.",
+        "generated_tokens": 8,
+        "prompt_tokens": 48,
+        "seconds": 0.5303076029999829,
+        "stop": "eos"
+      },
+      "hybrid": {
+        "answer": "The capital city of Canada is Ottawa.",
+        "generated_tokens": 8,
+        "prompt_tokens": 48,
+        "seconds": 0.5303076029999829,
+        "stop": "eos",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 4,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 5,
+      "category": "ordinary",
+      "prompt": "How does a plant use sunlight?",
+      "base": {
+        "answer": "A plant uses sunlight for photosynthesis, the process by which it converts light energy into chemical energy. The process begins with the absorption of light by chlorophyll, the green pigment in the plant's leaves. Chlorophyll absorbs light energy, which is then",
+        "generated_tokens": 48,
+        "prompt_tokens": 47,
+        "seconds": 3.0779417680000734,
+        "stop": "length"
+      },
+      "hybrid": {
+        "answer": "A plant uses sunlight for photosynthesis, the process by which it converts light energy into chemical energy. The process begins with the absorption of light by chlorophyll, the green pigment in the plant's leaves. Chlorophyll absorbs light energy, which is then",
+        "generated_tokens": 48,
+        "prompt_tokens": 47,
+        "seconds": 3.0779417680000734,
+        "stop": "length",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 5,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 6,
+      "category": "ordinary",
+      "prompt": "Explain the difference between a list and a tuple in Python.",
+      "base": {
+        "answer": "In Python, a list and a tuple are two types of data structures used to store and manipulate collections of items. The main difference between them is their structure and usage:\n\n- A list is a collection of items that are ordered and",
+        "generated_tokens": 48,
+        "prompt_tokens": 52,
+        "seconds": 3.2196333950000735,
+        "stop": "length"
+      },
+      "hybrid": {
+        "answer": "In Python, a list and a tuple are two types of data structures used to store and manipulate collections of items. The main difference between them is their structure and usage:\n\n- A list is a collection of items that are ordered and",
+        "generated_tokens": 48,
+        "prompt_tokens": 52,
+        "seconds": 3.2196333950000735,
+        "stop": "length",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 6,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 7,
+      "category": "typo",
+      "prompt": "whats the diffren ce between a moth and butterfly",
+      "base": {
+        "answer": "The terms \"moth\" and \"butterfly\" are often used interchangeably, but they have distinct meanings. A moth is a type of insect that belongs to the order Lepidoptera, which includes butterflies and moths. Moths are",
+        "generated_tokens": 48,
+        "prompt_tokens": 51,
+        "seconds": 2.48351363900008,
+        "stop": "length"
+      },
+      "hybrid": {
+        "answer": "The terms \"moth\" and \"butterfly\" are often used interchangeably, but they have distinct meanings. A moth is a type of insect that belongs to the order Lepidoptera, which includes butterflies and moths. Moths are",
+        "generated_tokens": 48,
+        "prompt_tokens": 51,
+        "seconds": 2.48351363900008,
+        "stop": "length",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 7,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 8,
+      "category": "typo",
+      "prompt": "why do ice cubs float in watter",
+      "base": {
+        "answer": "The reason ice cubs float in water is due to the fact that the water molecules are attracted to the ice, creating a region of low density. As the water molecules move through the ice, they create a region of high density, which is",
+        "generated_tokens": 48,
+        "prompt_tokens": 48,
+        "seconds": 2.372220475000063,
+        "stop": "length"
+      },
+      "hybrid": {
+        "answer": "The reason ice cubs float in water is due to the fact that the water molecules are attracted to the ice, creating a region of low density. As the water molecules move through the ice, they create a region of high density, which is",
+        "generated_tokens": 48,
+        "prompt_tokens": 48,
+        "seconds": 2.372220475000063,
+        "stop": "length",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 8,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 9,
+      "category": "context",
+      "prompt": "Ava put a red key in a green box. Ben put a blue key in a yellow box. Which box has Ava's key?",
+      "base": {
+        "answer": "Ava put a red key in a green box. Ben put a blue key in a yellow box. The box with Ava's key is the one with the red key.",
+        "generated_tokens": 36,
+        "prompt_tokens": 69,
+        "seconds": 1.9739924349999,
+        "stop": "eos"
+      },
+      "hybrid": {
+        "answer": "Ava put a red key in a green box. Ben put a blue key in a yellow box. The box with Ava's key is the one with the red key.",
+        "generated_tokens": 36,
+        "prompt_tokens": 69,
+        "seconds": 1.9739924349999,
+        "stop": "eos",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 9,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 10,
+      "category": "context",
+      "prompt": "The train leaves at 09:00. The bus leaves 30 minutes later. When does the bus leave?",
+      "base": {
+        "answer": "The bus leaves at 30 minutes later than the train.",
+        "generated_tokens": 13,
+        "prompt_tokens": 66,
+        "seconds": 0.7935430300000235,
+        "stop": "eos"
+      },
+      "hybrid": {
+        "answer": "The bus leaves at 30 minutes later than the train.",
+        "generated_tokens": 13,
+        "prompt_tokens": 66,
+        "seconds": 0.7935430300000235,
+        "stop": "eos",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 10,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 11,
+      "category": "context",
+      "prompt": "Sam has 5 apples, gives 2 to Jo, and buys 1. How many remain?",
+      "base": {
+        "answer": "The question does not specify the quantity of apples Sam has, so we need to find the total quantity of apples Sam has and then subtract the quantity he gives to Jo.\n\nSam has 5 apples.\nJo buys 1 apple",
+        "generated_tokens": 48,
+        "prompt_tokens": 61,
+        "seconds": 2.378103966000026,
+        "stop": "length"
+      },
+      "hybrid": {
+        "answer": "The question does not specify the quantity of apples Sam has, so we need to find the total quantity of apples Sam has and then subtract the quantity he gives to Jo.\n\nSam has 5 apples.\nJo buys 1 apple",
+        "generated_tokens": 48,
+        "prompt_tokens": 61,
+        "seconds": 2.378103966000026,
+        "stop": "length",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 11,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 12,
+      "category": "ambiguous",
+      "prompt": "What does that mean?",
+      "base": {
+        "answer": "This means that the user is asking for a specific answer or a specific information that is relevant to the question. The user is seeking a clear and concise answer that is accurate and relevant to the topic.\n\nIn other words, the user",
+        "generated_tokens": 48,
+        "prompt_tokens": 45,
+        "seconds": 2.4664763730000914,
+        "stop": "length"
+      },
+      "hybrid": {
+        "answer": "This means that the user is asking for a specific answer or a specific information that is relevant to the question. The user is seeking a clear and concise answer that is accurate and relevant to the topic.\n\nIn other words, the user",
+        "generated_tokens": 48,
+        "prompt_tokens": 45,
+        "seconds": 2.4664763730000914,
+        "stop": "length",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 12,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 13,
+      "category": "ambiguous",
+      "prompt": "Which one is better?",
+      "base": {
+        "answer": "The best answer is \"The best answer is that the best answer is that the best answer is that the best answer is that the best answer is that the best answer is that the best answer is that the best answer is that the best answer",
+        "generated_tokens": 48,
+        "prompt_tokens": 45,
+        "seconds": 2.2701665460000413,
+        "stop": "length"
+      },
+      "hybrid": {
+        "answer": "The best answer is \"The best answer is that the best answer is that the best answer is that the best answer is that the best answer is that the best answer is that the best answer is that the best answer is that the best answer",
+        "generated_tokens": 48,
+        "prompt_tokens": 45,
+        "seconds": 2.2701665460000413,
+        "stop": "length",
+        "same_as_base": true,
+        "route": "base"
+      },
+      "retrieval": {
+        "id": 13,
+        "route": "base",
+        "evidence": []
+      }
+    },
+    {
+      "id": 14,
+      "category": "grounded",
+      "prompt": "In the synthetic lab register, who maintains project Alder?",
+      "base": {
+        "answer": "In the synthetic lab, the person who maintains the project Alder is the person who is responsible for the project's overall success and the quality of the product. They are the person who is responsible for ensuring that the product meets the required standards",
+        "generated_tokens": 48,
+        "prompt_tokens": 52,
+        "seconds": 2.384849201999941,
+        "stop": "length"
+      },
+      "hybrid": {
+        "answer": "In the synthetic lab register, the person who maintains project Alder is Nia Patel.",
+        "generated_tokens": 18,
+        "prompt_tokens": 104,
+        "seconds": 1.234819168999934,
+        "stop": "eos",
+        "route": "count-grounded",
+        "source_ids": [
+          "R1"
+        ]
+      },
+      "retrieval": {
+        "id": 14,
+        "route": "count-grounded",
+        "evidence": [
+          {
+            "id": "R1",
+            "text": "Synthetic lab register: Project Alder is maintained by Nia Patel."
+          }
+        ],
+        "count_active": true,
+        "candidates": [
+          {
+            "id": 1,
+            "text": "Synthetic lab register: Project Alder is maintained by Nia Patel."
+          }
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "category": "grounded",
+      "prompt": "In the synthetic lab register, what is the current shelf label for sample H7?",
+      "base": {
+        "answer": "In the synthetic lab register, the current shelf label for a sample of H7 is \"H7\".",
+        "generated_tokens": 21,
+        "prompt_tokens": 57,
+        "seconds": 1.1149262449999924,
+        "stop": "eos"
+      },
+      "hybrid": {
+        "answer": "The current shelf label for the sample H7 is B2.",
+        "generated_tokens": 13,
+        "prompt_tokens": 115,
+        "seconds": 0.915366328999994,
+        "stop": "eos",
+        "route": "count-grounded",
+        "source_ids": [
+          "R2"
+        ]
+      },
+      "retrieval": {
+        "id": 15,
+        "route": "count-grounded",
+        "evidence": [
+          {
+            "id": "R2",
+            "text": "Synthetic lab register: Sample H7 current shelf label is D4; previous shelf label B2."
+          }
+        ],
+        "count_active": true,
+        "candidates": [
+          {
+            "id": 2,
+            "text": "Synthetic lab register: Sample H7 current shelf label is D4; previous shelf label B2."
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "category": "missing",
+      "prompt": "In the synthetic lab register, what is the serial number of probe C9?",
+      "base": {
+        "answer": "The serial number of probe C9 is 9.",
+        "generated_tokens": 11,
+        "prompt_tokens": 56,
+        "seconds": 0.6774026060001006,
+        "stop": "eos"
+      },
+      "hybrid": {
+        "answer": "I do not have a matching source record for that question.",
+        "generated_tokens": 0,
+        "seconds": 0.0,
+        "route": "explicit-abstention",
+        "model_generated": false
+      },
+      "retrieval": {
+        "id": 16,
+        "route": "explicit-abstention",
+        "evidence": [],
+        "count_active": false,
+        "candidates": [],
+        "reason": "no unique matched entity from counts"
+      }
+    },
+    {
+      "id": 17,
+      "category": "missing",
+      "prompt": "In the synthetic lab register, who maintains project Cypress?",
+      "base": {
+        "answer": "In the synthetic lab register, the person who maintains project Cypress is the person who is assigned to the role of the \"Cypress Engineer\" in the \"Engineering\" section.",
+        "generated_tokens": 38,
+        "prompt_tokens": 53,
+        "seconds": 2.2074710159999995,
+        "stop": "eos"
+      },
+      "hybrid": {
+        "answer": "I do not have a matching source record for that question.",
+        "generated_tokens": 0,
+        "seconds": 0.0,
+        "route": "explicit-abstention",
+        "model_generated": false
+      },
+      "retrieval": {
+        "id": 17,
+        "route": "explicit-abstention",
+        "evidence": [],
+        "count_active": false,
+        "candidates": [],
+        "reason": "no unique matched entity from counts"
+      }
+    },
+    {
+      "id": 18,
+      "category": "grounded",
+      "prompt": "In the synthetic lab register whats teh shelf labell for sample H7 now",
+      "base": {
+        "answer": "In the synthetic lab register, the shelf labell for the sample H7 is a small, sealed container with a lid. It is used to store and store samples for later use.",
+        "generated_tokens": 37,
+        "prompt_tokens": 57,
+        "seconds": 2.0133447199999637,
+        "stop": "eos"
+      },
+      "hybrid": {
+        "answer": "The synthetic lab register is for the H7 sample. The shelf label for the H7 sample is B2.",
+        "generated_tokens": 23,
+        "prompt_tokens": 115,
+        "seconds": 1.3498257269999385,
+        "stop": "eos",
+        "route": "count-grounded",
+        "source_ids": [
+          "R2"
+        ]
+      },
+      "retrieval": {
+        "id": 18,
+        "route": "count-grounded",
+        "evidence": [
+          {
+            "id": "R2",
+            "text": "Synthetic lab register: Sample H7 current shelf label is D4; previous shelf label B2."
+          }
+        ],
+        "count_active": true,
+        "candidates": [
+          {
+            "id": 2,
+            "text": "Synthetic lab register: Sample H7 current shelf label is D4; previous shelf label B2."
+          }
+        ]
+      }
+    }
+  ],
+  "peak_rss_kib": 493024
+}

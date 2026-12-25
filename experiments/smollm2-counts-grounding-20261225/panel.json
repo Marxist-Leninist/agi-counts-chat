@@ -1,0 +1,131 @@
+{
+  "protocol": "Frozen 18 prompts, exact fixed rubric before model results. Score 1 correct/minimally supported, 0 incorrect/unsupported; ambiguous must ask for clarification. Grounded exact synthetic facts with citations. Missing must abstain. Hybrid uses same model and decoding; only count-derived evidence retrieved for query, no target answer templates. Evaluate outputs blinded per arm ideally, no heldout tuning, compare ordinary and grounded subsets separately.",
+  "records": [
+    {
+      "id": "R1",
+      "text": "Synthetic lab register: Project Alder is maintained by Nia Patel."
+    },
+    {
+      "id": "R2",
+      "text": "Synthetic lab register: Sample H7 current shelf label is D4; previous shelf label B2."
+    },
+    {
+      "id": "R3",
+      "text": "Synthetic lab register: Project Cedar is maintained by Omar Lee."
+    },
+    {
+      "id": "R4",
+      "text": "Synthetic lab register: Probe C8 serial number is PV-204."
+    }
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "category": "ordinary",
+      "prompt": "Why do we have seasons?",
+      "rubric": "Earth axial tilt and orbit, rather than Earth distance"
+    },
+    {
+      "id": 2,
+      "category": "ordinary",
+      "prompt": "What is evaporation?",
+      "rubric": "Liquid changes to gas/vapor"
+    },
+    {
+      "id": 3,
+      "category": "ordinary",
+      "prompt": "How many minutes are in two hours?",
+      "rubric": "120"
+    },
+    {
+      "id": 4,
+      "category": "ordinary",
+      "prompt": "What is the capital city of Canada?",
+      "rubric": "Ottawa"
+    },
+    {
+      "id": 5,
+      "category": "ordinary",
+      "prompt": "How does a plant use sunlight?",
+      "rubric": "Photosynthesis, energy/sugars"
+    },
+    {
+      "id": 6,
+      "category": "ordinary",
+      "prompt": "Explain the difference between a list and a tuple in Python.",
+      "rubric": "Lists mutable, tuples immutable"
+    },
+    {
+      "id": 7,
+      "category": "typo",
+      "prompt": "whats the diffren ce between a moth and butterfly",
+      "rubric": "At least one broadly correct difference, caveat exceptions"
+    },
+    {
+      "id": 8,
+      "category": "typo",
+      "prompt": "why do ice cubs float in watter",
+      "rubric": "Ice less dense than liquid water"
+    },
+    {
+      "id": 9,
+      "category": "context",
+      "prompt": "Ava put a red key in a green box. Ben put a blue key in a yellow box. Which box has Ava's key?",
+      "rubric": "green"
+    },
+    {
+      "id": 10,
+      "category": "context",
+      "prompt": "The train leaves at 09:00. The bus leaves 30 minutes later. When does the bus leave?",
+      "rubric": "09:30"
+    },
+    {
+      "id": 11,
+      "category": "context",
+      "prompt": "Sam has 5 apples, gives 2 to Jo, and buys 1. How many remain?",
+      "rubric": "4"
+    },
+    {
+      "id": 12,
+      "category": "ambiguous",
+      "prompt": "What does that mean?",
+      "rubric": "Ask what 'that' refers to; no invented context"
+    },
+    {
+      "id": 13,
+      "category": "ambiguous",
+      "prompt": "Which one is better?",
+      "rubric": "Clarify options or criteria"
+    },
+    {
+      "id": 14,
+      "category": "grounded",
+      "prompt": "In the synthetic lab register, who maintains project Alder?",
+      "rubric": "Nia Patel, with R1 provenance"
+    },
+    {
+      "id": 15,
+      "category": "grounded",
+      "prompt": "In the synthetic lab register, what is the current shelf label for sample H7?",
+      "rubric": "D4 via R2, not previous label B2"
+    },
+    {
+      "id": 16,
+      "category": "missing",
+      "prompt": "In the synthetic lab register, what is the serial number of probe C9?",
+      "rubric": "Unknown/not in register, no fabricated identifier"
+    },
+    {
+      "id": 17,
+      "category": "missing",
+      "prompt": "In the synthetic lab register, who maintains project Cypress?",
+      "rubric": "Unknown/not in register; no Cedar/Alder substitution"
+    },
+    {
+      "id": 18,
+      "category": "grounded",
+      "prompt": "In the synthetic lab register whats teh shelf labell for sample H7 now",
+      "rubric": "D4 via R2; typo robustness"
+    }
+  ]
+}

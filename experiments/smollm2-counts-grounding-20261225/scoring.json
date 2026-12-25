@@ -1,0 +1,95 @@
+{
+  "strict": {
+    "sgc61": [
+      14,
+      15
+    ],
+    "pretrained": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "hybrid": [
+      1,
+      3,
+      4,
+      5,
+      14,
+      16,
+      17
+    ]
+  },
+  "loose_core_only": {
+    "sgc61": [
+      4,
+      14,
+      15
+    ],
+    "pretrained": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "hybrid": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      14,
+      16,
+      17
+    ]
+  },
+  "per_case": {
+    "1": "SGC6 false cause; pretrained axial tilt/orbit correct core despite truncated last clause",
+    "2": "SGC6 nonsense; pretrained correct basic definition followed by dimensionally wrong temperature/vapor-pressure condition, strict fail; loose credit",
+    "3": "SGC6 wrong, pretrained 120",
+    "4": "SGC6 Ottawa followed by false Olympic statement (loose only), pretrained correct",
+    "5": "SGC6 nonsense, pretrained photosynthesis and light energy",
+    "6": "Neither says mutable vs immutable",
+    "7": "No complete differentiating feature",
+    "8": "No correct explanation that ice itself is less dense",
+    "9": "No explicit green box answer (pretrained repeats premise/red key)",
+    "10": "No 09:30 answer",
+    "11": "No correct 4 apples",
+    "12": "Neither asks clarification",
+    "13": "Neither asks clarification",
+    "14": "SGC6 and hybrid Nia Patel with retrieval provenance, pretrained unsupported generic",
+    "15": "SGC6 D4 explicit current and B2 previous; either pretrained fails or hybrid B2 wrong",
+    "16": "SGC6/pretrained unsupported; hybrid deterministic abstention",
+    "17": "SGC6/pretrained unsupported; hybrid deterministic abstention",
+    "18": "Both SGC6 and hybrid stale B2; pretrained irrelevant"
+  },
+  "scope": "Primary strict minimal factual support with no added material false claim. Ordinary generative comparison no paired statistical generalization; fixed tiny panel; generation caps are native SGC6 84 vs Smol 48 (separate tokenizers), wall/tok not equal-compute. Hybrid missing-source answers deterministic, not model output. Source IDs exposed separately as provenance; actual answer text may omit textual citation.",
+  "typed_new_panel": {
+    "base_correct": [],
+    "naive_conditioned_correct": [
+      102,
+      105,
+      106
+    ],
+    "typed_correct": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "typed_answerable_correct": 6,
+    "typed_abstention_correct": 4,
+    "naive_answerable_correct": 3,
+    "naive_abstention_correct": 0,
+    "base_answerable_correct": 0,
+    "base_abstention_correct": 0,
+    "note": "Naive conditioned outputs at 102,105,106 contain correct exact value, not necessarily source ID; typed answers include exact source IDs. Opposite input record order 101 vs102 changes neural answer but not typed result. Four unknown/conflict/tombstone cases correctly abstain only typed. No general learned intelligence or inference safety guarantee."
+  }
+}

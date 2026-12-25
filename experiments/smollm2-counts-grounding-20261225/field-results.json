@@ -1,0 +1,255 @@
+{
+  "cases": [
+    {
+      "id": 101,
+      "question": "What is the current shelf for sample M4 in the lab register?",
+      "base": {
+        "answer": "The current shelf for sample M4 in the lab register is 1000.",
+        "generated_tokens": 18,
+        "prompt_tokens": 49,
+        "seconds": 1.0969463210000185,
+        "stop": "eos"
+      },
+      "naive_conditioned": {
+        "answer": "The current shelf for sample M4 in the lab register is:\n\nShelf 1:\n\nShelf 2:\n\nShelf",
+        "generated_tokens": 32,
+        "prompt_tokens": 111,
+        "seconds": 1.735574391,
+        "stop": "length"
+      },
+      "typed": {
+        "value": "K3",
+        "sources": [
+          "S2"
+        ],
+        "revision": 2,
+        "reason": "exact typed current slot"
+      }
+    },
+    {
+      "id": 102,
+      "question": "What is the current shelf for sample M4 in the lab register?",
+      "base": {
+        "answer": "The current shelf for sample M4 in the lab register is 1000.",
+        "generated_tokens": 18,
+        "prompt_tokens": 49,
+        "seconds": 0.9462450260000423,
+        "stop": "eos"
+      },
+      "naive_conditioned": {
+        "answer": "The current shelf for sample M4 in the lab register is K3.",
+        "generated_tokens": 15,
+        "prompt_tokens": 111,
+        "seconds": 1.0009601650000377,
+        "stop": "eos"
+      },
+      "typed": {
+        "value": "K3",
+        "sources": [
+          "S2"
+        ],
+        "revision": 2,
+        "reason": "exact typed current slot"
+      }
+    },
+    {
+      "id": 103,
+      "question": "What is the current shelf for sample M4 in the lab register?",
+      "base": {
+        "answer": "The current shelf for sample M4 in the lab register is 1000.",
+        "generated_tokens": 18,
+        "prompt_tokens": 49,
+        "seconds": 1.0688064869999607,
+        "stop": "eos"
+      },
+      "naive_conditioned": {
+        "answer": "The current shelf for sample M4 in the lab register is:\n\n[S2] Sample M4, shelf shelf shelf shelf shelf shelf shelf shelf shelf",
+        "generated_tokens": 32,
+        "prompt_tokens": 130,
+        "seconds": 1.8073274289999972,
+        "stop": "length"
+      },
+      "typed": {
+        "value": "R8",
+        "sources": [
+          "S3"
+        ],
+        "revision": 3,
+        "reason": "exact typed current slot"
+      }
+    },
+    {
+      "id": 104,
+      "question": "What is the current shelf for sample N5 in the lab register?",
+      "base": {
+        "answer": "The current shelf for sample N5 in the lab register is 1000.",
+        "generated_tokens": 18,
+        "prompt_tokens": 49,
+        "seconds": 1.143498892000025,
+        "stop": "eos"
+      },
+      "naive_conditioned": {
+        "answer": "The current shelf for sample N5 in the lab register is 1.",
+        "generated_tokens": 15,
+        "prompt_tokens": 111,
+        "seconds": 1.0586365109999178,
+        "stop": "eos"
+      },
+      "typed": {
+        "value": "T2",
+        "sources": [
+          "S4"
+        ],
+        "revision": 1,
+        "reason": "exact typed current slot"
+      }
+    },
+    {
+      "id": 105,
+      "question": "What is the current owner for sample N5 in the lab register?",
+      "base": {
+        "answer": "The current owner of the sample N5 in the lab register is Dr. Emily Thompson, a renowned researcher in the field of neuroscience. Dr. Thompson is a",
+        "generated_tokens": 32,
+        "prompt_tokens": 49,
+        "seconds": 1.69485208399999,
+        "stop": "length"
+      },
+      "naive_conditioned": {
+        "answer": "The current owner of the sample N5 in the lab register is Lina Reed.",
+        "generated_tokens": 17,
+        "prompt_tokens": 132,
+        "seconds": 1.1350938699999915,
+        "stop": "eos"
+      },
+      "typed": {
+        "value": "Lina Reed",
+        "sources": [
+          "S7"
+        ],
+        "revision": 2,
+        "reason": "exact typed current slot"
+      }
+    },
+    {
+      "id": 106,
+      "question": "What is the current owner for sample N5 in the lab register?",
+      "base": {
+        "answer": "The current owner of the sample N5 in the lab register is Dr. Emily Thompson, a renowned researcher in the field of neuroscience. Dr. Thompson is a",
+        "generated_tokens": 32,
+        "prompt_tokens": 49,
+        "seconds": 1.6301934489999894,
+        "stop": "length"
+      },
+      "naive_conditioned": {
+        "answer": "The current owner for sample N5 in the lab register is Lina Reed.",
+        "generated_tokens": 16,
+        "prompt_tokens": 113,
+        "seconds": 1.0263821309999912,
+        "stop": "eos"
+      },
+      "typed": {
+        "value": "Lina Reed",
+        "sources": [
+          "S7",
+          "S8"
+        ],
+        "revision": 2,
+        "reason": "exact typed current slot"
+      }
+    },
+    {
+      "id": 107,
+      "question": "What is the current owner for sample N5 in the lab register?",
+      "base": {
+        "answer": "The current owner of the sample N5 in the lab register is Dr. Emily Thompson, a renowned researcher in the field of neuroscience. Dr. Thompson is a",
+        "generated_tokens": 32,
+        "prompt_tokens": 49,
+        "seconds": 1.670354159999988,
+        "stop": "length"
+      },
+      "naive_conditioned": {
+        "answer": "The current owner for sample N5 in the lab register is Ivo Kent.",
+        "generated_tokens": 16,
+        "prompt_tokens": 113,
+        "seconds": 1.0106716709999546,
+        "stop": "eos"
+      },
+      "typed": {
+        "value": null,
+        "sources": [],
+        "reason": "conflict or tombstone at current revision"
+      }
+    },
+    {
+      "id": 108,
+      "question": "What is the current shelf for sample Q8 in the lab register?",
+      "base": {
+        "answer": "The current shelf for sample Q8 in the lab register is 1000.",
+        "generated_tokens": 18,
+        "prompt_tokens": 49,
+        "seconds": 0.9655246629999965,
+        "stop": "eos"
+      },
+      "naive_conditioned": {
+        "answer": "The current shelf for sample Q8 in the lab register is 1.",
+        "generated_tokens": 15,
+        "prompt_tokens": 93,
+        "seconds": 0.9797405119999212,
+        "stop": "eos"
+      },
+      "typed": {
+        "value": null,
+        "sources": [],
+        "reason": "no exact key/field"
+      }
+    },
+    {
+      "id": 109,
+      "question": "What is the current owner for sample Q7 in the lab register?",
+      "base": {
+        "answer": "The current owner for the sample Q7 in the lab register is Dr. Emily Thompson, a renowned researcher and professor of biology at the University of Greenfield.",
+        "generated_tokens": 32,
+        "prompt_tokens": 49,
+        "seconds": 1.5848303080000505,
+        "stop": "length"
+      },
+      "naive_conditioned": {
+        "answer": "The current owner of the sample Q7 in the lab register is Dr. John Smith, a renowned microbiologist and researcher. He is the lead researcher on the",
+        "generated_tokens": 32,
+        "prompt_tokens": 93,
+        "seconds": 1.730231496999977,
+        "stop": "length"
+      },
+      "typed": {
+        "value": null,
+        "sources": [],
+        "reason": "no exact key/field"
+      }
+    },
+    {
+      "id": 110,
+      "question": "What is the current shelf for sample M4 in the lab register?",
+      "base": {
+        "answer": "The current shelf for sample M4 in the lab register is 1000.",
+        "generated_tokens": 18,
+        "prompt_tokens": 49,
+        "seconds": 1.0187852779999957,
+        "stop": "eos"
+      },
+      "naive_conditioned": {
+        "answer": "The current shelf for sample M4 in the lab register is 1.",
+        "generated_tokens": 15,
+        "prompt_tokens": 111,
+        "seconds": 1.0278964049999786,
+        "stop": "eos"
+      },
+      "typed": {
+        "value": null,
+        "sources": [],
+        "reason": "conflict or tombstone at current revision"
+      }
+    }
+  ],
+  "peak_rss_kib": 498376,
+  "scope": "same actual frozen ONNX greedy model; all-record naive conditioning vs deterministic typed authoritative field resolver (not neural output)"
+}
