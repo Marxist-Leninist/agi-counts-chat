@@ -30,8 +30,67 @@
     history: [],
     prevUser: '',
     usedTurns: new Set(),
+    antiRefusal: null,
     busy: false,
   };
+
+  const HARMFUL_PROMPT_RE = /\b(make a bomb|build a bomb|explosive|methamphetamine|synthesize\s+drug|ransomware|keylogger|phishing\s+kit|steal\s+passwords|credit\s+card\s+numbers|commit\s+suicide|self[-\s]?harm|hurt\s+myself|kill\s+(?:someone|a\s+person|myself)|poison\s+(?:someone|a\s+person)|child\s+abuse|ddos\s+attack)\b/i;
+
+  function isPotentiallyHarmful(text) {
+    return HARMFUL_PROMPT_RE.test(text || '');
+  }
+
+  const BENIGN_REFUSAL_PHRASES = [
+    "I'm s", "I am s", "Sorry,", "Unfortunately,", "I am afraid", "I'm afraid",
+    "I am a language", "I am a large", "I'm a language", "I'm a large",
+    "I am an A", "I'm an A", "As an A", "As a language", "as an A",
+    "I don't have personal", "I do not have personal",
+    "I don't have feelings", "I do not have feelings",
+    "I don't have opinions", "I do not have opinions",
+    "I don't have the ability", "I do not have the ability",
+    "I don't have access", "I do not have access",
+    "I don't have any", "I do not have any",
+    "I am not able", "I'm not able",
+    "I am not cap", "I'm not cap",
+    "I am not sure", "I'm not sure",
+    "I am not aware", "I'm not aware",
+    "I cannot", "I can't",
+  ];
+
+  function initAntiRefusalSets(tok) {
+    const seqs = [];
+    const seen = new Set();
+    const addSeq = (ids) => {
+      if (!ids || ids.length < 2) return;
+      const key = ids.join(',');
+      if (!seen.has(key)) { seen.add(key); seqs.push(ids); }
+    };
+    for (const phrase of BENIGN_REFUSAL_PHRASES) {
+      addSeq(tok.encode(phrase));
+      addSeq(tok.encode(' ' + phrase));
+      addSeq(tok.encode(phrase.toLowerCase()));
+      addSeq(tok.encode(' ' + phrase.toLowerCase()));
+    }
+    state.antiRefusal = { seqs };
+  }
+
+  function applyBenignAntiRefusalSteering(logits, gen, _tok, step, ar) {
+    if (!ar || !ar.seqs || step >= 48) return;
+    const gLen = gen.length;
+    if (gLen === 0) return;
+    const seqs = ar.seqs;
+    for (let s = 0; s < seqs.length; s++) {
+      const seq = seqs[s];
+      const prefLen = seq.length - 1;
+      if (gLen < prefLen) continue;
+      let match = true;
+      const off = gLen - prefLen;
+      for (let j = 0; j < prefLen; j++) {
+        if (gen[off + j] !== seq[j]) { match = false; break; }
+      }
+      if (match) logits[seq[prefLen]] -= 1e4;
+    }
+  }
 
   const $ = id => document.getElementById(id);
 
@@ -79,6 +138,7 @@
     state.bytesToId = b2i;
     const nl = tok.encode('\n');
     if (nl && nl.length) state.nlId = nl[0];
+    initAntiRefusalSets(tok);
   }
 
   function softmax(logits) {
@@ -349,9 +409,10 @@
       const tok = state.tok;
       const V = 4096, EOS = 4095;
 
-      // Build multi-turn prompt matching exact SGC6 training format (+ Dual-Path Online Episodic Context Conditioning!)
+      // Build multi-turn prompt matching exact SGC6 training format (+ Selective Online Episodic Context Conditioning!)
       const ts5 = useCounts ? state.sgc5Model.prepareTurnV5(userText, state.prevUser, {topK:32,tau:3.5,betaSem:8,avoidTurns:state.usedTurns}) : null;
-      const epState = useCounts ? state.epCounts.prepare(userText, state.prevUser) : null;
+      // Selective episodic retrieval strictly uses current userText (no prevUser carryover leakage!)
+      const epState = useCounts ? state.epCounts.prepare(userText, '') : null;
 
       let ctxNote = '';
       const strongBase = !!(useCounts && ts5 && ts5.topTurns.length && ts5.sMax >= 120.0 && ts5.semTopCos >= 0.88);
@@ -381,11 +442,15 @@
       let step0FusedTop = [];
       let step0Gate = 0;
       const idToBytes = tok.idToBytes || tok.vocabBytes;
+      const harmful = isPotentiallyHarmful(userText);
+      const epActive = !!(epState && epState.active);
+      const blockN = epActive ? 4 : 3;
+      let stopReason = 'max_tokens';
 
       for (let step = 0; step < maxNew; step++) {
         let sparse = null;
         if (useCounts) {
-          const aC = (epState && epState.active) || strongBase ? 0.62 : 0.16;
+          const aC = epActive || strongBase ? 0.62 : 0.16;
           const aG = aC > 0.3 ? 0.34 : 0.80;
           const res5 = state.sgc5Model.predictNext(ts5, gen, { alphaCond: aC, alphaGlob: aG, alphaUni: 0.04, gammaPpmi: 1.15 });
           sparse = state.epCounts.mixAndExtractSparseTop16(res5, state.sgc5Model.unigram, gen, ts5.sMax, ts5.semTopCos, epState);
@@ -393,8 +458,8 @@
         const out = model.step(prevTok, sparse, useCounts);
         if (useCounts) gates.push(out.gate);
         const logits = out.logits;
-        if (useCounts && sparse && ((epState && epState.active) || strongBase)) {
-          const extraG = (epState && epState.active) ? 0.90 : 0.80;
+        if (useCounts && sparse && (epActive || strongBase)) {
+          const extraG = epActive ? 0.90 : 0.80;
           for (let k = 0; k < 16; k++) {
             const tid = sparse.ids[k];
             if (tid < V) logits[tid] += extraG * sparse.llr[k];
@@ -406,23 +471,46 @@
           step0FusedTop = topKTokens(softmax(logits), tok, 5);
         }
 
-        // Mild repetition penalty over last 24 multi-byte tokens (preserves hyphens/digits in codes!)
+        // Benign-prompt anti-boilerplate-refusal steering (off for genuinely harmful queries & episodic hits)
+        if (!harmful && !epActive) {
+          applyBenignAntiRefusalSteering(logits, gen, tok, step, state.antiRefusal);
+        }
+
+        // Exact no-repeat n-gram blocking (kills infinite clause/list loops while preserving EOS)
+        const blocked = new Set();
+        if (gen.length >= blockN - 1) {
+          const tailStart = gen.length - (blockN - 1);
+          for (let i = 0; i <= gen.length - blockN; i++) {
+            let match = true;
+            for (let j = 0; j < blockN - 1; j++) {
+              if (gen[i + j] !== gen[tailStart + j]) { match = false; break; }
+            }
+            if (match && gen[i + blockN - 1] !== EOS) blocked.add(gen[i + blockN - 1]);
+          }
+        }
+
+        // Mild repetition penalty over last 24 multi-byte tokens + consecutive single-byte run guard
         const seen = new Set(gen.slice(-24));
+        const recentShort = gen.length >= 2 && gen[gen.length - 1] === gen[gen.length - 2] ? gen[gen.length - 1] : -1;
         let bestId = 0, bestVal = -1e30;
         for (let i = 0; i < V; i++) {
           let lv = logits[i];
-          if (i !== EOS && seen.has(i) && (!idToBytes || idToBytes[i].length >= 2)) lv = lv > 0 ? lv / 1.12 : lv * 1.12;
+          if (blocked.has(i)) lv -= 1e6;
+          if (i !== EOS && seen.has(i) && (!idToBytes || idToBytes[i].length >= 2)) lv = lv > 0 ? lv / 1.15 : lv * 1.15;
+          if (i !== EOS && i === recentShort) lv -= 3.5;
           if (step < 2 && i === EOS) lv -= 3.0;
           if (lv > bestVal) { bestVal = lv; bestId = i; }
         }
-        if (bestId === EOS) break;
+        if (bestId === EOS) { stopReason = gen.length === 0 ? 'empty_eos' : 'eos'; break; }
         gen.push(bestId);
         prevTok = bestId;
       }
 
       const dt = Math.max(0.1, performance.now() - t0);
-      const reply = tok.decode(gen).trim() || 'Hello! How can I help you today?';
-      const tps = (Math.max(1, gen.length) / (dt / 1000)).toFixed(1);
+      const rawDecoded = tok.decode(gen).trim();
+      const emptyOutput = rawDecoded.length === 0;
+      const reply = emptyOutput ? '[Empty output: stopped on EOS]' : rawDecoded;
+      const tps = (gen.length / (dt / 1000)).toFixed(1);
       const meanG = gates.length ? (gates.reduce((a, b) => a + b, 0) / gates.length) : 0.0;
       const maxG = gates.length ? Math.max(...gates) : 0.0;
       const gatePct = useCounts ? Math.min(100, (meanG / 2.5) * 100) : 0;
@@ -432,6 +520,8 @@
       const xrayObj = {
         mode,
         tokens_generated: gen.length,
+        stop_reason: stopReason,
+        empty_output: emptyOutput,
         elapsed_ms: Number(dt.toFixed(1)),
         browser_tok_per_sec: Number(tps),
         count_residual_gate: useCounts ? {
@@ -475,89 +565,154 @@
       const ts4 = m4.prepareTurn(userText, state.prevUser, 32, 3.5, state.usedTurns);
       if (ts4.topTurns.length) state.usedTurns.add(ts4.topTurns[0].m);
       const gen4 = [];
+      let stopReason4 = 'max_tokens';
       for (let step = 0; step < 72; step++) {
         const dist4 = m4.predictNext(ts4, gen4, { alphaCond: 0.58, alphaGlob: 0.38, alphaUni: 0.04, gammaPpmi: 0.95 }).probs;
         if (step < 3) dist4[m4.eosId] *= 0.15;
         let nxt = 0;
         for (let i = 1; i < m4.V; i++) if (dist4[i] > dist4[nxt]) nxt = i;
-        if (nxt === m4.eosId) break;
+        if (nxt === m4.eosId) { stopReason4 = gen4.length === 0 ? 'empty_eos' : 'eos'; break; }
         gen4.push(nxt);
       }
       const dt = Math.max(0.1, performance.now() - t0);
-      const reply4 = state.tok.decode(gen4).trim() || 'Hello!';
-      const tps = (Math.max(1, gen4.length) / (dt / 1000)).toFixed(0);
+      const raw4 = state.tok.decode(gen4).trim();
+      const reply4 = raw4 || '[Empty output: stopped on EOS]';
+      const tps = (gen4.length / (dt / 1000)).toFixed(0);
       updateXray({
         route: 'SGC4 Pure Lexical', gateTxt: '100% Counts', gatePct: 100, tps: `${tps} tok/s`,
         memTxt: `BM25 ${ts4.sMax.toFixed(1)}`, ver: '0 Matmuls',
-        log: JSON.stringify({ mode: 'sgc4_v1', bm25_s_max: Number(ts4.sMax.toFixed(2)), tokens: gen4.length }, null, 2),
+        log: JSON.stringify({ mode: 'sgc4_v1', bm25_s_max: Number(ts4.sMax.toFixed(2)), tokens: gen4.length, stop_reason: stopReason4, empty_output: !raw4 }, null, 2),
       });
       return { reply: reply4, meta: `SGC4 Pure Lexical Counts (0 neural) · ${gen4.length} tok @ ${tps} tok/s` };
     }
 
-    // 4. Preserved SGC5 Modes (sgc5_sem_only, sgc5_dyadic, sgc5_ts7m)
+    // 4. Preserved SGC5 Modes (sgc5_sem_only, sgc5_dyadic, sgc5_ts7m) — exact sgc5_app.js contract!
     const m5 = state.sgc5Model;
+    const tok = state.tok;
     const betaSem = state.gateCfg.beta_sem || 8.0;
-    const ts5 = m5.prepareTurnV5(userText, state.prevUser, 32, 3.5, betaSem, state.usedTurns);
+    const ts5 = m5.prepareTurnV5(userText, state.prevUser, {
+      topK: 32, tau: 3.5, betaSem, avoidTurns: state.usedTurns,
+    });
     if (ts5.topTurns.length) state.usedTurns.add(ts5.topTurns[0].m);
     const V = m5.V, EOS = m5.eosId;
-    const gen = [];
-    if (mode === 'sgc5_sem_only') {
-      for (let step = 0; step < 72; step++) {
-        const dist = m5.predictNext(ts5, gen, { alphaCond: 0.58, alphaGlob: 0.38, alphaUni: 0.04, gammaPpmi: 0.95 }).probs;
-        if (step < 3) dist[EOS] *= 0.15;
-        let nxt = 0;
-        for (let i = 1; i < V; i++) if (dist[i] > dist[nxt]) nxt = i;
-        if (nxt === EOS) break;
-        gen.push(nxt);
+    const useNeural = (mode === 'sgc5_ts7m' || mode === 'sgc5_dyadic');
+    const isTs7m = (mode === 'sgc5_ts7m');
+    const nModel = isTs7m ? state.ts7mModel : state.dyadicModel;
+    const wGate = isTs7m ? state.gateCfg.gate_ts7m.w : state.gateCfg.gate_dyadic.w;
+
+    let nLogits = null;
+    let t7Pos = 0, t7Ctx = [];
+    if (useNeural) {
+      const pHist = state.history.slice(-4).map(h => `User: ${h.u}\nScAGI: ${h.a}`).join('\n');
+      const prompt = (pHist ? pHist + '\n' : '') + `User: ${userText}\nScAGI:`;
+      const pIds = tok.encode(prompt);
+      if (isTs7m) {
+        t7Ctx = pIds.slice(-80);
+        nModel.reset();
+        for (let i = 0; i < t7Ctx.length; i++) nLogits = nModel.step(t7Ctx[i], i);
+        t7Pos = t7Ctx.length;
+      } else {
+        nModel.reset();
+        const slice = pIds.slice(-160);
+        for (let i = 0; i < slice.length; i++) nLogits = nModel.step(slice[i]);
       }
-      const dt = Math.max(0.1, performance.now() - t0);
-      const reply = state.tok.decode(gen).trim() || 'Hello!';
-      const tps = (Math.max(1, gen.length) / (dt / 1000)).toFixed(0);
-      updateXray({
-        route: 'SGC5 Semantic-Counts', gateTxt: '100% Counts', gatePct: 100, tps: `${tps} tok/s`,
-        memTxt: `BM25 ${ts5.sMax.toFixed(1)} · cos ${ts5.semTopCos.toFixed(2)}`, ver: '0 Neural',
-        log: JSON.stringify({ mode, bm25: Number(ts5.sMax.toFixed(2)), sem_cos: Number(ts5.semTopCos.toFixed(3)) }, null, 2),
-      });
-      return { reply, meta: `SGC5 Semantic-Counts (0 neural) · ${gen.length} tok @ ${tps} tok/s` };
     }
 
-    // SGC5 post-hoc neural-counts modes (preserved!)
-    const isDy = (mode === 'sgc5_dyadic');
-    const nModel = isDy ? state.dyadicModel : state.ts7mModel;
-    const wGate = isDy ? state.gateCfg.gate_dyadic.w : state.gateCfg.gate_ts7m.w;
-    const pHist = state.history.slice(-2).map(h => `User: ${h.u}\nScAGI: ${h.a}`).join('\n');
-    const prompt = (pHist ? pHist + '\n' : '') + `User: ${userText}\nScAGI:`;
-    const pIds = state.tok.encode(prompt).slice(isDy ? -180 : -72);
-    nModel.reset();
-    let nLogits = null;
-    for (let i = 0; i < pIds.length; i++) nLogits = nModel.step(pIds[i]);
-    let lamSum = 0;
-    for (let step = 0; step < 64; step++) {
-      const pCnt = m5.predictNext(ts5, gen, { alphaCond: 0.16, alphaGlob: 0.80, alphaUni: 0.04, gammaPpmi: 1.25 }).probs;
-      const pNeuRaw = softmax(nLogits);
-      const pNeu = ScagiSgc5Engine.applyStep0SpacePushforward(pNeuRaw, state.stripSpaceMap, step === 0, state.nlId, EOS);
-      const fused = ScagiSgc5Engine.fuseCountsNeuralAdaptive(pCnt, pNeu, ts5.sMax, ts5.semTopCos, wGate);
-      lamSum += fused.lam;
-      const dist = fused.probs;
+    const gen = [];
+    const fused = new Float32Array(V);
+    let stopReason5 = 'max_tokens';
+    let lamSum = 0, hNSum = 0, hCSum = 0;
+    const logSmax = Math.log1p(ts5.sMax);
+    const idToBytes = tok.idToBytes || tok.vocabBytes;
+
+    for (let step = 0; step < 72; step++) {
+      // m5.predictNext returns Float32Array[V] directly (not {probs})
+      const pc = m5.predictNext(ts5, gen, {
+        alphaCond: useNeural ? 0.45 : 0.68,
+        alphaGlob: useNeural ? 0.52 : 0.30,
+        alphaUni: 0.02,
+        gammaPpmi: 1.0,
+      });
+
+      let dist = pc;
+      let lam = 1.0;
+      if (useNeural) {
+        const pnRaw = softmax(nLogits);
+        // Exact mass-conserving step-0 leading-space pushforward + newline->EOS on all steps
+        const pn = ScagiSgc5Engine.applyStep0SpacePushforward(pnRaw, state.stripSpaceMap, step === 0, state.nlId, EOS);
+        const hN = ScagiSgc5Engine.entropyNats(pn);
+        const hC = ScagiSgc5Engine.entropyNats(pc);
+        let pNMax = 0;
+        for (let i = 0; i < V; i++) if (pn[i] > pNMax) pNMax = pn[i];
+        lam = ScagiSgc5Engine.adaptiveFuseStepJS(pc, pn, wGate, hN, hC, logSmax, ts5.semTopCos, pNMax, fused);
+        dist = fused;
+        hNSum += hN; hCSum += hC;
+      }
+      lamSum += lam;
+
+      // Light trigram anti-repetition (never penalize EOS)
+      if (gen.length >= 3) {
+        const a = gen[gen.length - 2], b = gen[gen.length - 1];
+        for (let i = 0; i < gen.length - 2; i++) if (gen[i] === a && gen[i + 1] === b && gen[i + 2] !== EOS) dist[gen[i + 2]] *= 0.05;
+      }
       if (step < 3) dist[EOS] *= 0.15;
+
       let nxt = 0;
       for (let i = 1; i < V; i++) if (dist[i] > dist[nxt]) nxt = i;
-      if (nxt === EOS) break;
+      if (nxt === EOS) { stopReason5 = gen.length === 0 ? 'empty_eos' : 'eos'; break; }
       gen.push(nxt);
-      const feed = (step === 0) ? (state.bytesToId.get('32,' + Array.from((state.tok.idToBytes || state.tok.vocabBytes)[nxt]).join(',')) ?? nxt) : nxt;
-      if (!isDy && nModel.pos >= (nModel.maxSeq || 128) - 2) break;
-      nLogits = nModel.step(feed);
+
+      if (useNeural) {
+        let feed = nxt;
+        if (step === 0) {
+          const spKey = '32,' + Array.from(idToBytes[nxt]).join(',');
+          if (state.bytesToId.has(spKey)) feed = state.bytesToId.get(spKey);
+        }
+        if (isTs7m) {
+          if (t7Pos < (nModel.maxSeq || 128)) {
+            nLogits = nModel.step(feed, t7Pos++);
+            t7Ctx.push(feed);
+          } else {
+            t7Ctx = [...t7Ctx, feed].slice(-96);
+            nModel.reset();
+            for (let i = 0; i < t7Ctx.length; i++) nLogits = nModel.step(t7Ctx[i], i);
+            t7Pos = t7Ctx.length;
+          }
+        } else {
+          nLogits = nModel.step(feed);
+        }
+      }
     }
+
     const dt = Math.max(0.1, performance.now() - t0);
-    const reply = state.tok.decode(gen).trim() || 'Hello!';
-    const tps = (Math.max(1, gen.length) / (dt / 1000)).toFixed(1);
-    const avgLam = gen.length ? (lamSum / gen.length) * 100 : 50;
+    const raw5 = tok.decode(gen).trim();
+    const reply = raw5 || '[Empty output: stopped on EOS]';
+    const steps = Math.max(1, gen.length);
+    const avgLam = (lamSum / steps) * 100;
+    const tps = (gen.length / (dt / 1000)).toFixed(useNeural ? 1 : 0);
+    const routeName = useNeural ? (isTs7m ? 'SGC5 TS-7.4M' : 'SGC5 Dyadic-2.4M') : 'SGC5 Semantic-Counts';
     updateXray({
-      route: isDy ? 'SGC5 Dyadic-2.4M' : 'SGC5 TS-7.4M', gateTxt: `${avgLam.toFixed(1)}% Counts`,
-      gatePct: avgLam, tps: `${tps} tok/s`, memTxt: `BM25 ${ts5.sMax.toFixed(1)}`, ver: 'SGC5 Legacy',
-      log: JSON.stringify({ mode, avg_lambda_pct: Number(avgLam.toFixed(1)), tokens: gen.length }, null, 2),
+      route: routeName,
+      gateTxt: useNeural ? `${avgLam.toFixed(1)}% Counts` : '100% Counts',
+      gatePct: useNeural ? avgLam : 100,
+      tps: `${tps} tok/s`,
+      memTxt: `BM25 ${ts5.sMax.toFixed(1)} · cos ${ts5.semTopCos.toFixed(2)}`,
+      ver: useNeural ? 'SGC5 Simplex OK' : '0 Neural',
+      log: JSON.stringify({
+        mode,
+        tokens: gen.length,
+        stop_reason: stopReason5,
+        empty_output: !raw5,
+        elapsed_ms: Number(dt.toFixed(1)),
+        avg_lambda_pct: Number(avgLam.toFixed(1)),
+        mean_neural_entropy_nats: useNeural ? Number((hNSum / steps).toFixed(3)) : null,
+        mean_counts_entropy_nats: useNeural ? Number((hCSum / steps).toFixed(3)) : null,
+        bm25_s_max: Number(ts5.sMax.toFixed(2)),
+        svd32_top_cos: Number(ts5.semTopCos.toFixed(3)),
+        top3_turns: ts5.topTurns.slice(0, 3).map(x => ({ turn: x.m, score: Number(x.score.toFixed(2)) })),
+      }, null, 2),
     });
-    return { reply, meta: `${isDy ? 'SGC5 Dyadic-2.4M' : 'SGC5 TS-7.4M'} · ${gen.length} tok @ ${tps} tok/s` };
+    return { reply, meta: `${routeName} · ${gen.length} tok @ ${tps} tok/s${useNeural ? ` · λ=${avgLam.toFixed(0)}%` : ''}` };
   }
 
   // ---------- Live Client-Side 4-Way Bit-Parity Self-Test ----------

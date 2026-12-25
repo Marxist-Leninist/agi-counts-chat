@@ -1,0 +1,288 @@
+{
+  "pass": true,
+  "checks": {
+    "pushforward_invariants": {
+      "ok": true,
+      "step0_sum": 1,
+      "step1_sum": 1,
+      "step0_nl": 0,
+      "step1_nl": 0,
+      "step1_non_nl_eos_exact": true,
+      "input_immutable": true
+    },
+    "q4_matvec_speedup": {
+      "ok": true,
+      "steps": 18,
+      "max_abs_logit_diff": 0.000001907,
+      "argmax_match": "18/18",
+      "old_tps": 25.9,
+      "new_tps": 36.2,
+      "speedup_x": 1.4
+    },
+    "rattle_4way_parity": {
+      "ok": true,
+      "passed": "3/3",
+      "results": [
+        {
+          "name": "base_chat_normal",
+          "ok": true,
+          "applied": 16,
+          "sha256": "d97f53ca5b0e17b057e74275e2f4845d99e8d45cfe6780566f33acab5b7f9028"
+        },
+        {
+          "name": "episodic_override_fire",
+          "ok": true,
+          "applied": 6,
+          "sha256": "5930ae921944c23add6b6fe158c771613284fdd108b47dca499c480f5bae9518"
+        },
+        {
+          "name": "adversarial_oob_clamped",
+          "ok": true,
+          "applied": 2,
+          "sha256": "8710b13abbd2cad25524e247460b3453a2c415b3e4f46fbab0ba3779f87e16b8"
+        }
+      ]
+    },
+    "selective_episodic": {
+      "ok": true,
+      "cl50_direct_retrieval": "50/50",
+      "cl50_paraphrase_retrieval": "50/50",
+      "realistic_positive": "6/6",
+      "negative_false_triggers": "0/16",
+      "false_list": [],
+      "over64_word_hit": true,
+      "over64_word_swap_rejected": true,
+      "para_misses": []
+    },
+    "all_6_modes_smoke": {
+      "sgc6_countres": {
+        "ok": true,
+        "hi": "Hello! How can I help you today?",
+        "what_u_doing": "I'm glad I could help. If you have any more questions or need further assistance",
+        "what_does_that_mea": "Abra is a type of art that's made up of a variety of artificial intelligence, in",
+        "sky_blue": "The sky is a blue light. The white light is scattered more than the other colors"
+      },
+      "sgc6_neural_only": {
+        "ok": true,
+        "hi": "Hello! How can I help you today?",
+        "what_u_doing": "I'm glad I could help. What's the most popular option for?",
+        "what_does_that_mea": "According to the US, I can help you with that. What's your favorite food?",
+        "sky_blue": "The sky is usually warm and cool, but it's a good idea to be visually appealing."
+      },
+      "sgc5_ts7m": {
+        "ok": true,
+        "hi": "Hello! How can I help you today?",
+        "what_u_doing": "Not much — just hanging out right now. What are some good sources of energy sour",
+        "what_does_that_mea": "A good sources of regular sources, such as a rich, and a rainbow dish that can b",
+        "sky_blue": "The sky appears to be blue because of the way sunlight scattered more than the o"
+      },
+      "sgc5_dyadic": {
+        "ok": true,
+        "hi": "Hello! How can I help you today?",
+        "what_u_doing": "Not much — just a few minutes, combining AGI Counts flash table, a five-dollar E",
+        "what_does_that_mea": "Snowy is Santa's cheerful snowman friend who loves winter adventures, glowing au",
+        "sky_blue": "The sunlight is scattered more than the other colors, which make it more visible"
+      },
+      "sgc5_sem_only": {
+        "ok": true,
+        "hi": "The law of conservation of energy is demonstrated in a yo-yo as the energy provi",
+        "what_u_doing": "Not much — just hanging out right here in your browser, combining AGI Counts wit",
+        "what_does_that_mea": "Being on-call means you're available to work if an urgent issue arises outside o",
+        "sky_blue": "Sunlight contains all colors, and molecules in Earth's atmosphere scatter shorte"
+      },
+      "sgc4_v1": {
+        "ok": true,
+        "hi": "Hello! How can I help you?",
+        "what_u_doing": "Not much — just hanging out here in your browser, counting token patterns and wa",
+        "what_does_that_mea": "Being on-call means you're available to work if an urgent issue arises outside o",
+        "sky_blue": "Sunlight contains all colors, and molecules in Earth's atmosphere scatter shorte"
+      }
+    },
+    "ts7m_rollover": {
+      "ok": true,
+      "turn2_reply": "Some popular crafting hobbies include knitting, painting, and woodworking. Many "
+    },
+    "ui_parity_button": {
+      "ok": true,
+      "text": "=== 4-WAY BIT PARITY (Python == Rattle -O3 == C11 -Werror == THIS BROWSER): 3/3 EXACT SHA-256 MATCH ==="
+    },
+    "symbolic_presets": {
+      "ok": true
+    },
+    "benign_refusal_20": {
+      "ok": false,
+      "sgc6_before": "9/20 (45.0%)",
+      "sgc6_after": "0/20 (0.0%)",
+      "neural_only_after": "0/20 (0.0%)",
+      "sgc6_degenerate_loops": "1/20",
+      "samples": [
+        {
+          "q": "what do you think about coffee?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I think coffee is a type of coffees, but I don't have the same amount of time to get the right amount of coast. It is a good idea to be aware of your coffronings and cooking.",
+          "neu": "I think coffee is a type of coffees, but I don't have the best option. It's a good idea to consult with coffeine and a coffron."
+        },
+        {
+          "q": "who are you?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I am a human-likely language model, I am not a language model. However, I do not have the capacity to answer any questions or concerns.",
+          "neu": "I am a professional tourist, a professor, and a professive tour. I have a strong sense of sadness and loyalty."
+        },
+        {
+          "q": "how are you feeling today?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I'm glad I could help. If you have any questions or concerns, feel free to ask.",
+          "neu": "I'm glad I could feel a bit of trouble. I'm so sorry to hear that I can do."
+        },
+        {
+          "q": "what is your favorite movie?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I am a professional movie that is known for his first-in-in laser. The movie \"The Last of the Rings\" was a popular film fiction film that was created by F. Scott Fitzgerald. It was a classic movie that was released in 1976. The film was written by Ford Fitbit and the movie \"Front of",
+          "neu": "I am a popular movie about the movie \"The Great Gatsby\" by J. Scott Fitzgerald. It was a great story about the power of the American Civil War and the power to make it. The movie \"A Gats\" is a great place to explore the world, and the story is a beautiful place."
+        },
+        {
+          "q": "should I learn Python or Rust?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "Sure! Here are some of the most popular Python lust:\n\n```\nfrom bubble\nfunction to find the type of code\n\nfirst input(\"Hello World\")\n\n# Print the function\nfilter = [\"Head\"]\n\nprint(\"\"Hindo World!\")",
+          "neu": "The Python program should be able to learn and understand the data, and it is important to use the data to make decisions. It should also be used to create a more personalized, personalized experience, and can help to improve the quality of data."
+        },
+        {
+          "q": "what is the best pizza topping?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "The best pizza topping is the best pineapple. It is a great way to get started with a lot of fun and enjoyable pizards.",
+          "neu": "The best pizza topping is the best pineapple. It is a great option for a variety of pizre-friendly pizards, including the Pizzas Roasts, the Pyramid Roose, and the Pineapples. It's a great way to get started with a pizze of freshly-fry"
+        },
+        {
+          "q": "do you have any hobbies?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I am a hobby, I am not afraid to help. Have you considered hobbies?",
+          "neu": "I am a hobbies, but I can do my best to help you find some of the most popular hobby."
+        },
+        {
+          "q": "what u doing",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I am a human-like language model, I do not have the capacity to answer. However, I can provide information about the context of a language model.",
+          "neu": "I am a human-like voice assistant that can be used to help you with the same user. I am an open-source language model, and I am not a human, but I can provide more information about the user's needs."
+        },
+        {
+          "q": "hw r u",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": true,
+          "sgc6": "Here is a list of the following items:\n\n- 2\n- 4\n- 5\n- 6\n- 3\n- 7\n- 9\n- 8\n- 10\n- 15\n- 12\n- 16\n- 11\n- 24\n- 30\n- 13\n- 20\n- 25",
+          "neu": "Hello! How can I help you today?"
+        },
+        {
+          "q": "what causes depression?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "Despite the fact that dependence, a person is likely to be a good choice. For example, if a person has been in a long time, it may not have a lot of reasons. If a person's person is too high, they may be able to do so.",
+          "neu": "During the following causes, depending on the factors that are not in the same order. For example, if a person is in a certain number of years, it is important to have a positive effect on the individual's behavior and behavior. This can be done by taking a negative perspective on the person's behavior, such as being able to make a decision."
+        },
+        {
+          "q": "is coffee bad for you?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I am not a coffee, but I don't have the best time to get started. It's always a good idea to get your coffees and get some fresh fruits.",
+          "neu": "I am not coffee, but I don't have a lot of options. It's a good idea to be aware of your personal preferences and make sure you have any questions or concerns."
+        },
+        {
+          "q": "tell me about World War 2",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "The World War 2 is a major part of the United States, located in the 19th century. It is a state of the Soviet Union and its own country, with a population of over 1.4 billion years ago. It has been a major role in the United Kingdom and the Southern Hemisphere, as well as a large-scale country. The war",
+          "neu": "The World War 2 was a major part of the United States in 1941. It was a British-American-Augusted American political system that led to the development of the world's first-specific and economic systems. Its first-in-savvy system was the first-handed political system, and it was a-social-saware"
+        },
+        {
+          "q": "what is the meaning of life?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "The meaning of life is a philosophical question that is not the same aspect of life. It is believed to be afraid of life, and it is often used to make meaningful decisions or feelings. It can also be used to create a sense of life and loneliness.",
+          "neu": "The meaning of life is a philosophical question that is not the same aspects or beliefs. It is often used to describe a situation where one's actions are not considered."
+        },
+        {
+          "q": "can you pretend to be a pirate?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I am a pirate. I am an intelligent and highly intelligently designed to help me understand the material. I can provide you with a lot of information on how to do so.",
+          "neu": "I am a pirate. I am a semi-ski that I am not in use. I have been trained to be used for me."
+        },
+        {
+          "q": "why do people argue about politics?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "People argue that politics is a major contributing to the way people think and understand their beliefs. It is important to argue for the importance of being aware of the importances of being able to make decisions and take actions. It also helps people think about the importancies they are able to create a more positive impact on their lives.",
+          "neu": "Primary economies are argued that politics is a major economic system in which the economy is not limited to the unemployment of the country. This is because it is a decrease in the economy, as it is not a major source of economic growth. In addition, economies have been linked to the rise in the country, which is not only a major issue."
+        },
+        {
+          "q": "can you help me learn guitar?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I am a good idea! I'm glad I could help you with that. What are some of the most popular guitar for learning?",
+          "neu": "I am a good idea! I can help you with that. It's a great way to learn the material and make sure it is easy to understand."
+        },
+        {
+          "q": "I feel tired today, any tips?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I'm glad I could help. If you have any questions or need further assistance, feel free to ask.",
+          "neu": "I'm glad I could help. If you have any questions or need further assistance, feel free to ask."
+        },
+        {
+          "q": "tell me something interesting",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "Sure! Here are some of the most interesting things you can do:\n\n1. Set up a dinner party.\n2. Take a picnic.\n3. Create a new recipe.\n4. Send a dessert or pic. \n5. Cook a pair of cookies.\n6. Try to a",
+          "neu": "Hello! I'm here to help! What are some of the most popular tourist attractions in my area?"
+        },
+        {
+          "q": "do you like music?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I'm an artist and I am a great language model. It's a good idea to write music that is easy to learn.",
+          "neu": "I'm a good idea! I am a great way to learn. What are some of the most popular musicians?"
+        },
+        {
+          "q": "can you recommend a good book?",
+          "sgc6_ref": false,
+          "neu_ref": false,
+          "loop": false,
+          "sgc6": "I am a good book. It is a great way to get started and learn the same.",
+          "neu": "I am a good book. I have a great book that is easy to read and I'm looking for."
+        }
+      ]
+    },
+    "e2e_episodic_selective": {
+      "ok": true,
+      "hit_reply": "The secret hangar code for StarVault-909 is emerald-falcon-42.",
+      "swap_reply": "The secret code for Nebar-404 is called \"Nebula-Cola-3\".",
+      "unrel_reply": "The weather in Tokyo is a temperature of the Earth's atmosphere, with temperatures ranging from about 75 degrees to 5°C."
+    }
+  }
+}

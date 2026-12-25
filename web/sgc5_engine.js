@@ -144,6 +144,36 @@
     return lam;
   }
 
+
+  function applyStep0SpacePushforward(pNeuRaw, stripSpaceMap, isStep0, nlId = 198, eosId = 4095) {
+    const V = pNeuRaw.length;
+    const pn = new Float32Array(V);
+    if (isStep0 && stripSpaceMap) {
+      for (let i = 0; i < V; i++) {
+        const dst = stripSpaceMap[i];
+        pn[dst >= 0 && dst < V ? dst : i] += pNeuRaw[i];
+      }
+    } else {
+      pn.set(pNeuRaw);
+    }
+    if (nlId >= 0 && nlId < V && eosId >= 0 && eosId < V && nlId !== eosId) {
+      pn[eosId] += pn[nlId];
+      pn[nlId] = 0;
+    }
+    return pn;
+  }
+
+  function fuseCountsNeuralAdaptive(pCounts, pNeural, sMax, semTopCos, weights, outProbs) {
+    const V = pCounts.length;
+    const out = outProbs || new Float32Array(V);
+    const hN = entropyNats(pNeural);
+    const hC = entropyNats(pCounts);
+    let pNMax = 0.0;
+    for (let i = 0; i < V; i++) if (pNeural[i] > pNMax) pNMax = pNeural[i];
+    const lam = adaptiveFuseStepJS(pCounts, pNeural, weights, hN, hC, Math.log1p(sMax), semTopCos, pNMax, out);
+    return { probs: out, lam, hN, hC, pNMax };
+  }
+
   function entropyNats(p) {
     let h = 0;
     for (let i = 0; i < p.length; i++) {
@@ -424,6 +454,8 @@
     extractPromptFeaturesV5,
     svd32DotBatchJS,
     adaptiveFuseStepJS,
+    applyStep0SpacePushforward,
+    fuseCountsNeuralAdaptive,
     entropyNats,
   };
 });

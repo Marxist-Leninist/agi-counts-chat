@@ -166,11 +166,144 @@
     return applied;
   }
 
-  // ---------- Online Episodic AGI Counts (Zero-Backprop Continual Learning!) ----------
+  // ---------- Online Episodic AGI Counts (Zero-Backprop Selective Continual Learning!) ----------
+  const EP_GLUE_WORDS = new Set([
+    'a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'for', 'and', 'or', 'but',
+    'is', 'am', 'are', 'was', 'were', 'be', 'been', 'being', 'it', 'its', 'this',
+    'that', 'these', 'those', 'with', 'as', 'by', 'from', 'into', 'about', 'out',
+    'what', 'who', 'where', 'when', 'why', 'how', 'which', 'whose', 'whom',
+    'do', 'does', 'did', 'can', 'could', 'will', 'would', 'shall', 'should',
+    'may', 'might', 'must', 'have', 'has', 'had', 'i', 'me', 'my', 'mine',
+    'we', 'us', 'our', 'you', 'your', 'he', 'him', 'his', 'she', 'her',
+    'they', 'them', 'their', 'tell', 'remind', 'please', 'know', 'give', 'show',
+    'find', 'say', 'ask', 'much', 'many', 'very', 'really', 'just', 'so', 'too',
+    'some', 'any', 'here', 'there', 'lot', 'lots', 'bit', 'quite', 'also', 'still',
+    'up', 'down', 'off', 'over', 'again', 'then', 'than', 'only', 'even',
+  ]);
+
+  const EP_TIME_RE = /\b(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|today|tomorrow|yesterday|morning|afternoon|evening|night|noon|midnight|hour|hours|minute|minutes|day|days|week|weeks|month|months|year|years|19\d\d|20\d\d)\b/i;
+  const EP_LOC_RE = /\b(?:in|on|at|under|behind|beside|near|inside|outside|above|below|between|room|hall|floor|building|street|road|city|town|country|kitchen|bedroom|office|drawer|shelf|cabinet|table|desk|box|bag|pocket|garage|garden|park|vault|hangar|lab|clinic|port|ship|station|warehouse)\b/i;
+  const EP_PERSON_RE = /\b[A-Z][a-z]{2,}\s+[A-Z][a-z]{2,}\b/;
+  const EP_EXPLICIT_ATTR_RE = /\b(?:what|which)\s+(color|colour|size|shape|age|email|phone|address|price|cost|weight|height|length|width|speed|material|brand|model|breed|species|job|hobby|hobbies|birthday|weather|temperature|population|capital|owner|author|creator|builder|inventor|founder|language|country|city|street|floor|door|roof|window|hat|shirt|jacket|car)\b/i;
+
+  function epStem(w) {
+    if (w.length > 5 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
+    if (w.length > 4 && w.endsWith('es') && !w.endsWith('ees')) return w.slice(0, -2);
+    if (w.length > 4 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+    return w;
+  }
+
+  function extractEpisodicMeta(text) {
+    const rawStr = (text || '').trim();
+    const rawTokens = rawStr.match(/[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*/g) || [];
+    const words = new Set();
+    const stems = new Set();
+    const contentWords = [];
+    const contentSet = new Set();
+    const exactCaseIds = new Set();
+    const identifiers = new Set();
+    const strictIds = new Set();
+
+    // Track sentence-initial character indices so we only treat non-initial Capitalized words as proper nouns
+    const sentStarts = new Set([0]);
+    for (let i = 0; i < rawStr.length; i++) {
+      if (rawStr[i] === '.' || rawStr[i] === '?' || rawStr[i] === '!' || rawStr[i] === '\n') {
+        let j = i + 1;
+        while (j < rawStr.length && /\s/.test(rawStr[j])) j++;
+        if (j < rawStr.length) sentStarts.add(j);
+      }
+    }
+
+    const tokRe = /[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*/g;
+    let m;
+    let tokCount = 0;
+    while ((m = tokRe.exec(rawStr)) !== null && tokCount < 256) {
+      tokCount++;
+      const tok = m[0];
+      const idx = m.index;
+      const low = tok.toLowerCase();
+      words.add(low);
+      stems.add(epStem(low));
+
+      // Split hyphenated/underscored parts into words & stems too
+      const parts = low.split(/[-_]+/).filter(Boolean);
+      for (const p of parts) {
+        words.add(p);
+        stems.add(epStem(p));
+      }
+
+      const hasDigit = /\d/.test(tok);
+      const hasHyphen = /[-_]/.test(tok);
+      const isCamel = /[a-z][A-Z]/.test(tok) || (/[A-Z]{2,}/.test(tok) && tok.length >= 2);
+      const isNonInitProper = (!sentStarts.has(idx) && /^[A-Z][a-z]{2,}$/.test(tok) && !EP_GLUE_WORDS.has(low));
+
+      if (hasDigit || isCamel || (hasHyphen && (hasDigit || /[A-Z]/.test(tok)))) {
+        identifiers.add(low);
+        strictIds.add(low);
+        exactCaseIds.add(tok);
+        for (const p of parts) {
+          if (p.length >= 2 && !EP_GLUE_WORDS.has(p)) identifiers.add(p);
+        }
+      } else if (isNonInitProper) {
+        identifiers.add(low);
+        exactCaseIds.add(tok);
+      }
+
+      // Expand slang only for plain lowercase words
+      const expanded = (!hasDigit && !hasHyphen && !isCamel && SLANG_MAP_V5[low]) ? SLANG_MAP_V5[low] : [low];
+      for (const w of expanded) {
+        if (!EP_GLUE_WORDS.has(w) && w.length >= 2) {
+          if (!contentSet.has(w)) {
+            contentSet.add(w);
+            contentWords.push(w);
+          }
+        }
+      }
+    }
+
+    // Build full-length (up to 256 words) + case-sensitive episodic feature vector
+    const featMap = new Map();
+    const addF = (prefix, str, wgt) => {
+      const [lo, hi] = fnv1a64Parts(prefix + str);
+      const k = hi * 4294967296 + lo;
+      featMap.set(k, (featMap.get(k) || 0) + wgt);
+    };
+    const normList = [];
+    for (let i = 0; i < rawTokens.length && normList.length < 256; i++) {
+      const low = rawTokens[i].toLowerCase();
+      const hasD = /\d/.test(low);
+      addF('w:', low, (EP_GLUE_WORDS.has(low) ? 0.3 : (hasD ? 5.5 : 3.2)));
+      if (/[A-Z]/.test(rawTokens[i]) && rawTokens[i].length >= 2) {
+        addF('cs:', rawTokens[i], 2.0);
+      }
+      normList.push(low);
+    }
+    for (let i = 0; i < normList.length - 1; i++) {
+      const w1 = normList[i], w2 = normList[i + 1];
+      if (EP_GLUE_WORDS.has(w1) && EP_GLUE_WORDS.has(w2)) continue;
+      addF('b:', w1 + '_' + w2, 4.2);
+    }
+
+    return {
+      words,
+      stems,
+      contentWords,
+      contentSet,
+      exactCaseIds,
+      identifiers,
+      strictIds,
+      featMap,
+      hasTimeCue: EP_TIME_RE.test(rawStr),
+      hasLocCue: EP_LOC_RE.test(rawStr),
+      hasPersonCue: EP_PERSON_RE.test(rawStr),
+      hasNumberCue: /\d/.test(rawStr),
+    };
+  }
+
   class OnlineEpisodicCounts {
     constructor(tok) {
       this.tok = tok;
-      this.entries = []; // { id, text, toks: Uint16Array, feats: Map<num, weight> }
+      this.entries = []; // { id, text, toks: Uint16Array, feats: Map<num, weight>, meta }
       this.nextId = 1;
     }
 
@@ -178,16 +311,15 @@
       const clean = (text || '').trim();
       if (!clean) return null;
       const t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-      const ids = this.tok.encode(clean).slice(0, 96);
+      const ids = this.tok.encode(clean).slice(0, 160);
       ids.push(EOS);
-      const rawFeats = extractFeaturesV5(clean, '');
-      const fMap = new Map();
-      for (const [lo, hi, fw] of rawFeats) fMap.set(hi * 4294967296 + lo, fw);
+      const meta = extractEpisodicMeta(clean);
       const entry = {
         id: this.nextId++,
         text: clean,
         toks: Uint16Array.from(ids),
-        feats: fMap,
+        feats: meta.featMap,
+        meta,
       };
       if (this.entries.length >= 256) this.entries.shift(); // bounded capacity <= 256 (Rattle proved!)
       this.entries.push(entry);
@@ -203,30 +335,111 @@
       this.entries = [];
     }
 
-    prepare(userText, prevUserText = '') {
+    prepare(userText, _prevUserText = '') {
+      // Strictly query against current userText ONLY (never prevUserText!) to prevent prior-turn leakage.
       if (!this.entries.length) return { active: false, sEp: 0.0, topEntries: [], matchedTexts: [] };
-      const qFeats = extractFeaturesV5(userText, prevUserText);
-      const qMap = new Map();
-      for (const [lo, hi, fw, isWb, rawStr] of qFeats) {
-        const k = hi * 4294967296 + lo;
-        const hasDigit = /\d/.test(rawStr);
-        const boost = hasDigit ? 3.5 : (isWb ? 1.5 : 0.4);
-        qMap.set(k, fw * boost);
-      }
+      const qClean = (userText || '').trim();
+      if (!qClean) return { active: false, sEp: 0.0, topEntries: [], matchedTexts: [] };
+      const qMeta = extractEpisodicMeta(qClean);
+      if (!qMeta.contentWords.length) return { active: false, sEp: 0.0, topEntries: [], matchedTexts: [] };
+
+      const qLower = qClean.toLowerCase();
+      const asksWhen = /^\s*when\b/.test(qLower);
+      const asksWhere = /^\s*where\b/.test(qLower);
+      const asksWho = /(?:^|\b)who\b/.test(qLower);
+      const asksCount = /^\s*how\s+(?:many|much|old)\b/.test(qLower);
+      const attrMatch = qClean.match(EP_EXPLICIT_ATTR_RE);
+      const askedAttr = attrMatch ? attrMatch[1].toLowerCase() : null;
+
       const scored = [];
       for (let i = 0; i < this.entries.length; i++) {
         const ent = this.entries[i];
+        const em = ent.meta;
+
+        // 1. Strict identifier & proper-noun mismatch veto (kills Nebula-404 -> StarVault-909, Tokyo -> StarVault-909, Linux -> LabNorth)
+        let idMismatch = false;
+        let matchedIds = 0;
+        for (const sid of qMeta.strictIds) {
+          if (em.words.has(sid)) {
+            matchedIds++;
+          } else {
+            idMismatch = true;
+            break;
+          }
+        }
+        if (idMismatch) continue;
+
+        for (const qid of qMeta.identifiers) {
+          if (qMeta.strictIds.has(qid)) continue;
+          if (em.words.has(qid) || em.stems.has(epStem(qid))) {
+            matchedIds++;
+          } else {
+            // Unmatched capitalized proper noun in query (e.g., Tokyo, Linux, Sarah vs Alice)
+            idMismatch = true;
+            break;
+          }
+        }
+        if (idMismatch) continue;
+
+        // 2. Explicit attribute / interrogative compatibility check
+        if (askedAttr && !em.words.has(askedAttr) && !em.stems.has(epStem(askedAttr))) {
+          // Allow natural synonyms for common attributes (e.g., password~passphrase, cost~price)
+          const synOk =
+            (askedAttr === 'color' || askedAttr === 'colour') ? (em.words.has('color') || em.words.has('colour')) :
+            (askedAttr === 'cost' || askedAttr === 'price') ? (em.words.has('cost') || em.words.has('price')) :
+            false;
+          if (!synOk) continue;
+        }
+        if (asksWhen && !em.hasTimeCue) continue;
+        if (asksWhere && !em.hasLocCue) continue;
+        if (asksCount && !em.hasNumberCue) continue;
+
+        // 3. Content-word overlap & query coverage check
+        let matchedContent = 0;
+        let matchedNonIdContent = 0;
+        for (const cw of qMeta.contentWords) {
+          const hit = em.words.has(cw) || em.stems.has(epStem(cw));
+          if (hit) {
+            matchedContent++;
+            if (!qMeta.identifiers.has(cw)) matchedNonIdContent++;
+          }
+        }
+        if (matchedContent === 0) continue;
+
+        const qCnt = qMeta.contentWords.length;
+        const coverage = matchedContent / qCnt;
+
+        // Selective acceptance gate:
+        //  - Normal multi-word query: >= 2 matched content words AND >= 45% coverage
+        //  - Short entity-anchored paraphrase (e.g. "Tell me who runs EvalOrb-515."):
+        //    matched explicit identifier + qCnt <= 2 + coverage >= 0.50 + compatible interrogative (who/person or general "about/what")
+        const passMulti = (matchedContent >= 2 && coverage >= 0.45);
+        const passEntityShort = (
+          matchedIds >= 1 &&
+          qCnt <= 2 &&
+          coverage >= 0.50 &&
+          !askedAttr &&
+          (matchedNonIdContent >= 1 || (asksWho && em.hasPersonCue) || qMeta.strictIds.size >= 1)
+        );
+        if (!passMulti && !passEntityShort) continue;
+
+        // 4. Feature overlap score (up to 256 words + case-sensitive signals)
         let sc = 0.0;
         for (const [fk, fw] of ent.feats.entries()) {
-          const qw = qMap.get(fk);
+          const qw = qMeta.featMap.get(fk);
           if (qw !== undefined) sc += Math.min(8.0, Math.log1p(qw * fw));
         }
-        if (sc > 0) scored.push([i, sc]);
+        // Bonus for exact case-preserving identifier hits
+        for (const cid of qMeta.exactCaseIds) {
+          if (em.exactCaseIds.has(cid)) sc += 3.0;
+        }
+        sc += matchedContent * 1.5;
+        if (sc >= 5.0) scored.push([i, sc]);
       }
+
       if (!scored.length) return { active: false, sEp: 0.0, topEntries: [], matchedTexts: [] };
       scored.sort((a, b) => b[1] - a[1]);
       const sEp = scored[0][1];
-      if (sEp < 2.5) return { active: false, sEp: 0.0, topEntries: [], matchedTexts: [] };
       const top = scored.slice(0, 4);
       let wSum = 1e-12;
       const ws = top.map(x => Math.exp(Math.max(-30, (x[1] - sEp) / 2.0)));
@@ -359,10 +572,25 @@
 
       let pos = 32;
       const takeQ4 = (rows, cols) => {
-        const bytes = rows * (cols / 32) * 18;
+        const ng = cols >> 5;
+        const totalG = rows * ng;
+        const bytes = totalG * 18;
         const off = pos;
+        const scales = new Float32Array(totalG);
+        const qU32 = new Uint32Array(totalG * 4);
+        let pIn = off, uOut = 0;
+        for (let gi = 0; gi < totalG; gi++) {
+          scales[gi] = F16_LUT[u8[pIn] | (u8[pIn + 1] << 8)];
+          pIn += 2;
+          qU32[uOut]     = (u8[pIn]     | (u8[pIn + 1] << 8)  | (u8[pIn + 2] << 16)  | (u8[pIn + 3] << 24)) >>> 0;
+          qU32[uOut + 1] = (u8[pIn + 4] | (u8[pIn + 5] << 8)  | (u8[pIn + 6] << 16)  | (u8[pIn + 7] << 24)) >>> 0;
+          qU32[uOut + 2] = (u8[pIn + 8] | (u8[pIn + 9] << 8)  | (u8[pIn + 10] << 16) | (u8[pIn + 11] << 24)) >>> 0;
+          qU32[uOut + 3] = (u8[pIn + 12]| (u8[pIn + 13] << 8) | (u8[pIn + 14] << 16) | (u8[pIn + 15] << 24)) >>> 0;
+          pIn += 16;
+          uOut += 4;
+        }
         pos += bytes;
-        return { off, rows, cols };
+        return { off, rows, cols, ng, scales, qU32 };
       };
       const takeF32 = (n) => {
         const arr = new Float32Array(n);
@@ -448,6 +676,7 @@
       this.vCache = Array.from({ length: this.L }, () => new Float32Array(this.maxSeq * this.D));
       this.sFast = Array.from({ length: this.L }, () => new Float32Array(this.R));
       this.sSlow = Array.from({ length: this.L }, () => new Float32Array(this.R));
+      this._xGroup8 = new Float32Array(Math.max(this.D, this.FF, this.R) >> 5);
       this.pos = 0;
     }
 
@@ -484,23 +713,35 @@
     }
 
     _matvecQ4(out, x, mat) {
-      const rows = mat.rows, cols = mat.cols, ng = cols >> 5;
-      const raw = this.raw;
-      let off = mat.off;
+      const rows = mat.rows, ng = mat.ng;
+      const scales = mat.scales, qU32 = mat.qU32;
+      const xg = this._xGroup8;
+      // Precompute 8 * sum_{j=0..31} x[32g+j] once per call (exact identity: sum((q-8)*x) == sum(q*x) - 8*sum(x))
+      for (let g = 0; g < ng; g++) {
+        let s = 0.0;
+        const b0 = g << 5;
+        for (let j = 0; j < 32; j++) s += x[b0 + j];
+        xg[g] = 8.0 * s;
+      }
+      let si = 0, ui = 0;
       for (let r = 0; r < rows; r++) {
         let sum = 0.0;
         let xi = 0;
         for (let g = 0; g < ng; g++) {
-          const sc = F16_LUT[raw[off] | (raw[off + 1] << 8)];
-          off += 2;
-          let acc = 0.0;
-          // Unrolled 16 bytes -> 32 weights
-          for (let b = 0; b < 16; b++) {
-            const bv = raw[off++];
-            acc += ((bv & 0x0F) - 8) * x[xi] + ((bv >>> 4) - 8) * x[xi + 1];
-            xi += 2;
-          }
-          sum += acc * sc;
+          const w0 = qU32[ui], w1 = qU32[ui + 1], w2 = qU32[ui + 2], w3 = qU32[ui + 3];
+          ui += 4;
+          const acc = (
+            (w0 & 15) * x[xi] + ((w0 >>> 4) & 15) * x[xi + 1] + ((w0 >>> 8) & 15) * x[xi + 2] + ((w0 >>> 12) & 15) * x[xi + 3] +
+            ((w0 >>> 16) & 15) * x[xi + 4] + ((w0 >>> 20) & 15) * x[xi + 5] + ((w0 >>> 24) & 15) * x[xi + 6] + (w0 >>> 28) * x[xi + 7] +
+            (w1 & 15) * x[xi + 8] + ((w1 >>> 4) & 15) * x[xi + 9] + ((w1 >>> 8) & 15) * x[xi + 10] + ((w1 >>> 12) & 15) * x[xi + 11] +
+            ((w1 >>> 16) & 15) * x[xi + 12] + ((w1 >>> 20) & 15) * x[xi + 13] + ((w1 >>> 24) & 15) * x[xi + 14] + (w1 >>> 28) * x[xi + 15] +
+            (w2 & 15) * x[xi + 16] + ((w2 >>> 4) & 15) * x[xi + 17] + ((w2 >>> 8) & 15) * x[xi + 18] + ((w2 >>> 12) & 15) * x[xi + 19] +
+            ((w2 >>> 16) & 15) * x[xi + 20] + ((w2 >>> 20) & 15) * x[xi + 21] + ((w2 >>> 24) & 15) * x[xi + 22] + (w2 >>> 28) * x[xi + 23] +
+            (w3 & 15) * x[xi + 24] + ((w3 >>> 4) & 15) * x[xi + 25] + ((w3 >>> 8) & 15) * x[xi + 26] + ((w3 >>> 12) & 15) * x[xi + 27] +
+            ((w3 >>> 16) & 15) * x[xi + 28] + ((w3 >>> 20) & 15) * x[xi + 29] + ((w3 >>> 24) & 15) * x[xi + 30] + (w3 >>> 28) * x[xi + 31]
+          ) - xg[g];
+          xi += 32;
+          sum += acc * scales[si++];
         }
         out[r] = sum;
       }
