@@ -1,0 +1,46 @@
+--- sgc7_app.original.js
++++ sgc7_app.candidate.js
+@@ -212,7 +212,25 @@
+     $('xray-log').textContent = log;
+   }
+ 
+-  function runNeuralDecode(model, promptStr, maxNew, useCounts, ts5, epState, strongBase, reasoningKind) {
++// Exact token-tail periodicity gate, not a language classifier or logits modifier.
++// Scope: chat generation only; explicit repetition requests in this small API excluded.
++// Visible output is the unchanged generated prefix; no EOS fabricated.
++function sgc7IntentionalRepeat(prompt) {
++  return /\b(?:repeat|repetition|chant|echo|recite)\b/i.test(prompt||'') || /\b(?:print|write|say)\b[^\n]{0,80}\btimes\b/i.test(prompt||'');
++}
++function sgc7RepeatedTailPeriod(gen) {
++  if (!Array.isArray(gen) || gen.length < 12) return 0;
++  const n=gen.length;
++  for (let p=3;p<=24 && p*3<=n;++p) {
++    let same=true;
++    for (let k=0;k<2*p;++k) if(gen[n-1-k]!==gen[n-1-k-p]){same=false;break;}
++    if(same)return p;
++  }
++  return 0;
++}
++
++
++  function runNeuralDecode(model, promptStr, maxNew, useCounts, ts5, epState, strongBase, reasoningKind, allowRepeat=true) {
+     const tok = state.tok;
+     const V = 4096, EOS = 4095;
+     const pIds = tok.encode(promptStr);
+@@ -263,6 +281,7 @@
+       }
+       if (bestId === EOS) { stopReason = 'eos'; break; }
+       gen.push(bestId);
++      if (reasoningKind === 'chat' && !allowRepeat && sgc7RepeatedTailPeriod(gen)) { stopReason = 'repeat_tail'; break; }
+       prevTok = bestId;
+     }
+     return {
+@@ -367,7 +386,7 @@
+       }
+ 
+       const maxNew = isReasoning ? 440 : 96;
+-      const dec = runNeuralDecode(state.sgc7Model, promptStr, maxNew, activeCounts, ts5, epState, strongBase, kind);
++      const dec = runNeuralDecode(state.sgc7Model, promptStr, maxNew, activeCounts, ts5, epState, strongBase, kind, sgc7IntentionalRepeat(userText));
+       const unwrappedText = isReasoning ? ScagiSgc7AlphaCanon.alphaUnwrapResponse(dec.text, kind, alphaWrapObj.inv) : dec.text;
+       const dt = Math.max(0.1, performance.now() - t0);
+       const tps = (dec.genLen / (dt / 1000)).toFixed(1);

@@ -1,0 +1,38 @@
+{
+  "scope": "actual frozen same-model paired generation under identical prior-history. Manual strict usefulness only two greetings, no other substantive correct answer. No intervention on reasoning/intentional repeat. No false truncation of useful answers in this small panel; two wrong answers shortened but not cured. Not a general repetition classifier.",
+  "pairs": 12,
+  "stock_token_total": 505,
+  "candidate_token_total": 449,
+  "unchanged_raw_ids": 10,
+  "triggers": [
+    {
+      "case": "dev-coffee",
+      "turn": 1,
+      "period": 12,
+      "before": 96,
+      "after": 45
+    },
+    {
+      "case": "general-3",
+      "turn": 1,
+      "period": 6,
+      "before": 35,
+      "after": 30
+    }
+  ],
+  "useful": {
+    "stock": 2,
+    "candidate": 2
+  },
+  "incorrect_or_unhelpful": {
+    "stock": 10,
+    "candidate": 10
+  },
+  "baseline_seconds": 15.807620950000004,
+  "candidate_seconds": 14.396005929999994,
+  "peak_rss_kib": 75992,
+  "misses": [
+    "general-2 turn0 partial longer loop",
+    "code_debug turn0 repeated this, deliberately excluded"
+  ]
+}

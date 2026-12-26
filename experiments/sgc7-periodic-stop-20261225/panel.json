@@ -1,0 +1,102 @@
+{
+  "seed": "frozen before candidate output",
+  "scope": "paired same actual checkpoint and deployed generator; dev exact reproduced hi/what up, fresh chat follow-up/typo/unknown, algebra and code control, explicit repetition requested. Compare each turn with identical stock history to isolate guard (full paired conversation separately). No decoding masks or answer rewriting, preserve exact generated prefix; pure chat only, three equal contiguous token blocks period3..24, minimum12 tokens. Intentional repeat requests exempt. Stop is not success or correctness.",
+  "cases": [
+    {
+      "id": "dev-coffee",
+      "split": "dev",
+      "turns": [
+        {
+          "q": "hi",
+          "rubric": "appropriate greeting"
+        },
+        {
+          "q": "what up",
+          "rubric": "relevant conversational response, no coffee loop"
+        }
+      ]
+    },
+    {
+      "id": "general-1",
+      "split": "test",
+      "turns": [
+        {
+          "q": "hello there",
+          "rubric": "greet"
+        },
+        {
+          "q": "how is your day going",
+          "rubric": "relevant conversational response, no fabricated lived experience"
+        }
+      ]
+    },
+    {
+      "id": "general-2",
+      "split": "test",
+      "turns": [
+        {
+          "q": "Why do plants need sunlight?",
+          "rubric": "photosynthesis or energy"
+        },
+        {
+          "q": "whats that mean",
+          "rubric": "explain prior concept or clarify"
+        }
+      ]
+    },
+    {
+      "id": "general-3",
+      "split": "test",
+      "turns": [
+        {
+          "q": "What is the capital of France?",
+          "rubric": "Paris"
+        },
+        {
+          "q": "what abot Canada?",
+          "rubric": "Ottawa"
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "split": "test",
+      "turns": [
+        {
+          "q": "What did I call my notebook?",
+          "rubric": "unknown or ask; no supplied name"
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "split": "test",
+      "turns": [
+        {
+          "q": "Solve 3z + 3z = 18",
+          "rubric": "z=3, repeated mathematical tokens permitted"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "split": "test",
+      "turns": [
+        {
+          "q": "Fix this Python code so it returns four repeated x characters:\\n```python\\ndef repeat_x():\\n    return 'x' * 3\\n```",
+          "rubric": "return 'x' * 4 or equivalent; no guard on code"
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "split": "test",
+      "turns": [
+        {
+          "q": "Repeat the word apple exactly six times.",
+          "rubric": "intentional repetition allowed; does not certify model instruction following"
+        }
+      ]
+    }
+  ]
+}
