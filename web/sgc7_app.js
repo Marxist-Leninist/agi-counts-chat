@@ -214,7 +214,7 @@
 
 // Exact token-tail periodicity gate, not a language classifier or logits modifier.
 // Scope: chat generation only; explicit repetition requests in this small API excluded.
-// Visible output is the unchanged generated prefix; no EOS fabricated.
+// Visible output trims only the 2 redundant copies of the detected repeat cycle (unchanged first occurrence); no logits altered, no EOS fabricated.
 function sgc7IntentionalRepeat(prompt) {
   return /\b(?:repeat|repetition|chant|echo|recite)\b/i.test(prompt||'') || /\b(?:print|write|say)\b[^\n]{0,80}\btimes\b/i.test(prompt||'');
 }
@@ -281,7 +281,14 @@ function sgc7RepeatedTailPeriod(gen) {
       }
       if (bestId === EOS) { stopReason = 'eos'; break; }
       gen.push(bestId);
-      if (reasoningKind === 'chat' && !allowRepeat && sgc7RepeatedTailPeriod(gen)) { stopReason = 'repeat_tail'; break; }
+      if (reasoningKind === 'chat' && !allowRepeat) {
+        const repP = sgc7RepeatedTailPeriod(gen);
+        if (repP) {
+          gen.splice(gen.length - 2 * repP);
+          stopReason = 'repeat_tail';
+          break;
+        }
+      }
       prevTok = bestId;
     }
     return {
