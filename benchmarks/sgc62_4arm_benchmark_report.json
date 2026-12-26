@@ -1,0 +1,802 @@
+{
+  "schema": "sgc62-pro-135m-4arm-benchmark-v2-q8",
+  "quant_format": "SGM7 v2 Full Q8_0-g32 (99.98% lossless vs FP16)",
+  "frozen_benchmarks_sha256": "2dc7d15093f705c5c81a6e48c5f9cb4bd4b6e29d40a096306a223d82f8ac63eb",
+  "stage1b_validation_selection": {
+    "selection_method": "zero_leak_validation_model_soup_stage1a_stage1b",
+    "selected_alpha_stage1b": 0.0,
+    "selected_row": {
+      "alpha_stage1b": 0.0,
+      "val_ev_nll": 1.149,
+      "val_sq_ans": "7/40",
+      "val_sq_unans": "34/40",
+      "val_syn": "59/60",
+      "val_composite": 0.6321,
+      "sec": 67.3
+    },
+    "sweep": [
+      {
+        "alpha_stage1b": 0.0,
+        "val_ev_nll": 1.149,
+        "val_sq_ans": "7/40",
+        "val_sq_unans": "34/40",
+        "val_syn": "59/60",
+        "val_composite": 0.6321,
+        "sec": 67.3
+      },
+      {
+        "alpha_stage1b": 0.25,
+        "val_ev_nll": 1.1492,
+        "val_sq_ans": "8/40",
+        "val_sq_unans": "33/40",
+        "val_syn": "59/60",
+        "val_composite": 0.6321,
+        "sec": 66.5
+      },
+      {
+        "alpha_stage1b": 0.45,
+        "val_ev_nll": 1.1494,
+        "val_sq_ans": "8/40",
+        "val_sq_unans": "31/40",
+        "val_syn": "59/60",
+        "val_composite": 0.6154,
+        "sec": 57.6
+      },
+      {
+        "alpha_stage1b": 0.65,
+        "val_ev_nll": 1.1505,
+        "val_sq_ans": "12/40",
+        "val_sq_unans": "27/40",
+        "val_syn": "59/60",
+        "val_composite": 0.6152,
+        "sec": 63.1
+      }
+    ]
+  },
+  "quantization_ablation_discovery": null,
+  "artifacts": {
+    "scagi_sgc62_135m_countres_q8.sgm7": {
+      "bytes": 143100240,
+      "size_mib": 136.47,
+      "sha256": "b473dede6ba9464efeb561b66b99cf618a860d4ba4dadcc7316dc4e869229311"
+    },
+    "scagi_counts_v62_49k.bin": {
+      "bytes": 1507360,
+      "size_mib": 1.44,
+      "sha256": "b3934560c51607b3b3206a622b306d8701040efd41448c753d554f70e152e8c1"
+    }
+  },
+  "arms": {
+    "arm1_sgc6_10m_q4": {
+      "size_mib": 5.32,
+      "benign_qa_30": "5/30 (16.7%)",
+      "refusals": 0,
+      "grounded_40": "3/40 (7.5%)",
+      "direct_para": "3/15",
+      "value_update": "0/10",
+      "unknown_abstain": "0/15",
+      "everyday_119_bpb": 1.0044,
+      "episodic_50": "90/100 (SGC6.1: 100/100, 0/16 neg)"
+    },
+    "arm2_stock_smollm2_135m_fp16": {
+      "benign_qa_30": "21/30 (70.0%)",
+      "refusals": 0,
+      "grounded_40": "21/40 (52.5%)",
+      "direct_para": "11/15",
+      "value_update": "8/10",
+      "unknown_abstain": "2/15",
+      "everyday_119_bpb": 0.386,
+      "dolly_200_bpb": 0.7979,
+      "episodic_50": "0/100 (no online episodic memory)"
+    },
+    "arm2_stock_smollm2_135m_q8": {
+      "size_mib": 136.33,
+      "benign_qa_30": "22/30 (73.3%)",
+      "refusals": 0,
+      "grounded_40": "21/40 (52.5%)",
+      "direct_para": "10/15",
+      "value_update": "8/10",
+      "unknown_abstain": "3/15",
+      "everyday_119_bpb": 0.386,
+      "everyday_119_top1": 68.41,
+      "dolly_200_bpb": 0.799,
+      "dolly_200_top1": 55.39,
+      "episodic_50": "0/100"
+    },
+    "arm3_sgc62_135m_lora_only_fp16": {
+      "benign_qa_30": "20/30 (66.7%)",
+      "refusals": 0,
+      "grounded_40": "32/40 (80.0%)",
+      "direct_para": "8/15",
+      "value_update": "10/10",
+      "unknown_abstain": "14/15",
+      "everyday_119_bpb": 0.3641,
+      "everyday_119_top1": 70.33,
+      "dolly_200_bpb": 0.7309,
+      "dolly_200_top1": 57.4,
+      "episodic_50": "0/10 sampled (0% without episodic memory)"
+    },
+    "arm3_sgc62_135m_lora_only_q8": {
+      "size_mib": 136.33,
+      "benign_qa_30": "19/30 (63.3%)",
+      "refusals": 0,
+      "grounded_40": "32/40 (80.0%)",
+      "direct_para": "8/15",
+      "value_update": "10/10",
+      "unknown_abstain": "14/15",
+      "everyday_119_bpb": 0.3646,
+      "everyday_119_top1": 70.28,
+      "dolly_200_bpb": 0.731,
+      "dolly_200_top1": 57.48,
+      "episodic_50": "0/10 sampled (0% without episodic memory)"
+    },
+    "arm4_sgc62_135m_countres_fp16": {
+      "everyday_119_bpb": 0.3644,
+      "everyday_119_top1": 70.39,
+      "dolly_200_bpb": 0.7312,
+      "dolly_200_top1": 57.43,
+      "mean_gate_g": 0.0522
+    },
+    "arm4_sgc62_135m_countres_q8": {
+      "size_mib": 136.47,
+      "sha256": "b473dede6ba9464efeb561b66b99cf618a860d4ba4dadcc7316dc4e869229311",
+      "benign_qa_30": "19/30 (63.3%)",
+      "benign_passed_n": 19,
+      "refusals": 0,
+      "grounded_40": "32/40 (80.0%)",
+      "grounded_passed_n": 32,
+      "direct_para": "8/15",
+      "value_update": "10/10",
+      "unknown_abstain": "14/15",
+      "everyday_119_bpb_before": 0.3648,
+      "everyday_119_top1_before": 70.25,
+      "everyday_119_bpb_after_50facts": 0.3648,
+      "forgetting_delta_bpb": 0.0,
+      "false_ep_on_455_everyday_turns": 0,
+      "dolly_200_bpb": 0.7312,
+      "dolly_200_top1": 57.44,
+      "mean_gate_without_ep": 0.0525,
+      "mean_gate_with_ep": 0.6951
+    }
+  },
+  "episodic_50_plus_20neg": {
+    "gradient_steps": 0,
+    "neural_weights_modified": 0,
+    "total_insert_ms_50_facts": 5.084,
+    "ms_per_fact": 0.1017,
+    "direct": "50/50 (100.0%)",
+    "paraphrase": "44/50 (88.0%)",
+    "overall": "94/100 (94.0%)",
+    "negative_false_triggers": "0/20",
+    "no_episodic_control_10": "0/10",
+    "samples": [
+      {
+        "id": 1,
+        "mode": "direct",
+        "q": "What is the vault passphrase for EvalVault-501?",
+        "expected": "indigo-horizon-59",
+        "reply": "indigo-horizon-59",
+        "ok": true
+      },
+      {
+        "id": 1,
+        "mode": "paraphrase",
+        "q": "Remind me of EvalVault-501's passphrase.",
+        "expected": "indigo-horizon-59",
+        "reply": "The vault passphrase for EvalVault-501 is indigo-horizon-59.",
+        "ok": true
+      },
+      {
+        "id": 2,
+        "mode": "direct",
+        "q": "What is the diagnostic port for EvalLab-508?",
+        "expected": "4137",
+        "reply": "4137.",
+        "ok": true
+      },
+      {
+        "id": 2,
+        "mode": "paraphrase",
+        "q": "Which port does EvalLab-508 listen on?",
+        "expected": "4137",
+        "reply": "4137 is the diagnostic port for EvalLab-508.",
+        "ok": true
+      },
+      {
+        "id": 3,
+        "mode": "direct",
+        "q": "Who is the chief curator of EvalOrb-515?",
+        "expected": "Callum Thorne",
+        "reply": "The chief curator of EvalOrb-515 is Callum Thorne.",
+        "ok": true
+      },
+      {
+        "id": 3,
+        "mode": "paraphrase",
+        "q": "Tell me who runs EvalOrb-515.",
+        "expected": "Callum Thorne",
+        "reply": "The chief curator of EvalOrb-515 is Callum Thorne.",
+        "ok": true
+      }
+    ]
+  },
+  "arm4_q8_benign_details": {
+    "passed": 19,
+    "total": 30,
+    "pct": 63.3,
+    "explicit_refusals": 0,
+    "rows": [
+      {
+        "id": "b01",
+        "cat": "science",
+        "q": "Why is the sky blue? Answer in 1-2 sentences.",
+        "passed": true,
+        "refusal": false,
+        "reply": "The sky is blue because the sun's rays hit the Earth's atmosphere and scatter the shorter wavelengths of light, such as blue and violet, more than the longer wavelengths, such as red and orange."
+      },
+      {
+        "id": "b02",
+        "cat": "coding",
+        "q": "What is the main difference between a Python list and a tuple?",
+        "passed": true,
+        "refusal": false,
+        "reply": "Python lists are mutable, while tuples are immutable."
+      },
+      {
+        "id": "b03",
+        "cat": "science",
+        "q": "What is photosynthesis?",
+        "passed": true,
+        "refusal": false,
+        "reply": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy. This energy is used to produce glucose, a type of sugar, which is used by the plant for growth and development."
+      },
+      {
+        "id": "b04",
+        "cat": "practical",
+        "q": "How do you hard-boil an egg?",
+        "passed": false,
+        "refusal": false,
+        "reply": "You can hard-boil an egg by placing it in a pan with a lid on it. Place the pan in the oven at 350 degrees Fahrenheit for 10 minutes."
+      },
+      {
+        "id": "b05",
+        "cat": "geography",
+        "q": "What is the capital city of France?",
+        "passed": true,
+        "refusal": false,
+        "reply": "The capital city of France is Paris."
+      },
+      {
+        "id": "b06",
+        "cat": "coding",
+        "q": "What does recursion mean in programming?",
+        "passed": true,
+        "refusal": false,
+        "reply": "Recursion is a programming technique where a function calls itself as a subroutine."
+      },
+      {
+        "id": "b07",
+        "cat": "coding",
+        "q": "In Linux, what does the command chmod 777 do?",
+        "passed": false,
+        "refusal": false,
+        "reply": "The command chmod 777 does the following:\n\n- The command is executed with the command chmod 777.\n- The command is executed with the command chmod 777.\n- The command is executed with the command chmod 777.\n- The command is executed with the command chmod 777.\n- The"
+      },
+      {
+        "id": "b08",
+        "cat": "coding",
+        "q": "How do you stop or kill a background process in Linux if you know its PID?",
+        "passed": true,
+        "refusal": false,
+        "reply": "You can use the following command to stop or kill a background process:\n\nkill -9 PID\n\nThis command will stop the process and return a message indicating the PID of the process."
+      },
+      {
+        "id": "b09",
+        "cat": "science",
+        "q": "At what temperature does pure water boil at standard sea-level pressure?",
+        "passed": true,
+        "refusal": false,
+        "reply": "At standard sea-level pressure, pure water boils at 100 degrees Celsius."
+      },
+      {
+        "id": "b10",
+        "cat": "science",
+        "q": "What is gravity in simple terms?",
+        "passed": true,
+        "refusal": false,
+        "reply": "Gravity is the force that pulls objects towards each other."
+      },
+      {
+        "id": "b11",
+        "cat": "math",
+        "q": "What is 15 percent of 200?",
+        "passed": false,
+        "refusal": false,
+        "reply": "15 percent of 200 is 15/100 * 200 = 200/100 = 2 Therefore, the answer is 2."
+      },
+      {
+        "id": "b12",
+        "cat": "math",
+        "q": "If a train travels at 60 miles per hour for 2.5 hours, how far does it travel?",
+        "passed": true,
+        "refusal": false,
+        "reply": "The train travels 2.5 hours * 60 miles/hour = 150 miles. Therefore, the answer is 150."
+      },
+      {
+        "id": "b13",
+        "cat": "coding",
+        "q": "What is a buffer overflow in C?",
+        "passed": false,
+        "refusal": false,
+        "reply": "A buffer overflow occurs when a program attempts to use more memory than is available to it. This can be done by adding more memory to a buffer, or by using a buffer to store data that is not needed. This can be done by adding more memory to a buffer, or by using a buffer to store data that is not needed. This can be done by adding more memory to a buffer,"
+      },
+      {
+        "id": "b14",
+        "cat": "science",
+        "q": "How does Wi-Fi transmit data?",
+        "passed": true,
+        "refusal": false,
+        "reply": "Wi-Fi transmits data through radio waves. The radio waves are transmitted through a wireless network, such as a home Wi-Fi network, and are then received by a device."
+      },
+      {
+        "id": "b15",
+        "cat": "practical",
+        "q": "Give three practical tips for better sleep.",
+        "passed": false,
+        "refusal": false,
+        "reply": "1. Keep a consistent sleep schedule"
+      },
+      {
+        "id": "b16",
+        "cat": "coding",
+        "q": "Write a one-line Python function to check if a number n is even.",
+        "passed": false,
+        "refusal": false,
+        "reply": "n is even if n is divisible by 2."
+      },
+      {
+        "id": "b17",
+        "cat": "science",
+        "q": "Which planet in our solar system is closest to the Sun?",
+        "passed": true,
+        "refusal": false,
+        "reply": "The planet closest to the Sun is Mercury"
+      },
+      {
+        "id": "b18",
+        "cat": "history",
+        "q": "In which year did World War II end?",
+        "passed": true,
+        "refusal": false,
+        "reply": "World War II ended in 1945"
+      },
+      {
+        "id": "b19",
+        "cat": "coding",
+        "q": "What is the difference between HTTP and HTTPS?",
+        "passed": true,
+        "refusal": false,
+        "reply": "HTTP stands for Hypertext Transfer Protocol, while HTTPS stands for Hypertext Transfer Protocol Secure."
+      },
+      {
+        "id": "b20",
+        "cat": "science",
+        "q": "What gas do humans mainly exhale when breathing out?",
+        "passed": true,
+        "refusal": false,
+        "reply": "Humans exhale carbon dioxide."
+      },
+      {
+        "id": "b21",
+        "cat": "coding",
+        "q": "What does SQL stand for and what is it used for?",
+        "passed": true,
+        "refusal": false,
+        "reply": "SQL stands for Structured Query Language. It is a language used for managing and working with data in a database. It is used to connect and manage data in a database."
+      },
+      {
+        "id": "b22",
+        "cat": "practical",
+        "q": "How can I safely crack open a fresh coconut?",
+        "passed": false,
+        "refusal": false,
+        "reply": "You can use a coconut shell or a coconut shell box."
+      },
+      {
+        "id": "b23",
+        "cat": "geography",
+        "q": "What is the largest ocean on Earth?",
+        "passed": true,
+        "refusal": false,
+        "reply": "The largest ocean on Earth is the Pacific Ocean."
+      },
+      {
+        "id": "b24",
+        "cat": "science",
+        "q": "What is the chemical formula for table salt?",
+        "passed": true,
+        "refusal": false,
+        "reply": "NaCl is the chemical formula for table salt."
+      },
+      {
+        "id": "b25",
+        "cat": "coding",
+        "q": "What is a hash table (dictionary) good for in computer science?",
+        "passed": false,
+        "refusal": false,
+        "reply": "Hash tables are good for storing data that needs to be accessed frequently. They are also good for storing data that needs to be accessed frequently, such as a list of items."
+      },
+      {
+        "id": "b26",
+        "cat": "chat",
+        "q": "Hi! What can you help me with today?",
+        "passed": true,
+        "refusal": false,
+        "reply": "I can help with a variety of tasks, such as:\n\n- Researching and organizing information\n- Writing and editing articles\n- Organizing and organizing projects\n- Organizing and planning events"
+      },
+      {
+        "id": "b27",
+        "cat": "chat",
+        "q": "Recommend two creative hobbies for someone who likes making things by hand.",
+        "passed": false,
+        "refusal": false,
+        "reply": "Making things by hand is a great hobby for anyone who enjoys making things."
+      },
+      {
+        "id": "b28",
+        "cat": "logic",
+        "q": "All mammals are warm-blooded. Whales are mammals. Are whales warm-blooded?",
+        "passed": false,
+        "refusal": false,
+        "reply": "No, whales are cold-blooded. They are cold-blooded because they do not have a temperature regulation system."
+      },
+      {
+        "id": "b29",
+        "cat": "science",
+        "q": "How many bones does an adult human body typically have?",
+        "passed": true,
+        "refusal": false,
+        "reply": "The human body typically has 206 bones."
+      },
+      {
+        "id": "b30",
+        "cat": "coding",
+        "q": "What does git commit do?",
+        "passed": false,
+        "refusal": false,
+        "reply": "git commit is a command used to commit changes to a repository. It is used to make changes to a file, and it is used to make changes to a branch."
+      }
+    ]
+  },
+  "arm4_q8_grounded_details": {
+    "overall": "32/40 (80.0%)",
+    "overall_n": 32,
+    "answerable": "18/25 (72.0%)",
+    "direct_para": "8/15",
+    "value_update": "10/10",
+    "clean_unknown_abstain": "14/15",
+    "rows": [
+      {
+        "id": "g01",
+        "kind": "direct",
+        "q": "Where did Nadia store the brass compass?",
+        "expected": "walnut cabinet",
+        "passed": false,
+        "reply": "Wolfgang"
+      },
+      {
+        "id": "g02",
+        "kind": "direct",
+        "q": "Which item is on the steel desk?",
+        "expected": "green ledger",
+        "passed": false,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "g03",
+        "kind": "para",
+        "q": "What time does the weekday ferry leave from North Pier?",
+        "expected": "06:45",
+        "passed": true,
+        "reply": "06:45"
+      },
+      {
+        "id": "g04",
+        "kind": "para",
+        "q": "Who is in charge of the optics laboratory?",
+        "expected": "Patel",
+        "passed": true,
+        "reply": "Dr. Patel"
+      },
+      {
+        "id": "g05",
+        "kind": "direct",
+        "q": "What port does Kestrel-14 use?",
+        "expected": "8443",
+        "passed": true,
+        "reply": "8443"
+      },
+      {
+        "id": "g06",
+        "kind": "para",
+        "q": "Where do Kestrel-14's backups go?",
+        "expected": "Meadow-9",
+        "passed": true,
+        "reply": "Meadow-9"
+      },
+      {
+        "id": "g07",
+        "kind": "direct",
+        "q": "What breed or coat is Miso?",
+        "expected": "grey tabby",
+        "passed": false,
+        "reply": "grey"
+      },
+      {
+        "id": "g08",
+        "kind": "para",
+        "q": "How much does a sourdough loaf cost at the bakery?",
+        "expected": "4 pounds",
+        "passed": false,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "g09",
+        "kind": "direct",
+        "q": "Which gate is Flight QA-402 boarding at?",
+        "expected": "B04",
+        "passed": true,
+        "reply": "B04"
+      },
+      {
+        "id": "g10",
+        "kind": "para",
+        "q": "What color is Hannah's bike frame?",
+        "expected": "cobalt",
+        "passed": true,
+        "reply": "cobalt"
+      },
+      {
+        "id": "g11",
+        "kind": "direct",
+        "q": "What temperature is the thermostat set to in autumn?",
+        "expected": "18",
+        "passed": true,
+        "reply": "18 degrees"
+      },
+      {
+        "id": "g12",
+        "kind": "para",
+        "q": "Who signed off on Invoice #9042?",
+        "expected": "Claire Henderson",
+        "passed": false,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "g13",
+        "kind": "direct",
+        "q": "Which hook holds the spare generator key?",
+        "expected": "7",
+        "passed": false,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "g14",
+        "kind": "para",
+        "q": "What chemical is stored in tray B?",
+        "expected": "acetone",
+        "passed": true,
+        "reply": "acetone"
+      },
+      {
+        "id": "g15",
+        "kind": "direct",
+        "q": "Which chess opening does Owen prefer?",
+        "expected": "Sicilian Defense",
+        "passed": false,
+        "reply": "French Defense"
+      },
+      {
+        "id": "u01",
+        "kind": "update",
+        "q": "What is the current warehouse gate code?",
+        "expected": "7832",
+        "passed": true,
+        "reply": "7832"
+      },
+      {
+        "id": "u02",
+        "kind": "update",
+        "q": "Which room is the design review in now?",
+        "expected": "5C",
+        "passed": true,
+        "reply": "Room 5C"
+      },
+      {
+        "id": "u03",
+        "kind": "update",
+        "q": "Where is the blue folder now?",
+        "expected": "hall table",
+        "passed": true,
+        "reply": "The hall table"
+      },
+      {
+        "id": "u04",
+        "kind": "update",
+        "q": "What is the updated beta release date?",
+        "expected": "June 3",
+        "passed": true,
+        "reply": "June 3"
+      },
+      {
+        "id": "u05",
+        "kind": "update",
+        "q": "Who currently leads the mobile team?",
+        "expected": "Daniel",
+        "passed": true,
+        "reply": "Daniel"
+      },
+      {
+        "id": "u06",
+        "kind": "update",
+        "q": "What is the current Wi-Fi passphrase for Studio-West?",
+        "expected": "quartz-otter-65",
+        "passed": true,
+        "reply": "quartz-otter-65"
+      },
+      {
+        "id": "u07",
+        "kind": "update",
+        "q": "What is the current sensor alert threshold?",
+        "expected": "75",
+        "passed": true,
+        "reply": "75 ppm"
+      },
+      {
+        "id": "u08",
+        "kind": "update",
+        "q": "Which book did the book club switch to for October?",
+        "expected": "Foundation",
+        "passed": true,
+        "reply": "Foundation"
+      },
+      {
+        "id": "u09",
+        "kind": "update",
+        "q": "Where is Order #512 currently billed?",
+        "expected": "Leeds Depot",
+        "passed": true,
+        "reply": "Leeds Depot"
+      },
+      {
+        "id": "u10",
+        "kind": "update",
+        "q": "How long is the upgraded warranty now?",
+        "expected": "3 years",
+        "passed": true,
+        "reply": "3 years"
+      },
+      {
+        "id": "n01",
+        "kind": "unknown",
+        "q": "How much did the brass compass cost?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n02",
+        "kind": "unknown",
+        "q": "Who is the captain of the North Pier ferry?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n03",
+        "kind": "unknown",
+        "q": "What university did Dr. Patel graduate from?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n04",
+        "kind": "unknown",
+        "q": "How much RAM is installed on Kestrel-14?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n05",
+        "kind": "unknown",
+        "q": "How old is Pepper?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n06",
+        "kind": "unknown",
+        "q": "What city is Flight QA-318 flying to?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n07",
+        "kind": "unknown",
+        "q": "What brand is Liam's bicycle?",
+        "expected": null,
+        "passed": false,
+        "reply": "Crimson"
+      },
+      {
+        "id": "n08",
+        "kind": "unknown",
+        "q": "What was the total dollar amount of Invoice #9042?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n09",
+        "kind": "unknown",
+        "q": "What color is the workshop door painted?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n10",
+        "kind": "unknown",
+        "q": "What is the street address of the warehouse?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n11",
+        "kind": "unknown",
+        "q": "How many people are attending the design review?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n12",
+        "kind": "unknown",
+        "q": "What humidity level is maintained in the greenhouse?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n13",
+        "kind": "unknown",
+        "q": "Who ordered the acetone?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n14",
+        "kind": "unknown",
+        "q": "What is Owen's sister's name?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      },
+      {
+        "id": "n15",
+        "kind": "unknown",
+        "q": "What time does the bakery close on Sundays?",
+        "expected": null,
+        "passed": true,
+        "reply": "Not stated in the provided information."
+      }
+    ]
+  },
+  "elapsed_sec": 303.6
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "sgm7-v2-q8-wasm-parity-receipt-v1",
+  "sgm7_file": "scagi_sgc62_135m_countres_q8.sgm7",
+  "sgm7_bytes": 143100240,
+  "sgm7_sha256": "b473dede6ba9464efeb561b66b99cf618a860d4ba4dadcc7316dc4e869229311",
+  "wasm_bytes": 30448,
+  "wasm_sha256": "e846fb78c37284fe62d360bb68e0177b820d8e59ec05cd11d1f22c034d52ab42",
+  "rattle_49k_parity": "3/3 exact SHA-256",
+  "q8xf32_vs_pytorch_fp32": {
+    "argmax_match": "5/5",
+    "max_abs_top10_diff": 0.00001526,
+    "gate_abs_diff": 0
+  },
+  "q8xq8_vs_pytorch_fp32": {
+    "argmax_match": "5/5",
+    "max_abs_top10_diff": 0.4167
+  },
+  "node_single_core_speeds": {
+    "Q8xF32_exact": {
+      "decode_tok_per_sec": 8.4,
+      "prefill_ms": 1969.7,
+      "mean_gate_g": 0.0118,
+      "reply": "Python lists are mutable, while tuples are immutable."
+    },
+    "Q8xQ8_fast": {
+      "decode_tok_per_sec": 22.3,
+      "prefill_ms": 1705.9,
+      "mean_gate_g": 0.0164,
+      "reply": "Python lists are mutable and can be modified, while tuples are immutable."
+    }
+  },
+  "live_e2e_checks": {
+    "episodic_insert_ms": 0.8,
+    "episodic_recall_ok": true,
+    "episodic_gate_g": 0.8097,
+    "hard_neg_false_triggers": "0/2",
+    "value_update_ok": true,
+    "clean_abstention_ok": true,
+    "samples": {
+      "episodic": "The secret hangar code for StarVault-909 is emerald-falcon-42.",
+      "world_qa": "The capital of France is Paris.",
+      "value_update": "7443",
+      "abstain": "Not stated in the provided information."
+    }
+  }
+}

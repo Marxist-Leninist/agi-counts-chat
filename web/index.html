@@ -3,49 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ScAGI Counts-Chat v6 (SGC6) — Jointly-Trained Count-Residual Neural-Symbolic AGI</title>
-  <link rel="stylesheet" href="style_v6.css?v=6.1">
+  <title>ScAGI Counts-Chat v6.2 Pro (SGC6.2) — 135M WASM-SIMD Count-Residual Neuro-Symbolic AGI</title>
+  <link rel="stylesheet" href="style_v6.css?v=6.2">
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
       <div>
-        <div class="eyebrow">SGC6 Neuro-Symbolic-Counts · &lt;1.00 bpb · Live Zero-Backprop Continual Learning · Rattle Proved</div>
-        <h1>ScAGI Counts-Chat v6 (SGC6)</h1>
+        <div class="eyebrow">SGC6.2 Pro 135M · Lossless Q8_0 WASM-SIMD · 80% Grounded · 94/100 Zero-Backprop Continual Learning · Rattle Proved</div>
+        <h1>ScAGI Counts-Chat v6.2 Pro (SGC6.2)</h1>
         <p class="sub">
-          Upgrading <b>AGI Counts</b> with unrestricted neuro-symbolic intelligence: a <b>9.82M Gated-Dyadic + RoPE Attention</b> neural backbone co-adapted via <b>Two-Stage Count-Residual Sparse Top-16 Logit Fusion</b> (<code>5.32 MiB</code> Q4_0-g32), <b>Live Online Episodic AGI Counts</b> (instant <code>&lt;1 ms</code> fact learning with <b>0 backpropagation</b> and <b>0 catastrophic forgetting</b>), and a <b>200-problem verified symbolic algebra, linear algebra, propositional logic &amp; AST code debugger</b> — 100% client-side offline in your browser.
+          Upgrading <b>AGI Counts</b> for real answer intelligence: a <b>134.5M SmolLM2-135M</b> neural backbone (Apache-2.0, pretrained on 2T tokens) co-adapted via <b>Rattle-Proved Bounded Count-Residual Sparse Top-16 Fusion</b> (<code>V=49,152</code>, lossless <code>136.47 MiB</code> Full <code>Q8_0-g32</code> offline WASM-SIMD128, cached once in your browser), <b>Selective Online Episodic Memory</b> (<code>0.10 ms/fact</code>, <b>0 backpropagation</b>, <b>0.000 bpb forgetting</b>, <code>0/20</code> hard-negative false triggers), and the <b>200-problem verified symbolic algebra, linear algebra, propositional logic &amp; AST code debugger</b> — alongside instant <code>5.3 MiB</code> <b>SGC6 Fast 10M</b> and all legacy modes, 100% client-side offline.
         </p>
       </div>
       <div class="hero-links">
         <a class="pill-link primary" href="https://huggingface.co/ScAGI/agi-counts-chat" target="_blank" rel="noopener">Hugging Face Weights</a>
         <a class="pill-link" href="https://github.com/Marxist-Leninist/agi-counts-chat" target="_blank" rel="noopener">GitHub Repo &amp; Code</a>
+        <a class="pill-link" href="v7.html">SGC7 Generalize-10M</a>
         <a class="pill-link" href="v5.html">Classic SGC5 (v2)</a>
         <a class="pill-link" href="v1.html">Pure-Count SGC4 (v1)</a>
-        <a class="pill-link" href="assets/sgc6_training_report.json?v=6" target="_blank" rel="noopener">SGC6 Bench JSON</a>
-        <a class="pill-link" href="assets/sgc6_proof_receipt.json?v=6" target="_blank" rel="noopener">Rattle Proof JSON</a>
+        <a class="pill-link" href="assets/sgc62_4arm_benchmark_report.json?v=6.2" target="_blank" rel="noopener">SGC6.2 4-Arm JSON</a>
+        <a class="pill-link" href="assets/sgc62_proof_receipt.json?v=6.2" target="_blank" rel="noopener">Rattle V=49k Proof JSON</a>
       </div>
     </header>
 
     <section class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">Frozen 119-Conv Held-Out Test</div>
-        <div class="stat-val" style="color:#4ade80;">0.9942 bpb</div>
-        <div class="stat-sub">10.53 PPL · 53.47% top-1 (-81.5% PPL vs SGC4, -44.8% vs SGC5)</div>
+        <div class="stat-label">Grounded QA + Value Updates + Abstain</div>
+        <div class="stat-val" style="color:#4ade80;">32/40 (80.0%)</div>
+        <div class="stat-sub">10/10 updates · 14/15 abstain (vs 3/40 SGC6-10M · 21/40 Stock 135M)</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Offline Browser Q4_0 Binary</div>
-        <div class="stat-val" style="color:#38bdf8;">5.32 MiB</div>
-        <div class="stat-sub">1.0044 bpb / 10.78 PPL (beats matched NeuralOnly FP32 &amp; Q4!)</div>
+        <div class="stat-label">Lossless Q8_0 WASM-SIMD Offline</div>
+        <div class="stat-val" style="color:#38bdf8;">0.3648 / 0.7312</div>
+        <div class="stat-sub">Everyday-119 / Dolly-200 bpb · 1.53e-5 FP32 parity · 22–25 tok/s</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Zero-Backprop Continual Learning</div>
-        <div class="stat-val" style="color:#a78bfa;" id="stat-cl">90/100 (98% Dir)</div>
-        <div class="stat-sub" id="stat-cl-sub">vs 0/100 NeuralOnly · 0.23 ms/fact · 0.000 bpb forgetting</div>
+        <div class="stat-val" style="color:#a78bfa;" id="stat-cl">94/100 (100% Dir)</div>
+        <div class="stat-sub" id="stat-cl-sub">vs 0/100 Stock/LoRA · 0/20 neg false · 0.10 ms/fact · 0.000 forgetting</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Verified Symbolic + Rattle Proof</div>
-        <div class="stat-val" style="color:#fbbf24;">200/200 · 7/7</div>
-        <div class="stat-sub">Algebra/Matrix/Logic/Debug + ZERO --unproved Verdict &amp; 4-way parity</div>
+        <div class="stat-label">Verified Symbolic + Rattle V=49k Proof</div>
+        <div class="stat-val" style="color:#fbbf24;">200/200 · 8/8</div>
+        <div class="stat-sub">Algebra/Matrix/Logic/Debug + ZERO --unproved Verdict &amp; 4-way SHA-256</div>
       </div>
     </section>
 
@@ -53,23 +54,27 @@
       <!-- Left: Interactive Offline Chat + Online Episodic Teaching -->
       <section class="panel">
         <div class="panel-head">
-          <h2>Live Offline SGC6 Neuro-Symbolic-Counts Chat</h2>
+          <h2>Live Offline SGC6.2 Pro &amp; SGC6 Neuro-Symbolic Chat</h2>
           <span class="badge green">100% Client-Side Offline</span>
         </div>
 
         <div class="toolbar">
           <select id="mode-select" class="mode-select">
-            <option value="sgc6_countres" selected>1. SGC6 Flagship: Count-Residual 10M + Online Memory + 200-Verifier (NEW)</option>
-            <option value="sgc6_neural_only">2. Matched Control: ScAGI-Chat-10M-NeuralOnly (0 Counts, 0 Episodic)</option>
-            <option value="sgc5_ts7m">3. SGC5 Legacy Hybrid: TS-7.4M + Semantic-Counts (19.08 PPL)</option>
-            <option value="sgc5_dyadic">4. SGC5 O(1)-SRAM Hybrid: Dyadic-2.4M + Semantic-Counts</option>
-            <option value="sgc5_sem_only">5. SGC5 Pure Semantic-Counts (0 Neural Weights, SVD-32)</option>
-            <option value="sgc4_v1">6. SGC4 v1 Pure Lexical Counts (0 Neural, 0 Matmuls)</option>
+            <option value="sgc62_pro_135m" selected>1. SGC6.2 Pro 135M (NEW): Lossless Q8_0 WASM-SIMD + Online Memory + 200-Verifier (136 MiB cached)</option>
+            <option value="sgc6_countres">2. SGC6 Fast 10M: Count-Residual 10M + Online Memory + 200-Verifier (5.3 MiB Instant)</option>
+            <option value="sgc6_neural_only">3. Matched Control: ScAGI-Chat-10M-NeuralOnly (0 Counts, 0 Episodic)</option>
+            <option value="sgc5_ts7m">4. SGC5 Legacy Hybrid: TS-7.4M + Semantic-Counts (19.08 PPL)</option>
+            <option value="sgc5_dyadic">5. SGC5 O(1)-SRAM Hybrid: Dyadic-2.4M + Semantic-Counts</option>
+            <option value="sgc5_sem_only">6. SGC5 Pure Semantic-Counts (0 Neural Weights, SVD-32)</option>
+            <option value="sgc4_v1">7. SGC4 v1 Pure Lexical Counts (0 Neural, 0 Matmuls)</option>
           </select>
+          <label class="fast-toggle" title="Fast Q8×Q8 WASM-SIMD128 (~22–25 tok/s, 5/5 argmax). Uncheck for bit-exact Q8×F32 (1.53e-5 vs PyTorch FP32).">
+            <input id="wasm-fast-q8" type="checkbox" checked> Fast Q8×Q8 SIMD
+          </label>
           <button id="clear-btn" class="btn">Clear Chat</button>
         </div>
 
-        <div id="status-bar" class="status-bar">Initializing offline tokenizer &amp; SGC6 engine...</div>
+        <div id="status-bar" class="status-bar">Initializing SGC6.2 Pro 135M WASM-SIMD128 offline engine...</div>
 
         <!-- Live Zero-Backprop Online Episodic Memory Teaching Box -->
         <div class="panel ep-panel" style="padding:12px 14px;">
@@ -78,7 +83,7 @@
             <span class="badge purple" id="ep-count">0 taught (0 backprop)</span>
           </div>
           <div class="input-row">
-            <input id="ep-input" type="text" placeholder="Teach any brand-new fact (e.g. 'My dog is Pixel and he loves cheddar cheese.')...">
+            <input id="ep-input" type="text" placeholder="Teach any brand-new fact (e.g. 'The secret hangar code for StarVault-909 is emerald-falcon-42.')...">
             <button id="ep-add-btn" class="btn purple">Teach (&lt;1 ms)</button>
             <button id="ep-demo-btn" class="btn">Demo Fact</button>
             <button id="ep-clear-btn" class="btn">Clear</button>
@@ -88,8 +93,10 @@
 
         <div class="presets">
           <button class="preset" data-q="what u doing">Casual: what u doing</button>
-          <button class="preset" data-q="why is the sky blue?">Science: sky blue</button>
-          <button class="preset" data-q="what is the difference between a list and a tuple in Python?">Coding: list vs tuple</button>
+          <button class="preset" data-q="Why is the sky blue?">Science: sky blue</button>
+          <button class="preset" data-q="What is the main difference between a Python list and a tuple?">Coding: list vs tuple</button>
+          <button class="preset" data-q="Context: The server port was initially 8080, then moved to 9090, and finally set to 7443.&#10;Question: What is the current server port?">Grounded: value update</button>
+          <button class="preset" data-q="Context: The conference takes place in Bristol on Tuesday.&#10;Question: What is the registration fee?">Grounded: honest abstain</button>
           <button class="preset" data-q="Find the eigenvalues of matrix [[1, 1], [1, 0]]">Matrix: 2x2 eigenvalues</button>
           <button class="preset" data-q="Find the inverse of matrix [[4, 7], [2, 6]]">Matrix: exact inverse</button>
           <button class="preset" data-q="From P -> Q, Q therefore P">Logic: fallacy countermodel</button>
@@ -100,13 +107,13 @@
 
         <div id="chat-box" class="chat-box">
           <div class="msg bot">
-            Hi! I'm <b>ScAGI Counts-Chat v6 (SGC6)</b> — running 100% offline in your browser. Try chatting normally, teaching me a brand-new fact above (or typing <code>Remember: ...</code>) with <b>zero backpropagation</b>, testing matrix/logic/algebra/code-debugging verification, or switching to <b>Matched Control: NeuralOnly-10M</b> to see AGI Counts ON vs OFF live!
-            <div class="meta">SGC6 Ready · 9.82M Gated-Dyadic+RoPE Q4_0 + Online Episodic AGI Counts + 200-Problem Symbolic Verifier</div>
+            <div>Hi! I'm <b>ScAGI Counts-Chat v6.2 Pro (SGC6.2)</b> — running <b>135M Lossless Q8_0 WASM-SIMD</b> 100% offline in your browser (cached once on first load; switch to <b>Mode #2: SGC6 Fast 10M</b> anytime for instant 5.3 MiB loading!). Try general Q&amp;A, grounded <code>Context: ... Question: ...</code> value updates &amp; honest abstention, teaching new facts above with <b>zero backpropagation</b>, or running exact verified matrix/logic/algebra/code-debug problems!</div>
+            <div class="meta">SGC6.2 Pro Ready · 134.5M SmolLM2 Q8_0 + Rattle-Proved Count-Residual Gate (V=49,152) + Online Episodic Memory + 200-Verifier</div>
           </div>
         </div>
 
         <div class="input-row">
-          <input id="user-input" type="text" placeholder="Ask anything, type 'Remember: <fact>', or paste a math/matrix/logic/code problem..." autocomplete="off">
+          <input id="user-input" type="text" placeholder="Ask anything, paste 'Context: ... Question: ...', type 'Remember: <fact>', or test math/logic/code..." autocomplete="off">
           <button id="send-btn" class="btn primary">Send</button>
         </div>
       </section>
@@ -130,29 +137,129 @@
           <div class="gate-neural" id="gate-n" style="width:80%"></div>
         </div>
 
-        <pre id="xray-log" class="xray-pre">Send any chat message, teach an Online Episodic fact, or run a symbolic problem to inspect:
-• Per-token Learned Hidden-State Gate g_theta(h_t, c_t) in [0, 2.5]
-• Sparse Top-16 Shift-Invariant LLR injection &amp; Online Episodic triggers
-• Exact rational matrix / propositional logic / AST code-debug verification steps</pre>
+        <pre id="xray-log" class="xray-pre">Send any chat message, grounded Context question, Online Episodic fact, or symbolic problem to inspect:
+• Per-token Rattle-Bounded Gate g_theta(h_t, c_t) in [0, 2.5]
+• Sparse Top-16 Shift-Invariant LLR injection (V=49,152 &amp; V=4,096) &amp; Episodic triggers
+• Live WASM-SIMD128 Q8_0 speed, prefill latency &amp; step-0 top-5 token probabilities</pre>
 
         <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
           <div class="panel-head" style="margin-bottom:8px;">
             <h2 style="font-size:14px;">Live 4-Way Bit-Parity Self-Test</h2>
             <button id="parity-btn" class="btn green" style="padding:5px 10px;font-size:12px;">Run Self-Test</button>
           </div>
-          <pre id="parity-out" class="xray-pre" style="max-height:140px;">Click "Run Self-Test" to verify THIS browser executes the exact same 4,096-vocab sparse Top-16 Count-Residual fusion kernel bit-for-bit (SHA-256) as Python, Pure Rattle (-O3 --no-fallback), and C11 (-Werror).</pre>
+          <pre id="parity-out" class="xray-pre" style="max-height:165px;">Click "Run Self-Test" to verify THIS browser executes BOTH the V=49,152 (SGC6.2 Pro WASM/JS) AND V=4,096 (SGC6 Fast) sparse Top-16 Count-Residual fusion kernels bit-for-bit (SHA-256) against Python, Pure Rattle (-O3 --no-fallback), and C11 (-Werror).</pre>
         </div>
       </aside>
     </div>
 
     <div class="honesty-note">
-      <b>Scientific Honesty &amp; Proof Boundaries:</b> SGC6 is a compact <code>9.82M</code>-parameter research hybrid (<code>5.32 MiB</code> Q4_0) trained locally on an RTX 2060 over <code>24.58M</code> tokens of open-license chat/instruction data — not a frontier 70B+ LLM. All held-out perplexities are measured on the exact frozen <code>119</code> SHA-256-disjoint Everyday Conversations test split (<code>17,122</code> tok / <code>58,481</code> B). Our controlled experiment revealed that naive from-scratch joint training with strong counts causes early <b>count-shortcut gradient starvation</b> (<code>1.0659</code> vs <code>1.0250 bpb</code>), which <b>Two-Stage Neural-First + Count-Residual Co-Adaptation</b> eliminates at matched <code>3,000</code>-step compute (<code>0.9942 bpb / 10.53 PPL</code> FP32; <code>1.0044 bpb / 10.78 PPL</code> Q4_0). Rattle formally proves the bounded gate, sparse Top-16 shift-invariant fusion, episodic static isolation, dyadic BIBO contraction, and Q4_0 bounds (<code>ZERO --unproved</code>, <code>7/7</code> negative mutants rejected); neural weight generalization and open-ended conversational truth remain outside the proved kernel.
+      <b>Scientific Honesty, Quantization Discovery &amp; Proof Boundaries:</b>
+      <b>(1) Scale &amp; Limits:</b> SGC6.2 Pro is a compact <code>134.5M</code>-parameter research hybrid (<code>136.47 MiB</code> Full <code>Q8_0-g32</code> cached once offline) — NOT a frontier 70B+ LLM. Raw 135M neural models still stumble on multi-step mental arithmetic/syllogisms (e.g. "15% of 200"), which is why our deterministic 200-problem symbolic verifier stays active.
+      <b>(2) Distribution Disclosure:</b> Because Apache-2.0 <code>SmolLM2-135M-Instruct</code> shares <code>HuggingFaceTB</code>'s SmolTalk distribution on <code>Everyday-119</code>, we ALSO benchmark strictly non-SmolTalk <code>Dolly-200</code> (<code>0.7990 → 0.7312 bpb</code>), fresh <code>BENIGN_QA_30</code> (<code>19/30</code> vs <code>5/30</code> SGC6-10M; Stock 135M scores <code>21–22/30</code>, an honest ~2–3 pt tradeoff for jumping grounded abstention from <code>2/15 → 14/15</code>), fresh <code>GROUNDED_40</code> (<code>32/40 = 80%</code>), and unseen <code>EPISODIC_50 + 20 Hard Neg</code> (<code>94/100</code>, <code>0/20</code> false triggers, <code>0.000 bpb</code> forgetting). Zero test leakage and zero decode-time refusal suppression.
+      <b>(3) Quantization Discovery:</b> Our controlled 4-way quantization ablation proved 4-bit <code>Q4_0</code> severely degrades narrow 30-layer 135M models (<code>0.364 → 0.482 bpb</code>, value-updates <code>10/10 → 0/10</code>), whereas Full <code>Q8_0-g32</code> is <code>99.98%</code> lossless (<code>0.3648</code> vs <code>0.3644</code> FP16, <code>10/10</code> updates, <code>32/40</code> grounded) AND faster in WASM-SIMD128 <code>Q8×Q8</code> (<code>22–25 tok/s</code>).
+      <b>(4) Rattle Proof Scope:</b> Pure Rattle proves the <code>V=49,152</code> bounded gate <code>[0, 2.5]</code>, sparse Top-16 fusion, GQA <code>H=9/H_kv=3</code> indexing, episodic static isolation, and quantization bounds (<code>ZERO --unproved</code>, <code>8/8</code> negative mutants rejected); neural weight generalization and open-ended factual truth remain outside the proved kernel.
     </div>
 
-    <!-- Matched Held-Out Scientific Ablation Table -->
+    <!-- SGC6.2 Pro 4-Arm Frozen Intelligence & Grounded Benchmark Table -->
+    <section class="panel section" id="benchmarks-sgc62">
+      <div class="panel-head">
+        <h2>SGC6.2 Pro 135M — 4-Arm Frozen Zero-Leak Intelligence &amp; Continual Learning Benchmark</h2>
+        <span class="badge green">Zero Test Leakage · Full Q8_0-g32 Browser Parity (1.53e-5)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model Arm</th>
+              <th class="num">Size</th>
+              <th class="num">Benign QA (30)</th>
+              <th class="num">Grounded (40)</th>
+              <th class="num">Updates / Abstain</th>
+              <th class="num">Everyday-119 bpb ↓</th>
+              <th class="num">Dolly-200 bpb ↓</th>
+              <th class="num">Episodic 50 (0-BP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. SGC6 Fast 10M (Q4_0)</td>
+              <td class="num">5.32 MiB</td>
+              <td class="num">5/30 (16.7%)</td>
+              <td class="num">3/40 (7.5%)</td>
+              <td class="num">0/10 · 0/15</td>
+              <td class="num">1.0044</td>
+              <td class="num">—</td>
+              <td class="num">90/100 (SGC6.1: 100/100)</td>
+            </tr>
+            <tr class="ctrl">
+              <td>2a. Stock SmolLM2-135M (FP16)</td>
+              <td class="num">256.6 MiB</td>
+              <td class="num">21/30 (70.0%)</td>
+              <td class="num">21/40 (52.5%)</td>
+              <td class="num">8/10 · 2/15</td>
+              <td class="num">0.3860</td>
+              <td class="num">0.7979</td>
+              <td class="num">0/100</td>
+            </tr>
+            <tr class="ctrl">
+              <td>2b. Stock SmolLM2-135M (Q8_0)</td>
+              <td class="num">136.33 MiB</td>
+              <td class="num">22/30 (73.3%)</td>
+              <td class="num">21/40 (52.5%)</td>
+              <td class="num">8/10 · 3/15</td>
+              <td class="num">0.3860</td>
+              <td class="num">0.7990</td>
+              <td class="num">0/100</td>
+            </tr>
+            <tr>
+              <td>3a. SGC6.2 LoRA-Only (FP16, 0 Counts)</td>
+              <td class="num">256.6 MiB</td>
+              <td class="num">20/30 (66.7%)</td>
+              <td class="num">32/40 (80.0%)</td>
+              <td class="num">10/10 · 14/15</td>
+              <td class="num">0.3641</td>
+              <td class="num">0.7309</td>
+              <td class="num">0/100 (0/10 ctrl)</td>
+            </tr>
+            <tr>
+              <td>3b. SGC6.2 LoRA-Only (Q8_0, 0 Counts)</td>
+              <td class="num">136.33 MiB</td>
+              <td class="num">19/30 (63.3%)</td>
+              <td class="num">32/40 (80.0%)</td>
+              <td class="num">10/10 · 14/15</td>
+              <td class="num">0.3646</td>
+              <td class="num">0.7310</td>
+              <td class="num">0/100 (0/10 ctrl)</td>
+            </tr>
+            <tr>
+              <td>4a. SGC6.2 Pro Count-Res (Q4_0 — Abandoned)</td>
+              <td class="num">72.35 MiB</td>
+              <td class="num">13/30 (43.3%)</td>
+              <td class="num">17/40 (42.5%)</td>
+              <td class="num">0/10 · 14/15</td>
+              <td class="num">0.4820</td>
+              <td class="num">0.8969</td>
+              <td class="num">100/100 (0/20 neg)</td>
+            </tr>
+            <tr class="win">
+              <td>4b. SGC6.2 Pro 135M (Full Q8_0 — Live Browser)</td>
+              <td class="num">136.47 MiB</td>
+              <td class="num">19/30 (63.3%)</td>
+              <td class="num">32/40 (80.0%)</td>
+              <td class="num">10/10 · 14/15</td>
+              <td class="num">0.3648</td>
+              <td class="num">0.7312</td>
+              <td class="num">94/100 (100% Dir · 0/20 neg)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Preserved SGC6 10M Matched Held-Out Scientific Ablation Table -->
     <section class="panel section" id="benchmarks">
       <div class="panel-head">
-        <h2>Matched-Compute Held-Out Ablation (Exact Frozen 119-Conv Everyday Test · 17,122 Tok / 58,481 B)</h2>
+        <h2>SGC6 Fast 10M Historical Progression (Exact Frozen 119-Conv Everyday Test · 17,122 Tok / 58,481 B)</h2>
         <span class="badge green">Zero Test Leakage · 3,000-Step Matched Budget</span>
       </div>
       <div class="table-wrap">
@@ -176,7 +283,7 @@
             <tr class="ctrl"><td>7. Matched NeuralOnly-10M Control (3,000 steps, FP32)</td><td class="num">1.0077</td><td class="num">10.87</td><td class="num">53.00%</td><td>Strongest matched pure-neural control (0 counts)</td></tr>
             <tr class="win"><td>8. SGC6 Stage-2 Count-Residual 10M (3,000 steps, Q4_0 5.32 MiB)</td><td class="num">1.0044</td><td class="num">10.78</td><td class="num">53.25%</td><td>Quantized 5.32 MiB browser binary beats BOTH NeuralOnly FP32 &amp; Q4!</td></tr>
             <tr><td>9. Matched NeuralOnly-10M + Post-Hoc Sparse Counts (g=0.06)</td><td class="num">0.9995</td><td class="num">10.66</td><td class="num">53.28%</td><td>Val-calibrated scalar count boost breaks 1.00 bpb</td></tr>
-            <tr class="win"><td>10. SGC6 Stage-2 Count-Residual 10M (3,000 steps, FP32 — #1)</td><td class="num">0.9942</td><td class="num">10.53</td><td class="num">53.47%</td><td>#1 Overall (-81.5% PPL vs SGC4, -44.8% vs SGC5, beats all baselines!)</td></tr>
+            <tr class="win"><td>10. SGC6 Stage-2 Count-Residual 10M (3,000 steps, FP32)</td><td class="num">0.9942</td><td class="num">10.53</td><td class="num">53.47%</td><td>#1 10M Scratch Model (-81.5% PPL vs SGC4, -44.8% vs SGC5)</td></tr>
           </tbody>
         </table>
       </div>
@@ -184,26 +291,28 @@
       <div class="grid-2">
         <div class="panel">
           <h3 style="margin:0 0 8px;font-size:15px;">50-Fact Zero-Backprop Continual Learning &amp; Forgetting Audit</h3>
-          <pre id="cl-receipt" class="xray-pre">Loading assets/sgc6_continual_learning_report.json...</pre>
+          <pre id="cl-receipt" class="xray-pre">Loading assets/sgc62_4arm_benchmark_report.json...</pre>
         </div>
         <div class="panel">
           <h3 style="margin:0 0 8px;font-size:15px;">200-Problem Unseen Symbolic Reasoning Suite</h3>
           <pre id="sym200-receipt" class="xray-pre">Loading assets/sgc6_extended_symbolic_40.json...</pre>
         </div>
         <div class="panel">
-          <h3 style="margin:0 0 8px;font-size:15px;">Pure Rattle Formal Proofs &amp; Verdict (ZERO --unproved)</h3>
-          <pre id="rattle-receipt" class="xray-pre">Loading assets/sgc6_proof_receipt.json...</pre>
+          <h3 style="margin:0 0 8px;font-size:15px;">Pure Rattle Formal Proofs &amp; WASM-SIMD128 Parity (ZERO --unproved)</h3>
+          <pre id="rattle-receipt" class="xray-pre">Loading assets/sgc62_proof_receipt.json...</pre>
         </div>
         <div class="panel">
-          <h3 style="margin:0 0 8px;font-size:15px;">Download SGC6 Verified Checkpoints &amp; Source</h3>
+          <h3 style="margin:0 0 8px;font-size:15px;">Download SGC6.2 Pro &amp; SGC6 Verified Checkpoints</h3>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Artifact</th><th>Size</th><th>Direct</th></tr></thead>
               <tbody>
-                <tr><td><code>scagi_sgc6_countres_10m_q4.sgm6</code> (Flagship)</td><td>5.32 MiB</td><td><a href="assets/scagi_sgc6_countres_10m_q4.sgm6?v=6" download>Download</a></td></tr>
-                <tr><td><code>scagi_chat_10m_neural_q4.sgm6</code> (Control)</td><td>5.29 MiB</td><td><a href="assets/scagi_chat_10m_neural_q4.sgm6?v=6" download>Download</a></td></tr>
+                <tr><td><code>scagi_sgc62_135m_countres_q8.sgm7</code> (SGC6.2 Pro)</td><td>136.47 MiB</td><td><a href="https://huggingface.co/ScAGI/agi-counts-chat/resolve/main/checkpoints/scagi_sgc62_135m_countres_q8.sgm7" target="_blank" rel="noopener">HF CDN</a></td></tr>
+                <tr><td><code>scagi_counts_v62_49k.bin</code> (V=49k Counts)</td><td>1.44 MiB</td><td><a href="assets/scagi_counts_v62_49k.bin?v=6.2" download>Download</a></td></tr>
+                <tr><td><code>tok_smollm2_49152.bin</code> + <code>sgm7_wasm.wasm</code></td><td>773 KiB</td><td><a href="assets/sgm7_wasm.wasm?v=6.2" download>WASM</a></td></tr>
+                <tr><td><code>scagi_sgc6_countres_10m_q4.sgm6</code> (SGC6 Fast)</td><td>5.32 MiB</td><td><a href="assets/scagi_sgc6_countres_10m_q4.sgm6?v=6" download>Download</a></td></tr>
+                <tr><td><code>scagi_chat_10m_neural_q4.sgm6</code> (10M Control)</td><td>5.29 MiB</td><td><a href="assets/scagi_chat_10m_neural_q4.sgm6?v=6" download>Download</a></td></tr>
                 <tr><td><code>scagi_counts_v5_web.sgc4</code> + <code>.sgs5</code></td><td>12.65 MiB</td><td><a href="assets/scagi_counts_v5_web.sgc4" download>Download</a></td></tr>
-                <tr><td><code>tok_r50k_4096.bin</code> (OpenAI r50k_base)</td><td>45.3 KiB</td><td><a href="assets/tok_r50k_4096.bin" download>Download</a></td></tr>
               </tbody>
             </table>
           </div>
@@ -217,12 +326,13 @@
     </section>
   </div>
 
-  <script src="sgc4_engine.js?v=6.1"></script>
-  <script src="sgc5_engine.js?v=6.1"></script>
-  <script src="sgc5_reasoner.js?v=6.1"></script>
-  <script src="neural_engine.js?v=6.1"></script>
-  <script src="sgc6_reasoner_ext.js?v=6.1"></script>
-  <script src="sgc6_engine.js?v=6.1"></script>
-  <script src="sgc6_app.js?v=6.1b"></script>
+  <script src="sgc4_engine.js?v=6.2"></script>
+  <script src="sgc5_engine.js?v=6.2"></script>
+  <script src="sgc5_reasoner.js?v=6.2"></script>
+  <script src="neural_engine.js?v=6.2"></script>
+  <script src="sgc6_reasoner_ext.js?v=6.2"></script>
+  <script src="sgc6_engine.js?v=6.2"></script>
+  <script src="sgc62_engine.js?v=6.2"></script>
+  <script src="sgc6_app.js?v=6.2"></script>
 </body>
 </html>

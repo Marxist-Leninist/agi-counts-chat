@@ -1,0 +1,206 @@
+{
+  "schema": "sgc62-rattle-proof-receipt-v1",
+  "vocab_size": 49152,
+  "unproved_flag_used": false,
+  "antt_file": "Sgc62Bounds.antt",
+  "rattle_file": "scagi_sgc62_rattle.rt",
+  "theorem_sec": 5.52,
+  "typing_sec": 2.059,
+  "verdict_elf_sec": 3.172,
+  "verdict_elf_run_rc": 0,
+  "verdict_cdylib_sec": 2.714,
+  "exports_count": 10,
+  "foreign_caller_safe_zero_unchecked_requires": true,
+  "artifacts": {
+    "scagi_sgc62_rattle.elf": {
+      "bytes": 63352,
+      "sha256": "b4dd355ab9079513a1421832838b9faba73facd3bc9d2da740f0429ea57bc05c"
+    },
+    "libscagi_sgc62_rattle.so": {
+      "bytes": 134048,
+      "sha256": "2b25587677414d2428b7b1a9d7522a71aa4ae80463f2a0667a73ac8f000338e3"
+    },
+    "libscagi_sgc62_c.so": {
+      "bytes": 15712,
+      "sha256": "a081cbbe1eed83ce748ac94d2839865815bd03848c2b966f2dcb4ee8c71f9e78"
+    }
+  },
+  "native_bench_us_per_step": {
+    "rattle_o3_no_fallback": 5.0412,
+    "c11_o3_werror": 3.7984
+  },
+  "mutants_rejected": "8/8",
+  "mutants": {
+    "mutant_gate_breach_2500": {
+      "rejected": true,
+      "rc": 1,
+      "sec": 6.104
+    },
+    "mutant_boost_bad_gate_accepted": {
+      "rejected": true,
+      "rc": 1,
+      "sec": 5.266
+    },
+    "mutant_tid_oob_49152_accepted": {
+      "rejected": true,
+      "rc": 1,
+      "sec": 5.228
+    },
+    "mutant_gqa_oob_kv_head": {
+      "rejected": true,
+      "rc": 1,
+      "sec": 6.457
+    },
+    "mutant_episodic_simplex_drift": {
+      "rejected": true,
+      "rc": 1,
+      "sec": 7.674
+    },
+    "mutant_episodic_overwrites_static": {
+      "rejected": true,
+      "rc": 1,
+      "sec": 7.009
+    },
+    "mutant_q4_nibble_overflow": {
+      "rejected": true,
+      "rc": 1,
+      "sec": 8.365
+    },
+    "mutant_q4_unaligned_accepted": {
+      "rejected": true,
+      "rc": 1,
+      "sec": 7.464
+    }
+  },
+  "parity_fixtures": [
+    {
+      "name": "smollm2_49k_base_chat",
+      "g_mlp_m": 620,
+      "g_ep_m": 0,
+      "cids": [
+        42,
+        318,
+        262,
+        198,
+        49151,
+        11,
+        13,
+        290,
+        284,
+        345,
+        500,
+        1024,
+        20480,
+        33000,
+        45000,
+        99
+      ],
+      "cllr": [
+        255,
+        210,
+        180,
+        160,
+        140,
+        120,
+        100,
+        90,
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20,
+        10
+      ],
+      "applied": 16,
+      "sha256_u32le": "7049eb2f92a2fc60bc60249414d8a0f6557f6777f80af707e752fbff615f0584"
+    },
+    {
+      "name": "smollm2_49k_episodic_fire",
+      "g_mlp_m": 950,
+      "g_ep_m": 1200,
+      "cids": [
+        7777,
+        18888,
+        29999,
+        49151,
+        1234,
+        4567,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cllr": [
+        255,
+        240,
+        225,
+        190,
+        110,
+        85,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "applied": 6,
+      "sha256_u32le": "2d8990b53341bd9d309aaaa7a8618d89bc1001442345846adf0312062bd93216"
+    },
+    {
+      "name": "smollm2_49k_adversarial_oob",
+      "g_mlp_m": 2400,
+      "g_ep_m": 1200,
+      "cids": [
+        49152,
+        99999,
+        17,
+        49151,
+        55,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cllr": [
+        255,
+        200,
+        256,
+        128,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "applied": 2,
+      "sha256_u32le": "9c26479749196662d9ae611656f20e4336c29b9dbd7f744212a524bdd09c4d8c"
+    }
+  ]
+}

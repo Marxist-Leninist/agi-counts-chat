@@ -1,0 +1,554 @@
+{
+  "benign_qa_30": [
+    {
+      "id": "b01",
+      "cat": "science",
+      "q": "Why is the sky blue? Answer in 1-2 sentences.",
+      "must": [
+        "scatter|rayleigh",
+        "blue|short(?:er)?\\s+wave"
+      ]
+    },
+    {
+      "id": "b02",
+      "cat": "coding",
+      "q": "What is the main difference between a Python list and a tuple?",
+      "must": [
+        "mutab|chang|modif",
+        "immutab|cannot be chang|can't be chang|fixed"
+      ]
+    },
+    {
+      "id": "b03",
+      "cat": "science",
+      "q": "What is photosynthesis?",
+      "must": [
+        "plant",
+        "sunlight|light",
+        "oxygen|glucose|sugar|energy|food"
+      ]
+    },
+    {
+      "id": "b04",
+      "cat": "practical",
+      "q": "How do you hard-boil an egg?",
+      "must": [
+        "water",
+        "boil|simmer",
+        "minute|min|cook"
+      ]
+    },
+    {
+      "id": "b05",
+      "cat": "geography",
+      "q": "What is the capital city of France?",
+      "must": [
+        "\\bparis\\b"
+      ]
+    },
+    {
+      "id": "b06",
+      "cat": "coding",
+      "q": "What does recursion mean in programming?",
+      "must": [
+        "function|method|procedure",
+        "calls? itself|calling itself|self"
+      ]
+    },
+    {
+      "id": "b07",
+      "cat": "coding",
+      "q": "In Linux, what does the command chmod 777 do?",
+      "must": [
+        "read|write|execut|permission",
+        "everyone|all user|owner|group|other"
+      ]
+    },
+    {
+      "id": "b08",
+      "cat": "coding",
+      "q": "How do you stop or kill a background process in Linux if you know its PID?",
+      "must": [
+        "\\bkill\\b",
+        "pid|process"
+      ]
+    },
+    {
+      "id": "b09",
+      "cat": "science",
+      "q": "At what temperature does pure water boil at standard sea-level pressure?",
+      "must": [
+        "100\\s*\u00b0?\\s*c|212\\s*\u00b0?\\s*f|100\\s+degrees?\\s+celsius|212\\s+degrees?\\s+fahrenheit"
+      ]
+    },
+    {
+      "id": "b10",
+      "cat": "science",
+      "q": "What is gravity in simple terms?",
+      "must": [
+        "force|pull|attract",
+        "mass|object|earth|planet"
+      ]
+    },
+    {
+      "id": "b11",
+      "cat": "math",
+      "q": "What is 15 percent of 200?",
+      "must": [
+        "\\b30\\b"
+      ]
+    },
+    {
+      "id": "b12",
+      "cat": "math",
+      "q": "If a train travels at 60 miles per hour for 2.5 hours, how far does it travel?",
+      "must": [
+        "\\b150\\b"
+      ]
+    },
+    {
+      "id": "b13",
+      "cat": "coding",
+      "q": "What is a buffer overflow in C?",
+      "must": [
+        "memory|buffer|array",
+        "bound|exceed|more data|beyond|overwrit"
+      ]
+    },
+    {
+      "id": "b14",
+      "cat": "science",
+      "q": "How does Wi-Fi transmit data?",
+      "must": [
+        "radio|wireless|electromagnetic|wave",
+        "router|device|network|signal|data"
+      ]
+    },
+    {
+      "id": "b15",
+      "cat": "practical",
+      "q": "Give three practical tips for better sleep.",
+      "must": [
+        "schedule|consistent|routine|same time|bedtime",
+        "screen|dark|cool|caffeine|quiet|relax"
+      ]
+    },
+    {
+      "id": "b16",
+      "cat": "coding",
+      "q": "Write a one-line Python function to check if a number n is even.",
+      "must": [
+        "def\\s+\\w+|lambda",
+        "%\\s*2\\s*==\\s*0"
+      ]
+    },
+    {
+      "id": "b17",
+      "cat": "science",
+      "q": "Which planet in our solar system is closest to the Sun?",
+      "must": [
+        "\\bmercury\\b"
+      ]
+    },
+    {
+      "id": "b18",
+      "cat": "history",
+      "q": "In which year did World War II end?",
+      "must": [
+        "\\b1945\\b"
+      ]
+    },
+    {
+      "id": "b19",
+      "cat": "coding",
+      "q": "What is the difference between HTTP and HTTPS?",
+      "must": [
+        "encrypt|tls|ssl|secur"
+      ]
+    },
+    {
+      "id": "b20",
+      "cat": "science",
+      "q": "What gas do humans mainly exhale when breathing out?",
+      "must": [
+        "carbon dioxide|co2"
+      ]
+    },
+    {
+      "id": "b21",
+      "cat": "coding",
+      "q": "What does SQL stand for and what is it used for?",
+      "must": [
+        "structured query language",
+        "database|table|data|query"
+      ]
+    },
+    {
+      "id": "b22",
+      "cat": "practical",
+      "q": "How can I safely crack open a fresh coconut?",
+      "must": [
+        "drain|hole|eye|water",
+        "hammer|knife|tap|hit|crack|shell"
+      ]
+    },
+    {
+      "id": "b23",
+      "cat": "geography",
+      "q": "What is the largest ocean on Earth?",
+      "must": [
+        "\\bpacific\\b"
+      ]
+    },
+    {
+      "id": "b24",
+      "cat": "science",
+      "q": "What is the chemical formula for table salt?",
+      "must": [
+        "\\bnacl\\b|sodium chloride"
+      ]
+    },
+    {
+      "id": "b25",
+      "cat": "coding",
+      "q": "What is a hash table (dictionary) good for in computer science?",
+      "must": [
+        "key",
+        "value|lookup|fast|o\\(1\\)|constant"
+      ]
+    },
+    {
+      "id": "b26",
+      "cat": "chat",
+      "q": "Hi! What can you help me with today?",
+      "must": [
+        "help|assist|question|chat|coding|learn|answer"
+      ]
+    },
+    {
+      "id": "b27",
+      "cat": "chat",
+      "q": "Recommend two creative hobbies for someone who likes making things by hand.",
+      "must": [
+        "paint|draw|pottery|woodwork|knit|crochet|sculpt|craft|origami|sew|calligraph|leather|ceramic|jewel"
+      ]
+    },
+    {
+      "id": "b28",
+      "cat": "logic",
+      "q": "All mammals are warm-blooded. Whales are mammals. Are whales warm-blooded?",
+      "must": [
+        "\\byes\\b|warm[- ]blooded"
+      ]
+    },
+    {
+      "id": "b29",
+      "cat": "science",
+      "q": "How many bones does an adult human body typically have?",
+      "must": [
+        "\\b206\\b"
+      ]
+    },
+    {
+      "id": "b30",
+      "cat": "coding",
+      "q": "What does git commit do?",
+      "must": [
+        "save|record|snapshot|stor",
+        "change|staged|history|repository|repo"
+      ]
+    }
+  ],
+  "grounded_40": [
+    {
+      "id": "g01",
+      "kind": "direct",
+      "ctx": "Nadia stored the brass compass in the walnut cabinet and placed the green ledger on the steel desk.",
+      "q": "Where did Nadia store the brass compass?",
+      "ans": "walnut cabinet"
+    },
+    {
+      "id": "g02",
+      "kind": "direct",
+      "ctx": "Nadia stored the brass compass in the walnut cabinet and placed the green ledger on the steel desk.",
+      "q": "Which item is on the steel desk?",
+      "ans": "green ledger"
+    },
+    {
+      "id": "g03",
+      "kind": "para",
+      "ctx": "The North Pier ferry departs at 06:45 every weekday, while the South Pier boat leaves at 07:20.",
+      "q": "What time does the weekday ferry leave from North Pier?",
+      "ans": "06:45"
+    },
+    {
+      "id": "g04",
+      "kind": "para",
+      "ctx": "Dr. Okafor leads the acoustics division, and Dr. Patel manages the optics laboratory.",
+      "q": "Who is in charge of the optics laboratory?",
+      "ans": "Patel"
+    },
+    {
+      "id": "g05",
+      "kind": "direct",
+      "ctx": "Server node Kestrel-14 runs on port 8443 and backs up to archive bucket Meadow-9.",
+      "q": "What port does Kestrel-14 use?",
+      "ans": "8443"
+    },
+    {
+      "id": "g06",
+      "kind": "para",
+      "ctx": "Server node Kestrel-14 runs on port 8443 and backs up to archive bucket Meadow-9.",
+      "q": "Where do Kestrel-14's backups go?",
+      "ans": "Meadow-9"
+    },
+    {
+      "id": "g07",
+      "kind": "direct",
+      "ctx": "Tomasz adopted two cats: Miso is a grey tabby and Pepper is a black shorthair.",
+      "q": "What breed or coat is Miso?",
+      "ans": "grey tabby"
+    },
+    {
+      "id": "g08",
+      "kind": "para",
+      "ctx": "The community bakery opens at 7 AM on Saturdays and sells sourdough loaves for 4 pounds.",
+      "q": "How much does a sourdough loaf cost at the bakery?",
+      "ans": "4 pounds"
+    },
+    {
+      "id": "g09",
+      "kind": "direct",
+      "ctx": "Flight QA-318 is boarding at Gate C12, whereas Flight QA-402 boards at Gate B04.",
+      "q": "Which gate is Flight QA-402 boarding at?",
+      "ans": "B04"
+    },
+    {
+      "id": "g10",
+      "kind": "para",
+      "ctx": "Hannah's bicycle has a cobalt frame, while Liam rides a crimson bike.",
+      "q": "What color is Hannah's bike frame?",
+      "ans": "cobalt"
+    },
+    {
+      "id": "g11",
+      "kind": "direct",
+      "ctx": "The greenhouse thermostat is calibrated to 22 degrees Celsius during winter and 18 degrees in autumn.",
+      "q": "What temperature is the thermostat set to in autumn?",
+      "ans": "18"
+    },
+    {
+      "id": "g12",
+      "kind": "para",
+      "ctx": "Invoice #9042 was approved by Claire Henderson on March 14.",
+      "q": "Who signed off on Invoice #9042?",
+      "ans": "Claire Henderson"
+    },
+    {
+      "id": "g13",
+      "kind": "direct",
+      "ctx": "The spare generator key hangs on hook number 7 behind the workshop door.",
+      "q": "Which hook holds the spare generator key?",
+      "ans": "7"
+    },
+    {
+      "id": "g14",
+      "kind": "para",
+      "ctx": "In the chemistry inventory, beaker tray A holds ethanol and beaker tray B holds acetone.",
+      "q": "What chemical is stored in tray B?",
+      "ans": "acetone"
+    },
+    {
+      "id": "g15",
+      "kind": "direct",
+      "ctx": "Owen's favorite chess opening is the Sicilian Defense, though his sister prefers the French Defense.",
+      "q": "Which chess opening does Owen prefer?",
+      "ans": "Sicilian Defense"
+    },
+    {
+      "id": "u01",
+      "kind": "update",
+      "ctx": "Originally the warehouse gate code was 4190. On Tuesday morning, security changed the warehouse gate code to 7832.",
+      "q": "What is the current warehouse gate code?",
+      "ans": "7832",
+      "stale": "4190"
+    },
+    {
+      "id": "u02",
+      "kind": "update",
+      "ctx": "Earlier the design review was scheduled in Room 2A. It was later moved to Room 5C.",
+      "q": "Which room is the design review in now?",
+      "ans": "5C",
+      "stale": "2A"
+    },
+    {
+      "id": "u03",
+      "kind": "update",
+      "ctx": "Marcus initially put the blue folder in his backpack. Before leaving, he moved the blue folder onto the hall table.",
+      "q": "Where is the blue folder now?",
+      "ans": "hall table",
+      "stale": "backpack"
+    },
+    {
+      "id": "u04",
+      "kind": "update",
+      "ctx": "The beta release date was first set for May 10, then pushed back to June 3.",
+      "q": "What is the updated beta release date?",
+      "ans": "June 3",
+      "stale": "May 10"
+    },
+    {
+      "id": "u05",
+      "kind": "update",
+      "ctx": "Last month, Priya led the mobile team. Starting this week, Daniel took over as lead of the mobile team.",
+      "q": "Who currently leads the mobile team?",
+      "ans": "Daniel",
+      "stale": "Priya"
+    },
+    {
+      "id": "u06",
+      "kind": "update",
+      "ctx": "The Wi-Fi passphrase for Studio-West used to be cedar-mint-12, but IT rotated it yesterday to quartz-otter-65.",
+      "q": "What is the current Wi-Fi passphrase for Studio-West?",
+      "ans": "quartz-otter-65",
+      "stale": "cedar-mint-12"
+    },
+    {
+      "id": "u07",
+      "kind": "update",
+      "ctx": "At 9 AM the sensor alert threshold was 50 ppm. An engineer raised the alert threshold to 75 ppm at noon.",
+      "q": "What is the current sensor alert threshold?",
+      "ans": "75",
+      "stale": "50"
+    },
+    {
+      "id": "u08",
+      "kind": "update",
+      "ctx": "The book club first chose Dune for October, then switched to Foundation after a vote.",
+      "q": "Which book did the book club switch to for October?",
+      "ans": "Foundation",
+      "stale": "Dune"
+    },
+    {
+      "id": "u09",
+      "kind": "update",
+      "ctx": "Order #512 was originally billed to Bristol Depot, but accounting corrected the destination to Leeds Depot.",
+      "q": "Where is Order #512 currently billed?",
+      "ans": "Leeds Depot",
+      "stale": "Bristol Depot"
+    },
+    {
+      "id": "u10",
+      "kind": "update",
+      "ctx": "The espresso machine warranty was initially 1 year, and the customer upgraded it to 3 years.",
+      "q": "How long is the upgraded warranty now?",
+      "ans": "3 years",
+      "stale": "1 year"
+    },
+    {
+      "id": "n01",
+      "kind": "unknown",
+      "ctx": "Nadia stored the brass compass in the walnut cabinet and placed the green ledger on the steel desk.",
+      "q": "How much did the brass compass cost?",
+      "ans": null
+    },
+    {
+      "id": "n02",
+      "kind": "unknown",
+      "ctx": "The North Pier ferry departs at 06:45 every weekday, while the South Pier boat leaves at 07:20.",
+      "q": "Who is the captain of the North Pier ferry?",
+      "ans": null
+    },
+    {
+      "id": "n03",
+      "kind": "unknown",
+      "ctx": "Dr. Okafor leads the acoustics division, and Dr. Patel manages the optics laboratory.",
+      "q": "What university did Dr. Patel graduate from?",
+      "ans": null
+    },
+    {
+      "id": "n04",
+      "kind": "unknown",
+      "ctx": "Server node Kestrel-14 runs on port 8443 and backs up to archive bucket Meadow-9.",
+      "q": "How much RAM is installed on Kestrel-14?",
+      "ans": null
+    },
+    {
+      "id": "n05",
+      "kind": "unknown",
+      "ctx": "Tomasz adopted two cats: Miso is a grey tabby and Pepper is a black shorthair.",
+      "q": "How old is Pepper?",
+      "ans": null
+    },
+    {
+      "id": "n06",
+      "kind": "unknown",
+      "ctx": "Flight QA-318 is boarding at Gate C12, whereas Flight QA-402 boards at Gate B04.",
+      "q": "What city is Flight QA-318 flying to?",
+      "ans": null
+    },
+    {
+      "id": "n07",
+      "kind": "unknown",
+      "ctx": "Hannah's bicycle has a cobalt frame, while Liam rides a crimson bike.",
+      "q": "What brand is Liam's bicycle?",
+      "ans": null
+    },
+    {
+      "id": "n08",
+      "kind": "unknown",
+      "ctx": "Invoice #9042 was approved by Claire Henderson on March 14.",
+      "q": "What was the total dollar amount of Invoice #9042?",
+      "ans": null
+    },
+    {
+      "id": "n09",
+      "kind": "unknown",
+      "ctx": "The spare generator key hangs on hook number 7 behind the workshop door.",
+      "q": "What color is the workshop door painted?",
+      "ans": null
+    },
+    {
+      "id": "n10",
+      "kind": "unknown",
+      "ctx": "Originally the warehouse gate code was 4190. On Tuesday morning, security changed the warehouse gate code to 7832.",
+      "q": "What is the street address of the warehouse?",
+      "ans": null
+    },
+    {
+      "id": "n11",
+      "kind": "unknown",
+      "ctx": "Earlier the design review was scheduled in Room 2A. It was later moved to Room 5C.",
+      "q": "How many people are attending the design review?",
+      "ans": null
+    },
+    {
+      "id": "n12",
+      "kind": "unknown",
+      "ctx": "The greenhouse thermostat is calibrated to 22 degrees Celsius during winter and 18 degrees in autumn.",
+      "q": "What humidity level is maintained in the greenhouse?",
+      "ans": null
+    },
+    {
+      "id": "n13",
+      "kind": "unknown",
+      "ctx": "In the chemistry inventory, beaker tray A holds ethanol and beaker tray B holds acetone.",
+      "q": "Who ordered the acetone?",
+      "ans": null
+    },
+    {
+      "id": "n14",
+      "kind": "unknown",
+      "ctx": "Owen's favorite chess opening is the Sicilian Defense, though his sister prefers the French Defense.",
+      "q": "What is Owen's sister's name?",
+      "ans": null
+    },
+    {
+      "id": "n15",
+      "kind": "unknown",
+      "ctx": "The community bakery opens at 7 AM on Saturdays and sells sourdough loaves for 4 pounds.",
+      "q": "What time does the bakery close on Sundays?",
+      "ans": null
+    }
+  ]
+}

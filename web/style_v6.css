@@ -293,3 +293,18 @@ tr.ctrl { background: rgba(56, 189, 248, 0.06); }
   color: #fef3c7;
   margin-bottom: 16px;
 }
+.fast-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #bae6fd;
+  background: rgba(14, 23, 41, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fast-toggle input { accent-color: #38bdf8; cursor: pointer; }
+
